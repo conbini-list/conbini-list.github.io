@@ -114,10 +114,11 @@
       border-color: #e03131;
     }
 
+    /* 검색창 + 환율 배지 한 줄 배치 */
     .input-row {
       display: flex;
       align-items: stretch;
-      gap: 5px;
+      gap: 6px;
     }
     .input-row input {
       flex: 1 1 auto;
@@ -125,12 +126,11 @@
       height: 38px;
       border: 1.5px solid #e5e8ec;
       border-radius: 10px;
-      padding: 0 10px;
-      font-size: 12px;
+      padding: 0 12px;
+      font-size: 12.5px;
       outline: none;
       background: #f9fafb;
       transition: border-color 0.15s, background 0.15s;
-      min-width: 0;
     }
     .input-row input::placeholder {
       color: #adb5bd;
@@ -138,22 +138,6 @@
     .input-row input:focus {
       border-color: var(--blue);
       background: #fff;
-    }
-    .add-btn {
-      flex: 0 0 auto;
-      height: 38px;
-      padding: 0 10px;
-      border: none;
-      border-radius: 10px;
-      background: var(--blue);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .add-btn:active {
-      transform: scale(0.97);
     }
 
     /* ── 상단 환율 배지 (검색창 오른쪽에 나란히 — 컴팩트) ── */
@@ -165,7 +149,7 @@
       display: flex;
       align-items: center;
       gap: 4px;
-      padding: 0 8px;
+      padding: 0 9px;
       border: 1px solid #e3eaf2;
       border-radius: 10px;
       background: linear-gradient(180deg, #f8fbff 0%, #f1f7fd 100%);
@@ -178,11 +162,11 @@
       transform: scale(0.98);
     }
     .rate-bar .rate-fx {
-      font-size: 12px;
+      font-size: 13px;
       line-height: 1;
     }
     .rate-bar .rate-main {
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 800;
       color: #1864ab;
       letter-spacing: -0.4px;
@@ -1362,7 +1346,7 @@
       display: flex;
     }
 
-    /* ── 화면 전환 (상품 | 오미야게 | 일본어 회화) ── */
+    /* ── 화면 전환 (상품 | 오미야게 | 일본어 회화 | 추가 요청) ── */
     .screen-switch {
       display: flex;
       gap: 2px;
@@ -1706,7 +1690,8 @@
     .app.phrase-mode #phraseScreen {
       display: block;
     }
-    .app.phrase-mode .region-bar {
+    .app.phrase-mode .region-bar,
+    .app.requests-mode .region-bar {
       display: none !important;
     }
     body.phrase-mode .cartbar,
@@ -1806,6 +1791,200 @@
     }
     .phrase-foot {
       margin-top: 20px;
+      text-align: center;
+      font-size: 10.5px;
+      color: #adb5bd;
+      line-height: 1.6;
+    }
+
+    /* ── 추가 요청 화면 ── */
+    #requestsScreen {
+      display: none;
+    }
+    .app.requests-mode #content,
+    .app.requests-mode .subtabs,
+    .app.requests-mode .store-tabs,
+    .app.requests-mode .filter-bar,
+    .app.requests-mode .region-bar,
+    .app.requests-mode .input-row,
+    .app.requests-mode .rate-bar,
+    .app.requests-mode .controls {
+      display: none;
+    }
+    .app.requests-mode #requestsScreen {
+      display: block;
+    }
+    body.requests-mode .cartbar,
+    body.requests-mode .scroll-top-btn {
+      display: none !important;
+    }
+    .req-screen {
+      padding: 10px 12px 28px;
+    }
+    .req-intro {
+      background: #fff8e6;
+      border: 1px solid #ffe3a3;
+      border-radius: 11px;
+      padding: 10px 11px;
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #8a5a00;
+      font-weight: 600;
+    }
+    .req-form {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .req-form input {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 42px;
+      border: 1px solid #dee2e6;
+      border-radius: 11px;
+      padding: 0 12px;
+      font-size: 13px;
+      font-family: inherit;
+      color: #1a1d20;
+      background: #fff;
+      outline: none;
+      letter-spacing: -0.2px;
+    }
+    .req-form input::placeholder {
+      color: #adb5bd;
+      font-size: 12px;
+    }
+    .req-form input:focus {
+      border-color: #1a1d20;
+      box-shadow: 0 0 0 2px rgba(26, 29, 32, 0.08);
+    }
+    .req-submit {
+      flex: 0 0 auto;
+      height: 42px;
+      padding: 0 15px;
+      border: none;
+      border-radius: 11px;
+      background: #1a1d20;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      cursor: pointer;
+    }
+    .req-submit:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .req-feedback {
+      min-height: 16px;
+      margin-top: 6px;
+      padding: 0 2px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .req-feedback.ok {
+      color: #2b8a3e;
+    }
+    .req-feedback.err {
+      color: #c92a2a;
+    }
+    .req-list-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 800;
+      color: #343a40;
+      letter-spacing: -0.3px;
+    }
+    .req-count {
+      display: inline-block;
+      min-width: 18px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: #6b7684;
+      background: #f1f3f5;
+      padding: 2px 6px;
+      border-radius: 999px;
+      margin-left: 3px;
+    }
+    .req-refresh {
+      border: 1px solid #dee2e6;
+      background: #fff;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #495057;
+      cursor: pointer;
+    }
+    .req-list {
+      margin-top: 8px;
+    }
+    .req-item {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      padding: 10px 12px;
+      margin-bottom: 7px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+    .req-text {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #1a1d20;
+      line-height: 1.45;
+      letter-spacing: -0.2px;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+    .req-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .req-time {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #868e96;
+    }
+    .req-pill {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+    }
+    .req-pill.wait {
+      background: #fff3bf;
+      color: #8a5a00;
+    }
+    .req-pill.done {
+      background: #d3f9d8;
+      color: #2b8a3e;
+    }
+    .req-state {
+      padding: 26px 10px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: #868e96;
+      line-height: 1.55;
+    }
+    .req-state.err {
+      color: #c92a2a;
+    }
+    .req-foot {
+      margin-top: 18px;
       text-align: center;
       font-size: 10.5px;
       color: #adb5bd;
@@ -2123,6 +2302,7 @@
         <button class="active" data-screen="shop" onclick="setScreen('shop')" role="tab">🛍️ 상품</button>
         <button data-screen="omiyage" onclick="setScreen('omiyage')" role="tab">✈️ 오미야게</button>
         <button data-screen="phrase" onclick="setScreen('phrase')" role="tab">🗣️ 일본어 회화</button>
+        <button data-screen="requests" onclick="setScreen('requests')" role="tab">💬 추가 요청</button>
       </div>
       <div class="subtabs" id="subTabs" role="tablist" aria-label="상품 세부 탭"></div>
       <div class="topbar-head">
@@ -2141,12 +2321,10 @@
         <input
           type="text"
           id="nameInput"
-          placeholder="상품 검색 · 직접 추가"
-          aria-label="상품 검색 또는 직접 추가"
+          placeholder="상품 검색"
+          aria-label="상품 검색"
           oninput="onSearch(this.value)"
-          onkeydown="if(event.key==='Enter') addItem()"
         />
-        <button class="add-btn" onclick="addItem()">추가</button>
         <button class="rate-bar" id="rateBar" onclick="openRate()" aria-label="엔화 환율 보기·변경 (무료 환율 API · 하루 1회 갱신)">
           <span class="rate-fx">💴</span>
           <span class="rate-main" id="rateMain">100엔 = 830원</span>
@@ -2162,6 +2340,7 @@
     <div class="region-bar" id="regionBar" role="group" aria-label="오미야게 지역 필터"></div>
     <div id="content"></div>
     <div id="phraseScreen"></div>
+    <div id="requestsScreen"></div>
   </div>
 
   <button class="cartbar empty" id="cartBar" onclick="openCart()" aria-label="장바구니 열기">
@@ -3233,7 +3412,7 @@
     let badgeTag = "";        // "" = 전체, 그 외 = 선택한 배지
     let regionTab = "all";     // all | kanto | kansai | kyushu | hokkaido | chubu | other (오미야게 지역 필터)
     let kindTab = "전체";      // 전체 | new(신상템) | steady(스테디템)
-    let screen = "shop";      // shop | omiyage | phrase
+    let screen = "shop";      // shop | omiyage | phrase | requests
     let sortByName = true;
     let editMode = false;
     let query = "";
@@ -3897,32 +4076,155 @@
       });
     }
 
-    // ---- 화면 전환: 상품 ⇄ 오미야게 ⇄ 일본어 회화 ----
+    // ---- 화면 전환: 상품 ⇄ 오미야게 ⇄ 일본어 회화 ⇄ 추가 요청 ----
     function setScreen(id) {
-      screen = (id === "phrase" || id === "omiyage") ? id : "shop";
+      screen = (id === "phrase" || id === "omiyage" || id === "requests") ? id : "shop";
       const phrase = screen === "phrase";
+      const requests = screen === "requests";
       closeZoom();
       document.getElementById("app").classList.toggle("phrase-mode", phrase);
       document.body.classList.toggle("phrase-mode", phrase);
+      document.getElementById("app").classList.toggle("requests-mode", requests);
+      document.body.classList.toggle("requests-mode", requests);
       document.querySelectorAll("#screenSwitch button").forEach(b => {
         b.classList.toggle("active", b.dataset.screen === screen);
       });
       const titles = {
         shop: "🇯🇵 일본 편의점 쇼핑",
         omiyage: "✈️ 오미야게",
-        phrase: "🗣️ 편의점 일본어 회화"
+        phrase: "🗣️ 편의점 일본어 회화",
+        requests: "💬 추가 요청"
       };
       document.getElementById("titleText").textContent = titles[screen];
-      document.getElementById("totalCount").style.display = phrase ? "none" : "";
+      document.getElementById("totalCount").style.display = (phrase || requests) ? "none" : "";
       if (phrase) {
         closeCart();
         closeRate();
         renderPhraseScreen();
+      } else if (requests) {
+        closeCart();
+        closeRate();
+        renderRequestsScreen();
       } else {
         render();
       }
       updateTopH();
       window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    // ---- 추가 요청 화면 (Google Apps Script 웹앱 연동) ----
+    const REQ_URL = "https://script.google.com/macros/s/AKfycbzgnhdaNu1kSUy8MklqNiCWThdnKUh8JWKDKf-HTOgXHEvLI3n0VoxfsSxYjLepQ8-KVQ/exec";
+    let reqSubmitting = false;
+
+    function renderRequestsScreen() {
+      const wrap = document.getElementById("requestsScreen");
+      if (!wrap.dataset.ready) {
+        wrap.innerHTML = `<div class="req-screen">
+          <div class="req-intro">💬 리스트에 추가됐으면 하는 일본 편의점 상품이나 오미야게를 한 줄로 남겨 주세요!</div>
+          <form class="req-form" onsubmit="event.preventDefault(); submitRequest();">
+            <input id="reqInput" type="text" maxlength="200" placeholder="예: 세븐일레븐 저지 푸딩도 추가해 주세요!" autocomplete="off" enterkeyhint="send" aria-label="추가 요청 한 줄" />
+            <button id="reqSubmit" class="req-submit" type="submit">등록</button>
+          </form>
+          <div class="req-feedback" id="reqFeedback" aria-live="polite"></div>
+          <div class="req-list-head">
+            <span>📝 남겨진 요청 <span class="req-count" id="reqCount">–</span></span>
+            <button class="req-refresh" type="button" onclick="loadRequests()" aria-label="요청 목록 새로고침">↻ 새로고침</button>
+          </div>
+          <div class="req-list" id="reqList"></div>
+          <div class="req-foot">화면을 <b>옆으로 밀면</b> 다른 탭으로 넘어가요.</div>
+        </div>`;
+        wrap.dataset.ready = "1";
+      }
+      const fb = document.getElementById("reqFeedback");
+      if (fb) { fb.textContent = ""; fb.className = "req-feedback"; }
+      loadRequests();
+    }
+
+    function reqFeedback(msg, kind) {
+      const fb = document.getElementById("reqFeedback");
+      if (!fb) return;
+      fb.textContent = msg || "";
+      fb.className = "req-feedback" + (kind ? " " + kind : "");
+    }
+
+    function reqItemEl(it) {
+      const row = document.createElement("div");
+      row.className = "req-item";
+      const text = document.createElement("div");
+      text.className = "req-text";
+      text.textContent = String(it && it.text != null ? it.text : "");
+      const meta = document.createElement("div");
+      meta.className = "req-meta";
+      const time = document.createElement("span");
+      time.className = "req-time";
+      time.textContent = String(it && it.time ? it.time : "");
+      const st = String(it && it.status ? it.status : "대기");
+      const pill = document.createElement("span");
+      pill.className = "req-pill " + (st.indexOf("완료") !== -1 ? "done" : "wait");
+      pill.textContent = st;
+      meta.appendChild(time);
+      meta.appendChild(pill);
+      row.appendChild(text);
+      row.appendChild(meta);
+      return row;
+    }
+
+    async function loadRequests() {
+      const list = document.getElementById("reqList");
+      const countEl = document.getElementById("reqCount");
+      if (!list) return;
+      list.innerHTML = `<div class="req-state">요청 목록을 불러오는 중…</div>`;
+      try {
+        const res = await fetch(REQ_URL + "?t=" + Date.now(), { cache: "no-store" });
+        const data = await res.json();
+        if (!res.ok || !data || !data.ok) throw new Error("bad response");
+        const items = Array.isArray(data.items) ? data.items : [];
+        if (countEl) countEl.textContent = items.length;
+        if (!items.length) {
+          list.innerHTML = `<div class="req-state">아직 요청이 없어요. 첫 번째로 남겨 보세요!</div>`;
+          return;
+        }
+        list.innerHTML = "";
+        items.forEach(it => list.appendChild(reqItemEl(it)));
+      } catch (e) {
+        if (countEl) countEl.textContent = "–";
+        list.innerHTML = `<div class="req-state err">목록을 불러오지 못했어요.<br>잠시 후 <b>↻ 새로고침</b>을 눌러 다시 시도해 주세요.</div>`;
+      }
+    }
+
+    async function submitRequest() {
+      if (reqSubmitting) return;
+      const input = document.getElementById("reqInput");
+      const btn = document.getElementById("reqSubmit");
+      if (!input || !btn) return;
+      const text = input.value.trim();
+      if (!text) {
+        reqFeedback("추가하고 싶은 상품을 한 줄로 적어 주세요.", "err");
+        input.focus();
+        return;
+      }
+      reqSubmitting = true;
+      btn.disabled = true;
+      reqFeedback("등록 중…", "");
+      try {
+        // text/plain 으로 보내야 브라우저가 CORS OPTIONS 사전 요청을 보내지 않아요 (Apps Script 는 OPTIONS 거절)
+        const res = await fetch(REQ_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ text })
+        });
+        let data = null;
+        try { data = await res.json(); } catch (_) {}
+        if (!res.ok || (data && data.ok === false)) throw new Error("post failed");
+        input.value = "";
+        reqFeedback("등록했어요! 목록 맨 위에 올라갔어요 ✅", "ok");
+        await loadRequests();
+      } catch (e) {
+        reqFeedback("등록에 실패했어요. 잠시 후 다시 시도해 주세요.", "err");
+      } finally {
+        reqSubmitting = false;
+        btn.disabled = false;
+      }
     }
 
     // ---- 일본어 회화 문장 ----
@@ -4123,7 +4425,7 @@
         }
         const tail = onOmiyage ? "<b>전체</b> 지역 칩을 누르거나 검색어를 지워 보세요." : "<b>전체</b> 탭·배지를 눌러 보세요.";
         content.innerHTML = `<div class="empty"><b>조건에 맞는 상품이 없어요</b><br>${
-          cond ? `${cond} 조합을 바꾸거나 ${tail}` : "위 입력창에서 상품을 추가해 보세요."
+          cond ? `${cond} 조합을 바꾸거나 ${tail}` : "다른 탭·배지를 눌러 보세요."
         }${hint}</div>`;
       } else if (onOmiyage) {
         let html = "";
@@ -4446,38 +4748,6 @@
       if (item) { item.store = newStore; save(); render(); }
     }
 
-    function addItem() {
-      const input = document.getElementById("nameInput");
-      const name = input.value.trim();
-      if (!name) return;
-
-      const hit = classifyProduct(name);
-      items.push({
-        id: "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 4),
-        name,
-        store: hit ? hit.store : "공통",
-        region: hit ? (hit.region || null) : null,
-        img: hit ? hit.img : null,
-        price: hit ? hit.price : 0,
-        tag: hit ? hit.tag : "직접 추가",
-        honsul: hit ? !!hit.honsul : false,
-        recovery: hit ? !!hit.recovery : false,
-        morning: hit ? !!hit.morning : false,
-        carryon: hit ? !!hit.carryon : false,
-        protein: hit ? !!hit.protein : false,
-        desc: hit ? hit.desc : "",
-        addedDate: hit ? (hit.addedDate || null) : null,
-        qty: 0,
-        purchased: false
-      });
-
-      input.value = "";
-      query = "";
-      save();
-      render();
-      showToast(hit ? `'${name}' → ${hit.store}에 추가 (사진·가격 자동 매칭)` : `'${name}' → 공통에 추가했어요`);
-    }
-
     document.getElementById("imgPicker").addEventListener("change", function (e) {
       const file = e.target.files[0];
       if (!file || !pendingImageItemId) return;
@@ -4632,7 +4902,7 @@
       // 가로 스크롤 영역·폼·모달 위에서는 화면을 넘기지 않는다
       if (e.target.closest && e.target.closest(".subtabs, .subtab, .store-tabs, .filter-bar, .region-bar, .chip-btn, .fchip, .rchip, .tab, .sheet, .zoom-pop, .rate-pop, .detail, input, select")) return;
       if (dt > 700 || Math.abs(dx) < 70 || Math.abs(dy) > 60) return;
-      const order = ["shop", "omiyage", "phrase"];
+      const order = ["shop", "omiyage", "phrase", "requests"];
       const idx = order.indexOf(screen);
       if (dx < 0 && idx < order.length - 1) setScreen(order[idx + 1]);
       else if (dx > 0 && idx > 0) setScreen(order[idx - 1]);
