@@ -2262,7 +2262,7 @@
     // 최상단 '✈️ 오미야게' 화면 전용 가게 정보 (편의점 매대 상품이 아닌 공항·백화점·지역 명물)
     const OMIYAGE_STORE = { id: "OMIYAGE", label: "지역·공항 오미야게", logo: null, tabText: "✈️ 오미야게", headerText: "✈️ 지역·공항 오미야게" };
 
-    // 198종 카탈로그 (2026-12-22 기준 세후 가격) — 12/15 정기 발매 16종 + 12/20 추가 11종 + 12/21 추가 12종 + 12/22 추가 15종 (+ 별도 오미야게 41종)
+    // 216종 카탈로그 (2026-12-23 기준 세후 가격) — 12/15 정기 발매 16종 + 12/20 추가 11종 + 12/21 추가 12종 + 12/22 추가 15종 + 12/23 혼술 안주 18종 (+ 별도 오미야게 41종)
     const CATALOG = [
       /* ── LAWSON 18 ── */
       { id: "1", addedDate: "2026-12-01", name: "가라아게쿤", store: "LAWSON", img: "images/karaagekun.png", price: 288, tag: "판매량·인기 1위", honsul: true,
@@ -2898,7 +2898,68 @@
         keys: ["블랙썬더 슈거밀크", "인피니티 슈거밀크", "ブラックサンダー インフィニティシュガーミルク", "シュガーミルク"] },
       { id: "240", addedDate: "2026-12-22", name: "와플콘 키쿄 신겐모치맛", store: "7-ELEVEN", img: "images/seven-waffle-cone-kikyo-shingen-mochi.png", price: 322, tag: "신상·콜라보",
         desc: "야마나시 명과 '키쿄 신겐모치'를 키쿄야 감수로 와플콘에. 흑밀·키나코 아이스에 흑밀 소스와 모치 소스를 2겹으로 말았어요, 322엔 · 12/22 전국 수량한정",
-        keys: ["신겐모치", "시키겐모치", "와플콘 신겐모치", "桔梗信玄餅", "信玄餅"] }
+        keys: ["신겐모치", "시키겐모치", "와플콘 신겐모치", "桔梗信玄餅", "信玄餅"] },
+
+      /* ── 2026-12-23 추가: SNS·커뮤니티 화제 혼술 안주(おつまみ) 18종 — 3사 공식 상품 페이지·전국 판매 확인 (편의점 216종) ── */
+      /* ── 7-ELEVEN 6종 ── */
+      { id: "241", addedDate: "2026-12-23", name: "7프리미엄 훈제풍 반숙 삶은 달걀 2개입", store: "7-ELEVEN", img: "images/seven-smoked-halfboiled-egg.jpg", price: 246, tag: "SNS·커뮤추천", honsul: true,
+        desc: "훈제 간장 양념에 반숙으로 익힌 삶은 달걀 2개입. 73kcal·단백질 6.3g으로 부담이 적어 술안주로 인기 · 전국",
+        keys: ["훈제 반숙 달걀", "반숙란", "燻製風 半熟煮たまご", "燻製風半熟煮たまご", "半熟煮たまご"] },
+      { id: "242", addedDate: "2026-12-23", name: "7프리미엄 모래주머니 숯불구이 70g", store: "7-ELEVEN", img: "images/seven-sunagimo-charcoal.png", price: 311, tag: "SNS·커뮤추천", honsul: true,
+        desc: "국산 닭 모래주머니(砂肝)를 숯불에 구워 낸 고소한 향과 오돌오돌 식감. 101kcal·단백질 18.3g · 전국",
+        keys: ["砂肝の炭火焼", "砂肝", "모래주머니", "똥집"] },
+      { id: "243", addedDate: "2026-12-23", name: "7프리미엄 스모크 탄", store: "7-ELEVEN", img: "images/seven-smoke-tan.png", price: 279, tag: "SNS·커뮤추천", honsul: true,
+        desc: "쫄깃한 돼지 혀(タン)를 훈제한 안주. 147kcal·단백질 14.3g, 레몬 한 조각과 잘 어울려요 · 전국",
+        keys: ["スモークタン", "스모크탄", "스모크 탄"] },
+      { id: "244", addedDate: "2026-12-23", name: "7프리미엄 생햄 로스", store: "7-ELEVEN", img: "images/seven-namaham-loin.png", price: 203, tag: "SNS·커뮤추천", honsul: true,
+        desc: "벚나무 칩으로 스모크한 스페인산 돼지 로스 생햄. 67kcal·단백질 8.7g, 그대로 먹거나 샐러드에 올려도 좋아요 · 전국",
+        keys: ["生ハムロース", "생햄 로스", "생햄"] },
+      { id: "245", addedDate: "2026-12-23", name: "7프리미엄 호사키 멘마", store: "7-ELEVEN", img: "images/seven-hosaki-menma.png", price: 160, tag: "SNS·커뮤추천", honsul: true,
+        desc: "고추의 은은한 매운맛과 아삭한 식감을 살린 대나무순 절임. 53kcal로 라멘 토핑·안주 모두 잘 어울려요 · 전국",
+        keys: ["穂先メンマ", "호사키 멘마", "멘마"] },
+      { id: "246", addedDate: "2026-12-23", name: "7프리미엄 마늘간장 향 오징어구이", store: "7-ELEVEN", img: "images/seven-garlic-shoyu-ika-yaki.png", price: 300, tag: "스테디", honsul: true,
+        desc: "부드러운 오징어 귀를 다진 마늘과 간장 양념으로 구워 낸 반찬 겸 안주. 53kcal·단백질 8.7g · 전국",
+        keys: ["にんにく醤油香るいか焼", "いか焼", "오징어구이", "마늘 오징어"] },
+
+      /* ── LAWSON 6종 ── */
+      { id: "247", addedDate: "2026-12-23", name: "크림치즈 생햄 롤", store: "LAWSON", img: "images/lawson-creamcheese-prosciutto.png", price: 570, tag: "SNS·커뮤추천", honsul: true,
+        desc: "촉촉한 생햄으로 크림치즈를 감싼 로손 프리미엄 안주 6개입. SNS에서 '먹으면 날아간다'며 화제 · 전국(오키나와·나추럴로손 일부 제외)",
+        keys: ["クリームチーズ生ハム巻き", "크림치즈 생햄", "생햄 롤", "크림치즈 생햄 롤"] },
+      { id: "248", addedDate: "2026-12-23", name: "두툼 멘마", store: "LAWSON", img: "images/lawson-thick-menma.png", price: 181, tag: "SNS·커뮤추천", honsul: true,
+        desc: "도톰하게 썬 멘마를 달콤매콤한 양념과 라유 향으로 조린 85g. 그냥 안주로도 좋아 '술이 순삭' 후기가 화제 · 전국",
+        keys: ["太切りメンマ", "두툼 멘마", "멘마"] },
+      { id: "249", addedDate: "2026-12-23", name: "이부리가코 치즈", store: "LAWSON", img: "images/lawson-iburigakko-cheese.png", price: 305, tag: "SNS·커뮤추천", honsul: true,
+        desc: "아키타 명물 이부리가코 훈연 절임을 어묵 시트에 샌드한 치즈 안주 32g. 119kcal, 와인·술안주로 SNS 화제 · 전국(나추럴로손 일부 제외)",
+        keys: ["いぶりがっこチーズ", "이부리가코 치즈", "いぶりがっこ"] },
+      { id: "250", addedDate: "2026-12-23", name: "스모크 치즈", store: "LAWSON", img: "images/lawson-smoke-cheese.png", price: 254, tag: "스테디", honsul: true,
+        desc: "국산 산벚나무 칩으로 훈연한 향긋한 스모크 치즈 50g. 170kcal·단백질 11.1g · 전국",
+        keys: ["スモークチーズ", "스모크 치즈"] },
+      { id: "251", addedDate: "2026-12-23", name: "숯불 닭꼬치 (타레)", store: "LAWSON", img: "images/lawson-charbroiled-yakitori-tare.png", price: 343, tag: "스테디", honsul: true,
+        desc: "숯불에 구운 닭고기를 달콤짭짤한 타레로 마무리한 145g. 222kcal·단백질 24.2g · 전국(일부 매장 제외)",
+        keys: ["炭火焼鳥(たれ)", "炭火焼鳥", "숯불 닭꼬치", "야키토리"] },
+      { id: "252", addedDate: "2026-12-23", name: "숯불 닭껍질꼬치 (유자후추)", store: "LAWSON", img: "images/lawson-charbroiled-kawa-yuzukosho.png", price: 235, tag: "스테디", honsul: true,
+        desc: "숯불에 구운 닭껍질에 규슈산 유자후추를 더한 80g. 230kcal · 전국(일부 매장 제외)",
+        keys: ["炭火焼鳥かわ", "숯불 닭껍질", "유자후추", "柚子胡椒"] },
+
+      /* ── FamilyMart 6종 ── */
+      { id: "253", addedDate: "2026-12-23", name: "훈연 향 스모크 치즈", store: "FamilyMart", img: "images/famima-smoke-cheese.png", price: 250, tag: "스테디", honsul: true,
+        desc: "벚나무 칩으로 훈연한 5종 치즈 블렌드의 한입 스모크 치즈. 232엔(세전) · 전국",
+        keys: ["燻製薫るスモークチーズ", "스모크 치즈", "훈연 치즈"] },
+      { id: "254", addedDate: "2026-12-23", name: "생 살라미", store: "FamilyMart", img: "images/famima-nama-salami.png", price: 240, tag: "스테디", honsul: true,
+        desc: "감칠맛을 끌어낸 생 살라미. 와인·맥주 안주로 좋아요 · 223엔(세전)·전국",
+        keys: ["生サラミ", "생 살라미", "살라미"] },
+      { id: "255", addedDate: "2026-12-23", name: "타코와사비 2개입", store: "FamilyMart", img: "images/famima-takowasabi.png", price: 420, tag: "스테디", honsul: true,
+        desc: "문어를 와사비 간장에 버무린 안주 2개입. 일본주와 잘 어울려요 · 389엔(세전)·전국",
+        keys: ["たこわさび", "타코와사비", "タコわさび"] },
+      { id: "256", addedDate: "2026-12-23", name: "두툼 멘마 (라멘·안주용)", store: "FamilyMart", img: "images/famima-thick-menma.png", price: 196, tag: "스테디", honsul: true,
+        desc: "라멘 토핑으로도, 그냥 안주로도 좋은 두툼 멘마. 182엔(세전) · 전국",
+        keys: ["ラーメンにもおつまみにも 太切りメンマ", "太切りメンマ", "두툼 멘마"] },
+      { id: "257", addedDate: "2026-12-23", name: "반숙 훈제 달걀 2개입", store: "FamilyMart", img: "images/famima-hanjuku-kuntama.png", price: 258, tag: "스테디", honsul: true,
+        desc: "훈연 향을 입힌 반숙 달걀 2개입. 239엔(세전) · 전국",
+        keys: ["半熟くんたま", "반숙 훈제 달걀", "くんたま"] },
+      { id: "258", addedDate: "2026-12-23", name: "벚나무 칩 훈연 메추리알", store: "FamilyMart", img: "images/famima-sakura-chip-uzura.png", price: 278, tag: "SNS·커뮤추천", honsul: true,
+        desc: "메추리알을 벚나무 칩으로 훈연한 안주. 패밀리마트 직원 추천 랭킹 5위에 오른 스테디셀러 · 전국",
+        keys: ["桜チップで薫製したうずらたまご", "うずらたまご", "메추리알", "우즈라"] }
     ].map(p => Object.assign({}, p));
 
     // 최상단 '✈️ 오미야게' 화면 전용 카탈로그 — 공항·백화점·지역 명물 41종 (편의점 매대 상품 아님)
