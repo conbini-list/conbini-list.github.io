@@ -116,15 +116,17 @@
 
     .input-row {
       display: flex;
-      gap: 6px;
+      align-items: stretch;
+      gap: 5px;
     }
     .input-row input {
-      flex: 1;
+      flex: 1 1 auto;
+      min-width: 0;
       height: 38px;
       border: 1.5px solid #e5e8ec;
       border-radius: 10px;
-      padding: 0 12px;
-      font-size: 12.5px;
+      padding: 0 10px;
+      font-size: 12px;
       outline: none;
       background: #f9fafb;
       transition: border-color 0.15s, background 0.15s;
@@ -138,13 +140,14 @@
       background: #fff;
     }
     .add-btn {
+      flex: 0 0 auto;
       height: 38px;
-      padding: 0 13px;
+      padding: 0 10px;
       border: none;
       border-radius: 10px;
       background: var(--blue);
       color: #fff;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -153,16 +156,18 @@
       transform: scale(0.97);
     }
 
-    /* ── 상단 환율 바 ── */
+    /* ── 상단 환율 배지 (검색창 오른쪽에 나란히 — 컴팩트) ── */
     .rate-bar {
-      margin-top: 7px;
-      width: 100%;
+      margin-top: 0;
+      flex: 0 0 auto;
+      width: auto;
+      height: 38px;
       display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 9px;
+      gap: 4px;
+      padding: 0 8px;
       border: 1px solid #e3eaf2;
-      border-radius: 9px;
+      border-radius: 10px;
       background: linear-gradient(180deg, #f8fbff 0%, #f1f7fd 100%);
       cursor: pointer;
       text-align: left;
@@ -170,55 +175,27 @@
       font-family: inherit;
     }
     .rate-bar:active {
-      transform: scale(0.995);
+      transform: scale(0.98);
     }
     .rate-bar .rate-fx {
       font-size: 12px;
       line-height: 1;
     }
     .rate-bar .rate-main {
-      font-size: 11.5px;
+      font-size: 10.5px;
       font-weight: 800;
       color: #1864ab;
-      letter-spacing: -0.3px;
+      letter-spacing: -0.4px;
       white-space: nowrap;
     }
-    .rate-bar .rate-tag {
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: -0.2px;
-      padding: 2px 5px;
-      border-radius: 999px;
-      background: #e7f2ff;
-      color: #1864ab;
-      border: 1px solid #c7dcf5;
-      white-space: nowrap;
-    }
-    .rate-bar .rate-tag.manual {
-      background: #fff4e6;
+    .rate-bar.manual .rate-main {
       color: #d9480f;
-      border-color: #ffd8a8;
     }
-    .rate-bar .rate-tag.stale {
-      background: #f1f3f5;
-      color: #6b7684;
-      border-color: #e5e8ec;
-    }
-    .rate-bar .rate-time {
-      font-size: 9.5px;
-      font-weight: 600;
-      color: #9aa3ab;
-      white-space: nowrap;
-    }
+    /* 컴팩트 배지에서는 상태 문구·시각·새로고침 아이콘을 감추고, 상세는 탭해서 여는 팝업에서 본다 */
+    .rate-bar .rate-tag,
+    .rate-bar .rate-time,
     .rate-bar .rate-refresh {
-      margin-left: auto;
-      font-size: 12px;
-      color: #1864ab;
-      line-height: 1;
-      display: inline-block;
-    }
-    .rate-bar .rate-refresh.spin {
-      animation: rate-spin 0.8s linear infinite;
+      display: none;
     }
     @keyframes rate-spin {
       to { transform: rotate(360deg); }
@@ -494,11 +471,11 @@
       line-height: 1.1;
       white-space: nowrap;
     }
-    /* 통합 배지 4종 — 모양은 같게, 색으로만 구분 */
-    /* 먹어본 추천템 — 핑크 */
-    .tag-pick {
+    /* 통합 배지 4종 + 혼술템 — 모양은 같게, 색으로만 구분 */
+    /* 혼술템 (안주·혼술용) — 오렌지 */
+    .tag-honsul {
       color: #fff;
-      background: #e64980;
+      background: #e8590c;
     }
     /* 판매량·인기 1위 — 골드/앰버 */
     .tag-rank {
@@ -561,12 +538,19 @@
       height: 100%;
       object-fit: contain;
     }
-    .card .badge {
+    .card .badge-wrap {
       position: absolute;
       top: 6px;
       left: 6px;
+      right: 6px;
       z-index: 2;
-      max-width: calc(100% - 12px);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      pointer-events: none;
+    }
+    .card .badge-wrap .badge {
+      max-width: 100%;
       overflow: hidden;
       text-overflow: ellipsis;
     }
@@ -685,8 +669,11 @@
       line-height: 1.25;
       color: #1a1d20;
     }
-    .row-info .badge {
+    .row-info .row-badges {
       align-self: flex-start;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
       margin-top: 5px;
     }
     .row-desc {
@@ -1370,7 +1357,7 @@
       display: flex;
     }
 
-    /* ── 화면 전환 (상품 | 오미야게 | 일본어 회화 | 추가 요청) ── */
+    /* ── 화면 전환 (상품 | 오미야게 | 일본어 회화) ── */
     .screen-switch {
       display: flex;
       gap: 2px;
@@ -1490,22 +1477,18 @@
       font-weight: 800;
     }
 
-    /* ── 배지 필터 칩바 ── */
+    /* ── 배지 필터 칩바 (가로 스크롤 없이 여러 줄로 줄바꿈) ── */
     .filter-bar {
       position: sticky;
       top: calc(var(--top-h) + var(--tabs-h, 50px));
       z-index: 24;
       display: flex;
-      gap: 4px;
-      padding: 7px 9px 8px;
+      flex-wrap: wrap;
+      gap: 4px 3px;
+      padding: 6px 8px 7px;
       background: #fff;
       border-bottom: 1px solid var(--line);
-      overflow-x: auto;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-    }
-    .filter-bar::-webkit-scrollbar {
-      display: none;
+      overflow: hidden;
     }
     .fchip {
       flex: 0 0 auto;
@@ -1548,14 +1531,15 @@
     .fchip.zero:not(.active) {
       opacity: 0.42;
     }
-    /* 아주 좁은 화면: 개수 표시를 빼고 '전체 + 4개'가 한 줄에 들어오게 */
+    /* 아주 좁은 화면: 개수 표시를 빼고 '전체 + 5개'가 1~2줄에 들어오게 */
     @media (max-width: 430px) {
       .filter-bar {
-        padding: 7px 8px 8px;
+        padding: 6px 8px 7px;
       }
       .fchip {
         font-size: 9.5px;
         padding: 4px 5px;
+        gap: 4px;
       }
       .fchip .n {
         display: none;
@@ -1715,8 +1699,7 @@
     .app.phrase-mode #phraseScreen {
       display: block;
     }
-    .app.phrase-mode .region-bar,
-    .app.requests-mode .region-bar {
+    .app.phrase-mode .region-bar {
       display: none !important;
     }
     body.phrase-mode .cartbar,
@@ -1816,200 +1799,6 @@
     }
     .phrase-foot {
       margin-top: 20px;
-      text-align: center;
-      font-size: 10.5px;
-      color: #adb5bd;
-      line-height: 1.6;
-    }
-
-    /* ── 추가 요청 화면 ── */
-    #requestsScreen {
-      display: none;
-    }
-    .app.requests-mode #content,
-    .app.requests-mode .subtabs,
-    .app.requests-mode .store-tabs,
-    .app.requests-mode .filter-bar,
-    .app.requests-mode .region-bar,
-    .app.requests-mode .input-row,
-    .app.requests-mode .rate-bar,
-    .app.requests-mode .controls {
-      display: none;
-    }
-    .app.requests-mode #requestsScreen {
-      display: block;
-    }
-    body.requests-mode .cartbar,
-    body.requests-mode .scroll-top-btn {
-      display: none !important;
-    }
-    .req-screen {
-      padding: 10px 12px 28px;
-    }
-    .req-intro {
-      background: #fff8e6;
-      border: 1px solid #ffe3a3;
-      border-radius: 11px;
-      padding: 10px 11px;
-      font-size: 11.5px;
-      line-height: 1.55;
-      color: #8a5a00;
-      font-weight: 600;
-    }
-    .req-form {
-      display: flex;
-      gap: 6px;
-      margin-top: 10px;
-    }
-    .req-form input {
-      flex: 1 1 auto;
-      min-width: 0;
-      height: 42px;
-      border: 1px solid #dee2e6;
-      border-radius: 11px;
-      padding: 0 12px;
-      font-size: 13px;
-      font-family: inherit;
-      color: #1a1d20;
-      background: #fff;
-      outline: none;
-      letter-spacing: -0.2px;
-    }
-    .req-form input::placeholder {
-      color: #adb5bd;
-      font-size: 12px;
-    }
-    .req-form input:focus {
-      border-color: #1a1d20;
-      box-shadow: 0 0 0 2px rgba(26, 29, 32, 0.08);
-    }
-    .req-submit {
-      flex: 0 0 auto;
-      height: 42px;
-      padding: 0 15px;
-      border: none;
-      border-radius: 11px;
-      background: #1a1d20;
-      color: #fff;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-      cursor: pointer;
-    }
-    .req-submit:disabled {
-      opacity: 0.45;
-      cursor: default;
-    }
-    .req-feedback {
-      min-height: 16px;
-      margin-top: 6px;
-      padding: 0 2px;
-      font-size: 11px;
-      font-weight: 700;
-      line-height: 1.45;
-    }
-    .req-feedback.ok {
-      color: #2b8a3e;
-    }
-    .req-feedback.err {
-      color: #c92a2a;
-    }
-    .req-list-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 14px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--line);
-      font-size: 13px;
-      font-weight: 800;
-      color: #343a40;
-      letter-spacing: -0.3px;
-    }
-    .req-count {
-      display: inline-block;
-      min-width: 18px;
-      text-align: center;
-      font-size: 10px;
-      font-weight: 700;
-      color: #6b7684;
-      background: #f1f3f5;
-      padding: 2px 6px;
-      border-radius: 999px;
-      margin-left: 3px;
-    }
-    .req-refresh {
-      border: 1px solid #dee2e6;
-      background: #fff;
-      border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 10.5px;
-      font-weight: 800;
-      color: #495057;
-      cursor: pointer;
-    }
-    .req-list {
-      margin-top: 8px;
-    }
-    .req-item {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: #fff;
-      padding: 10px 12px;
-      margin-bottom: 7px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
-    }
-    .req-text {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #1a1d20;
-      line-height: 1.45;
-      letter-spacing: -0.2px;
-      word-break: break-word;
-      overflow-wrap: anywhere;
-    }
-    .req-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 6px;
-    }
-    .req-time {
-      font-size: 10.5px;
-      font-weight: 600;
-      color: #868e96;
-    }
-    .req-pill {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      letter-spacing: -0.2px;
-      white-space: nowrap;
-    }
-    .req-pill.wait {
-      background: #fff3bf;
-      color: #8a5a00;
-    }
-    .req-pill.done {
-      background: #d3f9d8;
-      color: #2b8a3e;
-    }
-    .req-state {
-      padding: 26px 10px;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 600;
-      color: #868e96;
-      line-height: 1.55;
-    }
-    .req-state.err {
-      color: #c92a2a;
-    }
-    .req-foot {
-      margin-top: 18px;
       text-align: center;
       font-size: 10.5px;
       color: #adb5bd;
@@ -2327,7 +2116,6 @@
         <button class="active" data-screen="shop" onclick="setScreen('shop')" role="tab">🛍️ 상품</button>
         <button data-screen="omiyage" onclick="setScreen('omiyage')" role="tab">✈️ 오미야게</button>
         <button data-screen="phrase" onclick="setScreen('phrase')" role="tab">🗣️ 일본어 회화</button>
-        <button data-screen="requests" onclick="setScreen('requests')" role="tab">💬 추가 요청</button>
       </div>
       <div class="subtabs" id="subTabs" role="tablist" aria-label="상품 세부 탭"></div>
       <div class="topbar-head">
@@ -2346,20 +2134,20 @@
         <input
           type="text"
           id="nameInput"
-          placeholder="상품 검색 · 직접 추가도 여기서"
+          placeholder="상품 검색 · 직접 추가"
+          aria-label="상품 검색 또는 직접 추가"
           oninput="onSearch(this.value)"
           onkeydown="if(event.key==='Enter') addItem()"
         />
         <button class="add-btn" onclick="addItem()">추가</button>
+        <button class="rate-bar" id="rateBar" onclick="openRate()" aria-label="엔화 환율 보기·변경 (무료 환율 API · 하루 1회 갱신)">
+          <span class="rate-fx">💴</span>
+          <span class="rate-main" id="rateMain">100엔 = 830원</span>
+          <span class="rate-tag stale" id="rateTag">환율 확인 중</span>
+          <span class="rate-time" id="rateTime"></span>
+          <span class="rate-refresh" id="rateRefresh">↻</span>
+        </button>
       </div>
-
-      <button class="rate-bar" id="rateBar" onclick="openRate()" aria-label="엔화 환율 보기·변경 (무료 환율 API · 하루 1회 갱신)">
-        <span class="rate-fx">💴</span>
-        <span class="rate-main" id="rateMain">100엔 = 830원</span>
-        <span class="rate-tag stale" id="rateTag">환율 확인 중</span>
-        <span class="rate-time" id="rateTime"></span>
-        <span class="rate-refresh" id="rateRefresh">↻</span>
-      </button>
     </div>
 
     <div class="store-tabs" id="storeTabs"></div>
@@ -2367,7 +2155,6 @@
     <div class="region-bar" id="regionBar" role="group" aria-label="오미야게 지역 필터"></div>
     <div id="content"></div>
     <div id="phraseScreen"></div>
-    <div id="requestsScreen"></div>
   </div>
 
   <button class="cartbar empty" id="cartBar" onclick="openCart()" aria-label="장바구니 열기">
@@ -2478,13 +2265,13 @@
     // 198종 카탈로그 (2026-12-22 기준 세후 가격) — 12/15 정기 발매 16종 + 12/20 추가 11종 + 12/21 추가 12종 + 12/22 추가 15종 (+ 별도 오미야게 41종)
     const CATALOG = [
       /* ── LAWSON 18 ── */
-      { id: "1", addedDate: "2026-12-01", name: "가라아게쿤", store: "LAWSON", img: "images/karaagekun.png", price: 288, tag: "판매량·인기 1위",
+      { id: "1", addedDate: "2026-12-01", name: "가라아게쿤", store: "LAWSON", img: "images/karaagekun.png", price: 288, tag: "판매량·인기 1위", honsul: true,
         desc: "5조각 갓 튀긴 닭다리살. 로손 매출 1위·시즈오카 점포당 판매 1위",  /* 2025 로손 오리지널 매출 1~3위 독점, 2026.7 시즈오카 판매 1위 */
         keys: ["가라아게", "까라아게", "からあげクン"] },
       { id: "2", addedDate: "2026-12-01", name: "프리미엄 롤케이크", store: "LAWSON", img: "images/rollcake.png", price: 214, tag: "스테디",
         desc: "생크림 100%에 폭신 시트. 5억 개 팔린 로손 대표 디저트",
         keys: ["롤케이크", "우치카페", "ロールケーキ"] },
-      { id: "3", addedDate: "2026-12-01", name: "가라아게쿤 황금치킨", store: "LAWSON", img: "images/karaage_gold.png", price: 298, tag: "신상·콜라보",
+      { id: "3", addedDate: "2026-12-01", name: "가라아게쿤 황금치킨", store: "LAWSON", img: "images/karaage_gold.png", price: 298, tag: "신상·콜라보", honsul: true,
         desc: "크리스마스 치킨맛 재현. 12/7까지 1개 더 들어요",
         keys: ["황금치킨", "黄金チキン"] },
       { id: "4", addedDate: "2026-12-01", name: "도라모찌 팥&휩", store: "LAWSON", img: "images/doramocchi_anko.png", price: 214, tag: "판매량·인기 1위",
@@ -2505,7 +2292,7 @@
       { id: "26", addedDate: "2026-12-01", name: "모찌롤", store: "LAWSON", img: "images/lawson_mochi_roll.png", price: 354, tag: "SNS·커뮤추천",
         desc: "롤케이크 싫어해도 맛있다는 그 롤. 6조각이라 나눠 먹기 좋아요",
         keys: ["모찌 식감 롤", "もち食感ロール"] },
-      { id: "27", addedDate: "2026-12-01", name: "L치키 레귤러", store: "LAWSON", img: "images/lawson_lchiki.png", price: 248, tag: "SNS·커뮤추천",
+      { id: "27", addedDate: "2026-12-01", name: "L치키 레귤러", store: "LAWSON", img: "images/lawson_lchiki.png", price: 248, tag: "SNS·커뮤추천", honsul: true,
         desc: "흑후추 간이 확 오는 로손 대표 후라이드. 파미치키와 비교 필수",
         keys: ["L치키", "엘치키", "Lチキ"] },
 
@@ -2565,7 +2352,7 @@
       { id: "30", addedDate: "2026-12-01", name: "몽고탄멘 나카모토", store: "7-ELEVEN", img: "images/seven_mongolian.png", price: 259, tag: "SNS·커뮤추천",
         desc: "한국인이 사랑하는 그 컵라면. 매콤 미소+두부까지 재현",
         keys: ["몽고탄멘", "나카모토", "蒙古タンメン"] },
-      { id: "31", addedDate: "2026-12-01", name: "치즈타라", store: "7-ELEVEN", img: "images/seven_cheetara.png", price: 138, tag: "SNS·커뮤추천",
+      { id: "31", addedDate: "2026-12-01", name: "치즈타라", store: "7-ELEVEN", img: "images/seven_cheetara.png", price: 138, tag: "SNS·커뮤추천", honsul: true,
         desc: "짭조름 쫀득한 치즈 안주. 사케·맥주 옆에 두면 위험",
         keys: ["치즈 타라", "チータラ"] },
       { id: "32", addedDate: "2026-12-01", name: "낫토마키", store: "7-ELEVEN", img: "images/seven_nattomaki.png", price: 213, tag: "SNS·커뮤추천",
@@ -2591,7 +2378,7 @@
       { id: "58", addedDate: "2026-12-02", name: "하겐다즈 마차 쇼콜라 타르트", store: "7-ELEVEN", img: "images/seven-hagendazs-matcha-tart.png", price: 475, tag: "SNS·커뮤추천",
         desc: "세븐 한정. 진한 말차+라즈베리+타르트쿠키, 하트 초콜릿까지",
         keys: ["하겐다즈", "スペシャリテ", "抹茶ショコラタルト"] },
-      { id: "59", addedDate: "2026-12-02", name: "나나치키", store: "7-ELEVEN", img: "images/seven-nanachiki.png", price: 251, tag: "판매량·인기 1위",
+      { id: "59", addedDate: "2026-12-02", name: "나나치키", store: "7-ELEVEN", img: "images/seven-nanachiki.png", price: 251, tag: "판매량·인기 1위", honsul: true,
         desc: "ID레시트 구매데이터 핫스낵 1위 · 세븐 대표 치킨",  /* 핫스낵 구매자율 31.4%(2025 겨울) */
         keys: ["나나치키", "나나치킨", "ななチキ"] },
 
@@ -2599,7 +2386,7 @@
       { id: "60", addedDate: "2026-12-02", name: "초코생산도", store: "7-ELEVEN", img: "images/seven-choco-nama-sand.png", price: 237, tag: "SNS·커뮤추천",
         desc: "케이크 시트에 휩크림 샌드해 초코 코팅. 생초코파이보다 낫다는 후기",
         keys: ["초코생산도", "초코 생산도", "チョコ生サンド"] },
-      { id: "61", addedDate: "2026-12-02", name: "세븐 오뎅 (무)", store: "7-ELEVEN", img: "images/seven-oden-daikon.png", price: 130, tag: "SNS·커뮤추천",
+      { id: "61", addedDate: "2026-12-02", name: "세븐 오뎅 (무)", store: "7-ELEVEN", img: "images/seven-oden-daikon.png", price: 130, tag: "SNS·커뮤추천", honsul: true,
         desc: "겨울 오뎅 기본템. 맛이 깊게 밴 무 하나, 컵에 담아 국물까지",
         keys: ["오뎅", "오뎅무", "おでん", "味しみ大根"] },
       { id: "62", addedDate: "2026-12-02", name: "음용 돈베이 다시캔", store: "7-ELEVEN", img: "images/seven-nomu-donbei.png", price: 170, tag: "SNS·커뮤추천",
@@ -2619,7 +2406,7 @@
       { id: "14", addedDate: "2026-12-01", name: "수플레푸딩", store: "FamilyMart", img: "images/souffle.jpg", price: 360, tag: "스테디",
         desc: "치즈 수플레+카스타드 푸딩 2층. 패미마 디저트의 원조",
         keys: ["스프레 푸린", "スフレ・プリン", "슈플레"] },
-      { id: "15", addedDate: "2026-12-01", name: "파미치키", store: "FamilyMart", img: "images/famichiki.jpg", price: 248, tag: "판매량·인기 1위",
+      { id: "15", addedDate: "2026-12-01", name: "파미치키", store: "FamilyMart", img: "images/famichiki.jpg", price: 248, tag: "판매량·인기 1위", honsul: true,
         desc: "뼈 없는 닭다리살 튀김. 패미마 매출 No.1 대표 상품",  /* 패밀리마트 공식 보도자료 2026.7.7 */
         keys: ["패미치키", "ファミチキ"] },
       { id: "16", addedDate: "2026-12-01", name: "사쿠토 삼각 치즈케이크", store: "FamilyMart", img: "images/triangle_cheese.png", price: 278, tag: "판매량·인기 1위",
@@ -2634,7 +2421,7 @@
       { id: "19", addedDate: "2026-12-01", name: "모찌모찌 쇼콜라 크레페", store: "FamilyMart", img: "images/mochimochi_crepe.png", price: 278, tag: "신상·콜라보",
         desc: "쫀득 초코 크레이프에 초코크림+파삭 초콜릿",
         keys: ["모찌모찌", "쇼콜라 크레페", "もちもちショコラ"] },
-      { id: "34", addedDate: "2026-12-01", name: "이모켄피", store: "FamilyMart", img: "images/fm_imokenpi.png", price: 158, tag: "SNS·커뮤추천",
+      { id: "34", addedDate: "2026-12-01", name: "이모켄피", store: "FamilyMart", img: "images/fm_imokenpi.png", price: 158, tag: "SNS·커뮤추천", honsul: true,
         desc: "국산 고구마로 만든 쫀득 고구마스틱. 안주 겸 간식",
         keys: ["이모켄피", "고구마스틱", "いもけんぴ"] },
       { id: "35", addedDate: "2026-12-01", name: "스트로베리 프라페", store: "FamilyMart", img: "images/fm_strawberry_frappe.png", price: 380, tag: "SNS·커뮤추천",
@@ -2656,7 +2443,7 @@
         keys: ["오페라", "オペラケーキ"] },
 
       /* ── 2026-12-02 추가: SNS·커뮤추천 ── */
-      { id: "65", addedDate: "2026-12-02", name: "스파이시 치킨", store: "FamilyMart", img: "images/fm-spicy-chicken.png", price: 220, tag: "SNS·커뮤추천",
+      { id: "65", addedDate: "2026-12-02", name: "스파이시 치킨", store: "FamilyMart", img: "images/fm-spicy-chicken.png", price: 220, tag: "SNS·커뮤추천", honsul: true,
         desc: "파미치키보다 매콤한 쪽. 매운맛 당길 때 이거",
         keys: ["스파이시치킨", "스파이시 치킨", "スパイシーチキン"] },
       { id: "68", addedDate: "2026-12-02", name: "더블 크림 샌드", store: "FamilyMart", img: "images/fm-double-cream-sand.png", price: 198, tag: "SNS·커뮤추천",
@@ -2691,7 +2478,7 @@
       { id: "77", addedDate: "2026-12-02", name: "초코 크림 츄로키", store: "FamilyMart", img: "images/famima-choco-churro.png", price: 198, tag: "신상·콜라보",
         desc: "겉 초코 코팅, 속 초코크림 츄로. 12/1 초코 축제 신상",
         keys: ["츄로키", "추로스", "チュロッキー"] },
-      { id: "78", addedDate: "2026-12-02", name: "자가리코 샐러드", store: "공통", img: "images/jagariko-salad.png", price: 213, tag: "스테디",
+      { id: "78", addedDate: "2026-12-02", name: "자가리코 샐러드", store: "공통", img: "images/jagariko-salad.png", price: 213, tag: "스테디", honsul: true,
         desc: "일본 감자스틱 대표템. 짭짤담백해 이동 중 간식으로 최고",
         keys: ["자가리코", "쟈가리코", "じゃがりこ"] },
       { id: "79", addedDate: "2026-12-02", name: "블랙썬더 한입 사이즈", store: "공통", img: "images/black-thunder-bite.png", price: 129, tag: "스테디",
@@ -2791,7 +2578,7 @@
       { id: "98", addedDate: "2026-12-08", name: "라이온 커피 와플", store: "FamilyMart", img: "images/famima-lion-coffee-waffle.png", price: 223, tag: "신상·콜라보",
         desc: "라이온커피 콜라보 와플. 아라비카 커피 향 진한 패미마 한정",
         keys: ["라이온커피", "와플", "ワッフル"] },
-      { id: "99", addedDate: "2026-12-08", name: "홋카이도 유업 후르츠 샐러드 요거트", store: "공통", img: "images/common-hokunyu-fruit-yogurt.png", price: 266, tag: "먹어본 추천템",
+      { id: "99", addedDate: "2026-12-08", name: "홋카이도 유업 후르츠 샐러드 요거트", store: "공통", img: "images/common-hokunyu-fruit-yogurt.png", price: 266, tag: "스테디",
         desc: "직접 먹고 반한 요거트. 귤·백도·파인애플·포도 대왕 과육이 진한 생유 요거트에",
         keys: ["후르츠 샐러드", "요거트", "フルーツサラダヨーグルト"] },
       { id: "100", addedDate: "2026-12-08", name: "하겐다즈 컵 쥬와토 이치고", store: "7-ELEVEN", img: "images/seven-hagendazs-juwa-ichigo.png", price: 460, tag: "신상·콜라보",
@@ -2827,7 +2614,7 @@
       { id: "110", addedDate: "2026-12-08", name: "노무 하치미츠노도아메 (마시는 목캔디)", store: "LAWSON", img: "images/lawson-drink-honey-candy.png", price: 198, tag: "신상·콜라보",
         desc: "로손 한정. 국산 카린+국산 꿀로 만든 마시는 허니 목캔디 200g",
         keys: ["목캔디", "허니", "はちみつのど飴", "飲む"] },
-      { id: "111", addedDate: "2026-12-08", name: "파미치키 흑트러플맛", store: "FamilyMart", img: "images/famima-famichiki-truffle.png", price: 249, tag: "신상·콜라보",
+      { id: "111", addedDate: "2026-12-08", name: "파미치키 흑트러플맛", store: "FamilyMart", img: "images/famima-famichiki-truffle.png", price: 249, tag: "신상·콜라보", honsul: true,
         desc: "크리스마스 한정. 이탈리아산 흑트러플 파우더 입힌 프리미엄 파미치키, 268엔",
         keys: ["파미치키", "트러플", "ファミチキ", "黒トリュフ"] },
 
@@ -2844,7 +2631,7 @@
       { id: "115", addedDate: "2026-12-09", name: "BE:FIRST 코쿠미 미소 아부라소바", store: "FamilyMart", img: "images/famima-miso-aburasoba.png", price: 646, tag: "신상·콜라보",
         desc: "BE:FIRST SHUNTO 감수. 2종 미소+돈코츠 타레에 마늘·고명 가득, 후기 갈린 진한 맛",
         keys: ["미소 아부라소바", "아부라소바", "味噌油そば", "BE:FIRST"] },
-      { id: "116", addedDate: "2026-12-09", name: "극지 흑돈만 코가시조유", store: "FamilyMart", img: "images/famima-kurobutaman-kogashi-shoyu.png", price: 250, tag: "신상·콜라보",
+      { id: "116", addedDate: "2026-12-09", name: "극지 흑돈만 코가시조유", store: "FamilyMart", img: "images/famima-kurobutaman-kogashi-shoyu.png", price: 250, tag: "신상·콜라보", honsul: true,
         desc: "국산 흑돈 100% 만두에 고가시 간장소스 넣은 3중 구조. 겨울 한정, 12/8 발매",
         keys: ["흑돈만", "쿠로부타만", "黒豚まん", "焦がし醤油"] },
       { id: "117", addedDate: "2026-12-09", name: "모리나가 W치즈케이크 아이스", store: "FamilyMart", img: "images/famima-w-cheesecake-ice.png", price: 330, tag: "신상·콜라보",
@@ -2853,7 +2640,7 @@
       { id: "118", addedDate: "2026-12-09", name: "클램차우더 스프 파스타", store: "FamilyMart", img: "images/famima-clam-chowder-pasta.png", price: 550, tag: "신상·콜라보",
         desc: "바지락 진하게 우린 클램차우더에 파스타를 말아 넣은 겨울 컵 파스타",
         keys: ["클램차우더", "스프 파스타", "クラムチャウダー", "スープパスタ"] },
-      { id: "119", addedDate: "2026-12-09", name: "칼비 포테토칩 밀도 하니머스터드맛", store: "FamilyMart", img: "images/famima-honey-mustard-chips.png", price: 198, tag: "신상·콜라보",
+      { id: "119", addedDate: "2026-12-09", name: "칼비 포테토칩 밀도 하니머스터드맛", store: "FamilyMart", img: "images/famima-honey-mustard-chips.png", price: 198, tag: "신상·콜라보", honsul: true,
         desc: "꿀 단맛에 머스터드 알싸함이 겹치는 진한 시즈닝 감자칩. 수량한정, 198엔",
         keys: ["허니머스터드", "감자칩", "ハニーマスタード", "カルビー"] },
       { id: "120", addedDate: "2026-12-09", name: "배덕 메이플&버터&밀크", store: "LAWSON", img: "images/lawson-haitoku-maple-milk.png", price: 238, tag: "SNS·커뮤추천",
@@ -2862,7 +2649,7 @@
       { id: "121", addedDate: "2026-12-09", name: "폭지 배덕 유소바", store: "LAWSON", img: "images/lawson-haitoku-aburasoba.png", price: 324, tag: "SNS·커뮤추천",
         desc: "기름을 더 때려 넣은 790kcal 컵 유소바. '부부카'보다 등지방 많다는 로손 한정",
         keys: ["배덕 유소바", "유소바", "油そば", "爆脂", "明星"] },
-      { id: "122", addedDate: "2026-12-09", name: "감자칩 금단의 갈릭버터맛", store: "LAWSON", img: "images/lawson-garlic-butter-chips.png", price: 214, tag: "SNS·커뮤추천",
+      { id: "122", addedDate: "2026-12-09", name: "감자칩 금단의 갈릭버터맛", store: "LAWSON", img: "images/lawson-garlic-butter-chips.png", price: 214, tag: "SNS·커뮤추천", honsul: true,
         desc: "로손 한정. 갈릭·버터를 진하게 배어들게 한 감자칩 47g, 214엔",
         keys: ["갈릭버터", "ガーリックバター", "山芳"] },
       { id: "123", addedDate: "2026-12-09", name: "베이컨 치즈 리스 에피", store: "LAWSON", img: "images/lawson-wreath-epi.png", price: 214, tag: "신상·콜라보",
@@ -2876,7 +2663,7 @@
       { id: "125", addedDate: "2026-12-11", name: "세븐프리미엄 피스타치오 초코프레첼", store: "7-ELEVEN", img: "images/seven-pistachio-choco-pretzel.png", price: 300, tag: "신상·콜라보",
         desc: "쇼콜라티에 츠치야 코지 감수. 짭짤한 프레첼에 진한 피스타치오 초콜릿을 입힌 12/8 신작",
         keys: ["초코 프레첼", "프레첼", "ピスタチオ", "プレッツェル"] },
-      { id: "126", addedDate: "2026-12-11", name: "이카타코 오코노미 스틱", store: "LAWSON", img: "images/lawson-ika-tako-okonomi-stick.png", price: 225, tag: "SNS·커뮤추천",
+      { id: "126", addedDate: "2026-12-11", name: "이카타코 오코노미 스틱", store: "LAWSON", img: "images/lawson-ika-tako-okonomi-stick.png", price: 225, tag: "SNS·커뮤추천", honsul: true,
         desc: "홍생강·가쓰오부시·아오사 들어간 해산물 오코노미야키맛 어묵 스틱. 57kcal라 안주로 인기",
         keys: ["오코노미 스틱", "이카타코", "いかたこ", "お好みスティック"] },
       { id: "127", addedDate: "2026-12-11", name: "증량 라멘소 콘도르 돼지라멘", store: "FamilyMart", img: "images/famima-extra-ton-ramen.png", price: 698, tag: "신상·콜라보",
@@ -2901,10 +2688,10 @@
         keys: ["치즈 도리아", "도리아", "5種チーズ", "チーズドリア"] },
 
       /* ── 2026-12-14 추가: 12/14(월) 신규 발매 5종 — 12/13(토)은 신규 식품 0건이었다 (총 136종) ── */
-      { id: "133", addedDate: "2026-12-14", name: "포테토칩 콘소메펀치 365%", store: "공통", img: "images/calbee-consomme-punch-365.png", price: 289, tag: "신상·콜라보",
+      { id: "133", addedDate: "2026-12-14", name: "포테토칩 콘소메펀치 365%", store: "공통", img: "images/calbee-consomme-punch-365.png", price: 289, tag: "신상·콜라보", honsul: true,
         desc: "컨소메 풍미를 365%로 끌어올린 82g·449kcal. 컴비니 전용 수량한정, 12/14 발매 당일 '맛 진하다' 후기 폭발",
         keys: ["콘소메펀치", "콘소메", "365", "コンソメパンチ"] },
-      { id: "134", addedDate: "2026-12-14", name: "포테토칩 시아와세버터 365%", store: "공통", img: "images/calbee-shiawase-butter-365.png", price: 289, tag: "신상·콜라보",
+      { id: "134", addedDate: "2026-12-14", name: "포테토칩 시아와세버터 365%", store: "공통", img: "images/calbee-shiawase-butter-365.png", price: 289, tag: "신상·콜라보", honsul: true,
         desc: "버터 배합 365% 증량판. 버터·꿀·파슬리·마스카르포네 4가지 맛이 더 진해진 82g·452kcal",
         keys: ["시아와세 버터", "행복버터", "しあわせバタ", "365"] },
       { id: "135", addedDate: "2026-12-14", name: "컵누들 도미노피자 칠리토마토", store: "공통", img: "images/cupnoodle-domino-pizza-chilitomato.png", price: 267, tag: "신상·콜라보",
@@ -2971,7 +2758,7 @@
       { id: "162", addedDate: "2026-12-16", name: "Uchi Café × Mrs. GREEN APPLE 모치식감 롤 (티라미수)", store: "LAWSON", img: "images/lawson-mrsgreenapple-mochi-roll-tiramisu.jpg", price: 441, tag: "신상·콜라보",
         desc: "줄무늬 모찌 생지에 커피크림·마스카르포네 크림·커피젤리를 넣은 6개입 롤. 촉촉한 티라미수 맛, 487kcal · 12/15 (오키나와·내추럴 로손 제외)",
         keys: ["모치식감 롤", "모찌식감 롤", "もち食感ロール", "ティラミス"] },
-      { id: "163", addedDate: "2026-12-16", name: "가라아게쿤 바질&갈릭맛", store: "LAWSON", img: "images/lawson-karaagekun-basil-garlic.jpg", price: 298, tag: "신상·콜라보",
+      { id: "163", addedDate: "2026-12-16", name: "가라아게쿤 바질&갈릭맛", store: "LAWSON", img: "images/lawson-karaagekun-basil-garlic.jpg", price: 298, tag: "신상·콜라보", honsul: true,
         desc: "미세스 그린 애플 멤버가 고른 크리스마스 고기 요리 콘셉트. 바질·갈릭으로 버무린 5개입, 240kcal · 12/15 (내추럴 로손 제외)",
         keys: ["가라아게쿤 바질", "바질 갈릭", "からあげクン", "バジル＆ガーリック"] },
       { id: "164", addedDate: "2026-12-16", name: "고디바 감독 프리미엄 비프 카레", store: "LAWSON", img: "images/lawson-godiva-premium-beef-curry.jpg", price: 994, tag: "신상·콜라보",
@@ -3021,10 +2808,10 @@
       { id: "178", addedDate: "2026-12-20", name: "스트로베리 휘핑 샌드", store: "FamilyMart", img: "images/famima-strawberry-whip-sand.jpg", price: 348, tag: "신상·콜라보",
         desc: "과육 딸기소스와 딸기 휘핑크림을 가득 넣은 겨울 한정 과일 샌드. 산뜻한 딸기 산미가 먼저 오고 부드러운 휘핑이 받쳐 줘요, 329kcal · 12/15 전국",
         keys: ["딸기 휘핑 샌드", "스트로베리 샌드", "ストロベリーホイップサンド"] },
-      { id: "179", addedDate: "2026-12-20", name: "패미마 프리미엄 치킨 (뼈 있는)", store: "FamilyMart", img: "images/famima-premium-chicken-bone-in.jpg", price: 380, tag: "신상·콜라보",
+      { id: "179", addedDate: "2026-12-20", name: "패미마 프리미엄 치킨 (뼈 있는)", store: "FamilyMart", img: "images/famima-premium-chicken-bone-in.jpg", price: 380, tag: "신상·콜라보", honsul: true,
         desc: "18종 스파이스·허브로 양념한 크리스마스 수량한정 뼈 있는 치킨. BE:FIRST 새 TV CM에 나오고, 12/20~25일엔 2개당 30엔 할인 · 12/15 전국",
         keys: ["프리미엄 치킨", "뼈 있는 치킨", "ファミマプレミアムチキン", "クリスマスチキン"] },
-      { id: "180", addedDate: "2026-12-20", name: "직화구이 로스트 치킨 레그", store: "FamilyMart", img: "images/famima-direct-fire-roast-chicken-leg.jpg", price: 510, tag: "신상·콜라보",
+      { id: "180", addedDate: "2026-12-20", name: "직화구이 로스트 치킨 레그", store: "FamilyMart", img: "images/famima-direct-fire-roast-chicken-leg.jpg", price: 510, tag: "신상·콜라보", honsul: true,
         desc: "달짝지근한 특제 양념으로 직화구이한 뼈 있는 닭다리. 사과즙과 향채를 숨겨 고소하고 전자레인지로 데우면 더 좋아요 · 12/15 전국",
         keys: ["로스트 치킨 레그", "치킨 레그", "直火焼ローストチキンレッグ", "ローストチキン"] },
 
@@ -3053,7 +2840,7 @@
       { id: "221", addedDate: "2026-12-21", name: "캐라파키 발굴 공룡 초콜릿 서티원 콜라보", store: "FamilyMart", img: "images/famima-charapaki-baskin-robbins.png", price: 149, tag: "신상·콜라보",
         desc: "파키파키 부수며 공룡 화석을 뽑아 먹는 '캐라파키 발굴 공룡 초콜릿'이 서티원 인기 맛 '러브 포션 서티원' 풍미로. 디자인 8종(시크릿 1종) · 12/21 오후부터 전국",
         keys: ["캐라파키", "발굴 공룡 초콜릿", "サーティワン", "ラブポーションサーティワン"] },
-      { id: "222", addedDate: "2026-12-21", name: "산리오 캐릭터즈 너를 응원! 포테토 스틱", store: "FamilyMart", img: "images/famima-sanrio-ouen-potato-stick.png", price: 181, tag: "신상·콜라보",
+      { id: "222", addedDate: "2026-12-21", name: "산리오 캐릭터즈 너를 응원! 포테토 스틱", store: "FamilyMart", img: "images/famima-sanrio-ouen-potato-stick.png", price: 181, tag: "신상·콜라보", honsul: true,
         desc: "산리오 캐릭터즈가 응원해 주는 포테토 스틱. 맛은 버터간장맛, 응원 스티커 전 26종 중 1종이 랜덤 동봉 · 12/21 오후부터 전국",
         keys: ["산리오 포테토", "포테토 스틱", "ポテトスティック", "きみをおうえん"] },
       { id: "223", addedDate: "2026-12-21", name: "Uchi Café 후와후와 돔케이크 커스터드 휩", store: "LAWSON", img: "images/lawson-fuwafuwa-dome-cake-custard.png", price: 178, tag: "SNS·커뮤추천",
@@ -3312,7 +3099,7 @@
     function makeDefaultItems() {
       return ALL_CATALOG.map(p => ({
         id: p.id, name: p.name, store: p.store, region: p.region || null, img: p.img,
-        price: p.price, tag: p.tag, desc: p.desc, addedDate: p.addedDate || null,
+        price: p.price, tag: p.tag, honsul: !!p.honsul, desc: p.desc, addedDate: p.addedDate || null,
         qty: 0, purchased: false
       }));
     }
@@ -3323,6 +3110,7 @@
       if (hit) {
         if (!item.price) item.price = hit.price;
         if (!item.tag) item.tag = hit.tag;
+        if (hit.honsul) item.honsul = true;
         if (!item.desc) item.desc = hit.desc;
         if (!item.img) item.img = hit.img;
         if (!item.region) item.region = hit.region || null;
@@ -3352,6 +3140,13 @@
       try { localStorage.setItem(DELETED_KEY, JSON.stringify(list)); } catch (e) {}
     }
 
+    // 예전에 쓰던 추천 배지 이름(옛 '내 픽' 포함)은 배지에서 제외하고 배지 없는 스테디로 바꾼다
+    function migrateTag(tag) {
+      const t = String(tag || "");
+      if (t === ["먹어본", "추천템"].join(" ") || t === ["내", "픽"].join(" ")) return "스테디";
+      return t;
+    }
+
     // 저장값을 항목 형태로 보정 (v1~v3의 checked → purchased)
     function normalizeSaved(raw) {
       return raw.filter(o => o && o.name).map(o => {
@@ -3363,7 +3158,8 @@
           region: o.region || (c ? (c.region || null) : null),
           img: o.img || (c ? c.img : null),
           price: typeof o.price === "number" ? o.price : (c ? c.price : 0),
-          tag: o.tag || (c ? c.tag : "직접 추가"),
+          tag: migrateTag(o.tag || (c ? c.tag : "직접 추가")),
+          honsul: typeof o.honsul === "boolean" ? o.honsul : !!(c && c.honsul),
           desc: typeof o.desc === "string" ? o.desc : (c ? c.desc : ""),
           addedDate: o.addedDate || (c ? (c.addedDate || null) : null),
           qty: typeof o.qty === "number" ? o.qty : 0,
@@ -3375,7 +3171,7 @@
     // 카탈로그 최신 name·tag·desc·price·img를 기존 항목에 덮어쓰고, 없던 신상품은 새로 붙인다.
     // 구매 체크·수량·직접 넣은 사진·직접 추가한 상품은 그대로 둔다.
     function mergeCatalog(list) {
-      const out = list.map(it => Object.assign({}, it));
+      const out = list.map(it => Object.assign({}, it, { tag: migrateTag(it.tag) }));
       const byKey = new Map();
       out.forEach(it => { const k = keyOf(it.name); if (!byKey.has(k)) byKey.set(k, it); });
       const byId = new Map(out.map(it => [String(it.id), it]));
@@ -3385,6 +3181,7 @@
         const hit = byId.get(String(p.id)) || byKey.get(keyOf(p.name));
         if (hit) {
           hit.tag = p.tag;
+          hit.honsul = !!p.honsul;
           hit.desc = p.desc;
           hit.price = p.price;
           if (p.addedDate) hit.addedDate = p.addedDate;
@@ -3400,7 +3197,7 @@
         } else if (!deleted.has(String(p.id))) {
           out.push({
             id: p.id, name: p.name, store: p.store, region: p.region || null, img: p.img,
-            price: p.price, tag: p.tag, desc: p.desc, addedDate: p.addedDate || null,
+            price: p.price, tag: p.tag, honsul: !!p.honsul, desc: p.desc, addedDate: p.addedDate || null,
             qty: 0, purchased: false
           });
         }
@@ -3517,6 +3314,8 @@
 
       const tag = document.getElementById("rateTag");
       const manual = rateMode === "manual";
+      const bar = document.getElementById("rateBar");
+      if (bar) bar.classList.toggle("manual", manual);
       const live = !manual && rateSource === "실시간";   // 무료 환율 API 값 (하루 1회 갱신)
       let label = manual ? "직접 입력" : live ? "일 1회 갱신" : rateSource;
       if (rateFetching && !manual) label = "환율 확인 중";
@@ -3698,7 +3497,7 @@
     //   · 배지가 '신상·콜라보'인 상품 → ✨ 신상템
     //   · 배지가 다른 커뮤추천이어도 설명에 발매일(12/x)·신작·한정·콜라보·감수·부활·주년·첫 출시가
     //     적힌 2026년 12월 신제품 → ✨ 신상템 (아래 목록)
-    //   · 그 밖의 상시 판매·인기 1위·SNS·커뮤추천·먹어본 추천템·편의점 오미야게·스테디 → ⭐ 스테디템
+    //   · 그 밖의 상시 판매·인기 1위·SNS·커뮤추천·편의점 오미야게·스테디 → ⭐ 스테디템
     // 두 탭은 겹치지 않고, 편의점 상품 198종이 전부 둘 중 하나에 들어간다.
     const NEW_ITEM_IDS = new Set([
       "36",  // 몽블랑 타르트 — 가을·겨울 한정
@@ -3802,27 +3601,35 @@
     }
 
     // ---- 배지 필터 칩바 ----
-    // 상품 배지는 크게 4종으로 통합 — 칩바는 '전체' + 4개
+    // 상품 배지는 판매량·신상·SNS 3종 + 혼술템(안주 플래그, 다른 배지와 함께 붙을 수 있음) + 편의점 오미야게
     const BADGES = [
-      { name: "먹어본 추천템", cls: "tag-pick", color: "#e64980" },
       { name: "판매량·인기 1위", cls: "tag-rank", color: "#e8a300" },
       { name: "신상·콜라보", cls: "tag-new", color: "#12b886" },
       { name: "SNS·커뮤추천", cls: "tag-sns", color: "#3b5bdb" },
+      { name: "혼술템", cls: "tag-honsul", color: "#e8590c" },
       { name: "오미야게 추천템", cls: "tag-omiyage", color: "#7048e8", chip: "🎁 편의점 오미야게" }
     ];
 
     // 옛 배지 이름(한·일 커뮤추천, 쓰레드·트위터추천, 판매량1위, 인기 1위, 12월 신상, 한정 콜라보, 품절대란, 45주년 한정 …)과
     // 이미 저장된 localStorage 값도 통합 배지 4종으로 읽는다. '스테디'와 직접 추가한 상품은 배지 없이 둔다.
-    // 옛 이름 '내 픽'은 '먹어본 추천템'으로 읽어, 기기에 남아 있는 저장값도 그대로 이어지게 한다.
+    // 예전에 쓰던 추천 배지(옛 '내 픽')는 없앤 배지라 배지 없이(스테디) 둔다.
     function badgeName(tag) {
       const t = String(tag || "");
       if (!t) return "";
-      if (t === "먹어본 추천템" || t === "내 픽") return "먹어본 추천템";
       if (t.indexOf("오미야게") >= 0) return "오미야게 추천템";
       if (t.indexOf("커뮤") >= 0 || t.indexOf("쓰레드") >= 0 || t.indexOf("트위터") >= 0) return "SNS·커뮤추천";
       if (t.indexOf("판매량") >= 0 || t.indexOf("인기") >= 0 || t.indexOf("품절") >= 0) return "판매량·인기 1위";
       if (t.indexOf("신상") >= 0 || t.indexOf("콜라보") >= 0 || t.indexOf("한정") >= 0) return "신상·콜라보";
       return "";
+    }
+    // '혼술템'은 술 종류·페어링 없이 순수 안주·혼술용인 편의점 상품을 뜻하는 별도 배지(honsul)라
+    // 기존 배지(판매량·신상·SNS·오미야게)와 겹쳐서 붙는다.
+    function hasBadge(item, name) {
+      if (name === "혼술템") return !!item.honsul;
+      return badgeName(item.tag) === name;
+    }
+    function honsulBadgeHtml(item) {
+      return item && item.honsul ? `<span class="badge tag-honsul">혼술템</span>` : "";
     }
     function badgeCls(name) {
       const b = BADGES.find(x => x.name === name);
@@ -3854,11 +3661,11 @@
         i.store !== OMIYAGE_STORE.id &&
         matchesKind(i, kindTab) &&
         (tab === "전체" || i.store === tab) &&
-        (!q || norm(i.name).includes(q) || norm(i.desc).includes(q) || norm(i.tag).includes(q) || norm(badgeName(i.tag)).includes(q))
+        (!q || norm(i.name).includes(q) || norm(i.desc).includes(q) || norm(i.tag).includes(q) || norm(badgeName(i.tag)).includes(q) || (i.honsul && norm("혼술템").includes(q)))
       );
       bar.querySelectorAll(".fchip").forEach(chip => {
         const t = chip.dataset.tag || "";
-        const n = t ? base.filter(i => badgeName(i.tag) === t).length : base.length;
+        const n = t ? base.filter(i => hasBadge(i, t)).length : base.length;
         chip.classList.toggle("active", t === badgeTag);
         chip.classList.toggle("zero", !!t && n === 0);
         const ns = chip.querySelector(".n");
@@ -3902,155 +3709,32 @@
       });
     }
 
-    // ---- 화면 전환: 상품 ⇄ 오미야게 ⇄ 일본어 회화 ⇄ 추가 요청 ----
+    // ---- 화면 전환: 상품 ⇄ 오미야게 ⇄ 일본어 회화 ----
     function setScreen(id) {
-      screen = (id === "phrase" || id === "omiyage" || id === "requests") ? id : "shop";
+      screen = (id === "phrase" || id === "omiyage") ? id : "shop";
       const phrase = screen === "phrase";
-      const requests = screen === "requests";
       closeZoom();
       document.getElementById("app").classList.toggle("phrase-mode", phrase);
       document.body.classList.toggle("phrase-mode", phrase);
-      document.getElementById("app").classList.toggle("requests-mode", requests);
-      document.body.classList.toggle("requests-mode", requests);
       document.querySelectorAll("#screenSwitch button").forEach(b => {
         b.classList.toggle("active", b.dataset.screen === screen);
       });
       const titles = {
         shop: "🇯🇵 일본 편의점 쇼핑",
         omiyage: "✈️ 오미야게",
-        phrase: "🗣️ 편의점 일본어 회화",
-        requests: "💬 추가 요청"
+        phrase: "🗣️ 편의점 일본어 회화"
       };
       document.getElementById("titleText").textContent = titles[screen];
-      document.getElementById("totalCount").style.display = (phrase || requests) ? "none" : "";
+      document.getElementById("totalCount").style.display = phrase ? "none" : "";
       if (phrase) {
         closeCart();
         closeRate();
         renderPhraseScreen();
-      } else if (requests) {
-        closeCart();
-        closeRate();
-        renderRequestsScreen();
       } else {
         render();
       }
       updateTopH();
       window.scrollTo({ top: 0, behavior: "auto" });
-    }
-
-    // ---- 추가 요청 화면 (Google Apps Script 웹앱 연동) ----
-    const REQ_URL = "https://script.google.com/macros/s/AKfycbzgnhdaNu1kSUy8MklqNiCWThdnKUh8JWKDKf-HTOgXHEvLI3n0VoxfsSxYjLepQ8-KVQ/exec";
-    let reqSubmitting = false;
-
-    function renderRequestsScreen() {
-      const wrap = document.getElementById("requestsScreen");
-      if (!wrap.dataset.ready) {
-        wrap.innerHTML = `<div class="req-screen">
-          <div class="req-intro">💬 리스트에 추가됐으면 하는 일본 편의점 상품이나 오미야게를 한 줄로 남겨 주세요!</div>
-          <form class="req-form" onsubmit="event.preventDefault(); submitRequest();">
-            <input id="reqInput" type="text" maxlength="200" placeholder="예: 세븐일레븐 저지 푸딩도 추가해 주세요!" autocomplete="off" enterkeyhint="send" aria-label="추가 요청 한 줄" />
-            <button id="reqSubmit" class="req-submit" type="submit">등록</button>
-          </form>
-          <div class="req-feedback" id="reqFeedback" aria-live="polite"></div>
-          <div class="req-list-head">
-            <span>📝 남겨진 요청 <span class="req-count" id="reqCount">–</span></span>
-            <button class="req-refresh" type="button" onclick="loadRequests()" aria-label="요청 목록 새로고침">↻ 새로고침</button>
-          </div>
-          <div class="req-list" id="reqList"></div>
-          <div class="req-foot">화면을 <b>옆으로 밀면</b> 다른 탭으로 넘어가요.</div>
-        </div>`;
-        wrap.dataset.ready = "1";
-      }
-      const fb = document.getElementById("reqFeedback");
-      if (fb) { fb.textContent = ""; fb.className = "req-feedback"; }
-      loadRequests();
-    }
-
-    function reqFeedback(msg, kind) {
-      const fb = document.getElementById("reqFeedback");
-      if (!fb) return;
-      fb.textContent = msg || "";
-      fb.className = "req-feedback" + (kind ? " " + kind : "");
-    }
-
-    function reqItemEl(it) {
-      const row = document.createElement("div");
-      row.className = "req-item";
-      const text = document.createElement("div");
-      text.className = "req-text";
-      text.textContent = String(it && it.text != null ? it.text : "");
-      const meta = document.createElement("div");
-      meta.className = "req-meta";
-      const time = document.createElement("span");
-      time.className = "req-time";
-      time.textContent = String(it && it.time ? it.time : "");
-      const st = String(it && it.status ? it.status : "대기");
-      const pill = document.createElement("span");
-      pill.className = "req-pill " + (st.indexOf("완료") !== -1 ? "done" : "wait");
-      pill.textContent = st;
-      meta.appendChild(time);
-      meta.appendChild(pill);
-      row.appendChild(text);
-      row.appendChild(meta);
-      return row;
-    }
-
-    async function loadRequests() {
-      const list = document.getElementById("reqList");
-      const countEl = document.getElementById("reqCount");
-      if (!list) return;
-      list.innerHTML = `<div class="req-state">요청 목록을 불러오는 중…</div>`;
-      try {
-        const res = await fetch(REQ_URL + "?t=" + Date.now(), { cache: "no-store" });
-        const data = await res.json();
-        if (!res.ok || !data || !data.ok) throw new Error("bad response");
-        const items = Array.isArray(data.items) ? data.items : [];
-        if (countEl) countEl.textContent = items.length;
-        if (!items.length) {
-          list.innerHTML = `<div class="req-state">아직 요청이 없어요. 첫 번째로 남겨 보세요!</div>`;
-          return;
-        }
-        list.innerHTML = "";
-        items.forEach(it => list.appendChild(reqItemEl(it)));
-      } catch (e) {
-        if (countEl) countEl.textContent = "–";
-        list.innerHTML = `<div class="req-state err">목록을 불러오지 못했어요.<br>잠시 후 <b>↻ 새로고침</b>을 눌러 다시 시도해 주세요.</div>`;
-      }
-    }
-
-    async function submitRequest() {
-      if (reqSubmitting) return;
-      const input = document.getElementById("reqInput");
-      const btn = document.getElementById("reqSubmit");
-      if (!input || !btn) return;
-      const text = input.value.trim();
-      if (!text) {
-        reqFeedback("추가하고 싶은 상품을 한 줄로 적어 주세요.", "err");
-        input.focus();
-        return;
-      }
-      reqSubmitting = true;
-      btn.disabled = true;
-      reqFeedback("등록 중…", "");
-      try {
-        // text/plain 으로 보내야 브라우저가 CORS OPTIONS 사전 요청을 보내지 않아요 (Apps Script 는 OPTIONS 거절)
-        const res = await fetch(REQ_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ text })
-        });
-        let data = null;
-        try { data = await res.json(); } catch (_) {}
-        if (!res.ok || (data && data.ok === false)) throw new Error("post failed");
-        input.value = "";
-        reqFeedback("등록했어요! 목록 맨 위에 올라갔어요 ✅", "ok");
-        await loadRequests();
-      } catch (e) {
-        reqFeedback("등록에 실패했어요. 잠시 후 다시 시도해 주세요.", "err");
-      } finally {
-        reqSubmitting = false;
-        btn.disabled = false;
-      }
     }
 
     // ---- 일본어 회화 문장 ----
@@ -4127,6 +3811,16 @@
       return `<span class="badge ${badgeCls(name)}">${name}</span>`;
     }
 
+    // 상품 배지 목록: 기본 배지(tag) + 혼술템 플래그
+    function badgeHtmls(item) {
+      const parts = [];
+      const main = badgeHtml(item.tag);
+      if (main) parts.push(main);
+      const honsul = honsulBadgeHtml(item);
+      if (honsul) parts.push(honsul);
+      return parts;
+    }
+
     function regionBadgeHtml(item) {
       const r = omiRegion(item);
       return `<span class="rbadge r-${r.id}">${r.short}</span>`;
@@ -4162,10 +3856,11 @@
     function gridCard(item) {
       const added = item.qty > 0;
       const label = added ? (item.qty > 1 ? item.qty : "✓") : "+";
+      const badges = screen === "shop" ? badgeHtmls(item).join("") : "";
       return `
         <div class="card ${item.purchased ? "purchased" : ""}" onclick="cardClick(event, '${item.id}')">
           <button class="del-btn" onclick="deleteItem(event, '${item.id}')" aria-label="삭제">×</button>
-          ${screen === "omiyage" ? regionBadgeHtml(item) : (screen === "shop" ? badgeHtml(item.tag) : "")}
+          ${screen === "omiyage" ? regionBadgeHtml(item) : (badges ? `<div class="badge-wrap">${badges}</div>` : "")}
           ${thumbHtml(item, "thumb")}
           <div class="card-name">${item.name}</div>
           <div class="card-bottom">
@@ -4179,13 +3874,14 @@
 
     function listRow(item) {
       const added = item.qty > 0;
+      const badges = screen === "shop" ? badgeHtmls(item).join("") : "";
       return `
         <div class="row ${item.purchased ? "purchased" : ""}" onclick="cardClick(event, '${item.id}')">
           <button class="del-btn" onclick="deleteItem(event, '${item.id}')" aria-label="삭제">×</button>
           ${thumbHtml(item, "row-thumb")}
           <div class="row-info">
             <div class="row-name">${item.name}</div>
-            ${screen === "omiyage" ? `<div class="row-region">${regionBadgeHtml(item)}</div>` : (screen === "shop" ? badgeHtml(item.tag) : "")}
+            ${screen === "omiyage" ? `<div class="row-region">${regionBadgeHtml(item)}</div>` : (badges ? `<div class="row-badges">${badges}</div>` : "")}
             ${item.desc ? `<div class="row-desc">${item.desc}</div>` : ""}
             <div class="row-bottom">
               <div class="price">${item.price ? yen(item.price) : "가격 미정"}</div>
@@ -4209,14 +3905,14 @@
       if (!onOmiyage) {
         if (kindTab !== "전체") visible = visible.filter(i => matchesKind(i, kindTab));
         if (tab !== "전체") visible = visible.filter(i => i.store === tab);
-        if (badgeTag) visible = visible.filter(i => badgeName(i.tag) === badgeTag);
+        if (badgeTag) visible = visible.filter(i => hasBadge(i, badgeTag));
       } else if (regionTab !== "all") {
         visible = visible.filter(i => omiRegion(i).id === regionTab);
       }
       if (q) {
         visible = visible.filter(i =>
           norm(i.name).includes(q) || norm(i.desc).includes(q) || norm(i.tag).includes(q) ||
-          norm(badgeName(i.tag)).includes(q) || norm(regionLabel(i.region)).includes(q));
+          norm(badgeName(i.tag)).includes(q) || (i.honsul && norm("혼술템").includes(q)) || norm(regionLabel(i.region)).includes(q));
       }
 
       const purchasedCount = pool.filter(i => i.purchased).length;
@@ -4235,6 +3931,7 @@
         if (!onOmiyage && badgeTag) {
           if (kindTab === "steady" && badgeTag === "신상·콜라보") hint = "<br>‘신상·콜라보’ 배지 상품은 <b>✨ 신상템</b> 탭에 모여 있어요.";
           else if (kindTab === "new" && badgeTag !== "신상·콜라보") hint = `<br>‘${badgeTag}’ 배지 상품은 <b>⭐ 스테디템</b> 탭에 많아요.`;
+          else if (kindTab === "latest") hint = `<br>‘${badgeTag}’ 배지 상품은 <b>✨ 신상템</b>·<b>⭐ 스테디템</b> 탭에 있어요.`;
         }
         const tail = onOmiyage ? "<b>전체</b> 지역 칩을 누르거나 검색어를 지워 보세요." : "<b>전체</b> 탭·배지를 눌러 보세요.";
         content.innerHTML = `<div class="empty"><b>조건에 맞는 상품이 없어요</b><br>${
@@ -4469,7 +4166,7 @@
       const addLabel = item.qty > 0 ? "🛒 한 개 더 담기" : "🛒 장바구니 담기";
       document.getElementById("detailBody").innerHTML = `
         <div class="detail-photo" onclick="detailPickImage(event)">${img}</div>
-        <div class="detail-metaline"><span class="detail-store">${storeName}</span>${badgeHtml(item.tag)}</div>
+        <div class="detail-metaline"><span class="detail-store">${storeName}</span>${badgeHtmls(item).join("")}</div>
         <div class="detail-name">${item.name}</div>
         <div class="detail-price"><b>${item.price ? yen(item.price) : "가격 미정"}</b>${won}</div>
         ${item.desc ? `<div class="detail-desc">${item.desc}</div>` : ""}
@@ -4575,6 +4272,7 @@
         img: hit ? hit.img : null,
         price: hit ? hit.price : 0,
         tag: hit ? hit.tag : "직접 추가",
+        honsul: hit ? !!hit.honsul : false,
         desc: hit ? hit.desc : "",
         addedDate: hit ? (hit.addedDate || null) : null,
         qty: 0,
@@ -4742,7 +4440,7 @@
       // 가로 스크롤 영역·폼·모달 위에서는 화면을 넘기지 않는다
       if (e.target.closest && e.target.closest(".subtabs, .subtab, .store-tabs, .filter-bar, .region-bar, .chip-btn, .fchip, .rchip, .tab, .sheet, .zoom-pop, .rate-pop, .detail, input, select")) return;
       if (dt > 700 || Math.abs(dx) < 70 || Math.abs(dy) > 60) return;
-      const order = ["shop", "omiyage", "phrase", "requests"];
+      const order = ["shop", "omiyage", "phrase"];
       const idx = order.indexOf(screen);
       if (dx < 0 && idx < order.length - 1) setScreen(order[idx + 1]);
       else if (dx > 0 && idx > 0) setScreen(order[idx - 1]);
