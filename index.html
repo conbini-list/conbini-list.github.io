@@ -499,6 +499,11 @@
       color: #fff;
       background: linear-gradient(135deg, #845ef7 0%, #6741d9 100%);
     }
+    /* 테마 멀티 배지 4종 — 혼술템과 같은 모양, 색으로 구분 */
+    .tag-recovery { color: #fff; background: #e03131; }   /* 체력회복템 — 레드 */
+    .tag-morning  { color: #4a2c00; background: #ffc94d; } /* 조식·모닝템 — 아침 옐로 */
+    .tag-carryon  { color: #fff; background: #0c8599; }   /* 귀국 캐리어템 — 틸 */
+    .tag-protein  { color: #fff; background: #2b8a3e; }   /* 저당·단백질템 — 그린 */
 
     /* ── 3열 카드 그리드 (B마트형) ── */
     .grid3 {
@@ -1531,15 +1536,17 @@
     .fchip.zero:not(.active) {
       opacity: 0.42;
     }
-    /* 아주 좁은 화면: 개수 표시를 빼고 '전체 + 5개'가 1~2줄에 들어오게 */
+    /* 아주 좁은 화면: 개수 표시를 빼고 '전체 + 테마 9종'이 2~3줄에 정갈하게 들어오게 */
     @media (max-width: 430px) {
       .filter-bar {
-        padding: 6px 8px 7px;
+        padding: 5px 7px 6px;
+        gap: 3px 2px;
       }
       .fchip {
-        font-size: 9.5px;
-        padding: 4px 5px;
-        gap: 4px;
+        font-size: 9px;
+        padding: 3.5px 4.5px;
+        gap: 3px;
+        letter-spacing: -0.5px;
       }
       .fchip .n {
         display: none;
@@ -2262,7 +2269,7 @@
     // 최상단 '✈️ 오미야게' 화면 전용 가게 정보 (편의점 매대 상품이 아닌 공항·백화점·지역 명물)
     const OMIYAGE_STORE = { id: "OMIYAGE", label: "지역·공항 오미야게", logo: null, tabText: "✈️ 오미야게", headerText: "✈️ 지역·공항 오미야게" };
 
-    // 216종 카탈로그 (2026-12-23 기준 세후 가격) — 12/15 정기 발매 16종 + 12/20 추가 11종 + 12/21 추가 12종 + 12/22 추가 15종 + 12/23 혼술 안주 18종 (+ 별도 오미야게 41종)
+    // 245종 카탈로그 (2026-12-23 기준 세후 가격) — 12/15 정기 발매 16종 + 12/20 추가 11종 + 12/21 추가 12종 + 12/22 추가 15종 + 12/23 혼술 안주 18종 + 12/23 테마 4분류 신규 29종 (+ 별도 오미야게 41종)
     const CATALOG = [
       /* ── LAWSON 18 ── */
       { id: "1", addedDate: "2026-12-01", name: "가라아게쿤", store: "LAWSON", img: "images/karaagekun.png", price: 288, tag: "판매량·인기 1위", honsul: true,
@@ -2300,7 +2307,7 @@
       { id: "46", addedDate: "2026-12-02", name: "바스치 바스크 치즈케이크", store: "LAWSON", img: "images/lawson-basque-cheesecake.png", price: 324, tag: "SNS·커뮤추천",
         desc: "겉은 진하게 탄, 속은 촉촉. 카페 부럽지 않은 로손 인기 디저트",
         keys: ["바스크", "바스치", "バスチー"] },
-      { id: "47", addedDate: "2026-12-02", name: "메론빵", store: "LAWSON", img: "images/lawson-melonpan.png", price: 149, tag: "SNS·커뮤추천",
+      { id: "47", morning: true, addedDate: "2026-12-02", name: "메론빵", store: "LAWSON", img: "images/lawson-melonpan.png", price: 149, tag: "SNS·커뮤추천",
         desc: "일본 편의점 빵 입문용. 149엔에 이 정도면 실패 없어요",
         keys: ["메론빵", "メロンパン"] },
       { id: "48", addedDate: "2026-12-02", name: "모찌푸요 밀크크림", store: "LAWSON", img: "images/lawson-mochipuyo-milkcream.png", price: 127, tag: "SNS·커뮤추천",
@@ -2343,7 +2350,7 @@
       { id: "13", addedDate: "2026-12-01", name: "다마고 스푸레 4개입", store: "7-ELEVEN", img: "images/tamago_souffle.png", price: 313, tag: "스테디",
         desc: "계란 향 솔솔한 스푸레에 카스타드 휩. 4개라 나눠 먹기 딱",
         keys: ["다마고 스푸레", "타마고 스푸레", "たまごスフレ"] },
-      { id: "28", addedDate: "2026-12-01", name: "타마고산도", store: "7-ELEVEN", img: "images/seven_tamago_sand.png", price: 300, tag: "SNS·커뮤추천",
+      { id: "28", morning: true, addedDate: "2026-12-01", name: "타마고산도", store: "7-ELEVEN", img: "images/seven_tamago_sand.png", price: 300, tag: "SNS·커뮤추천",
         desc: "부드러운 식빵에 계란 필링 가득. 여행 아침 대용으로 최고",
         keys: ["계란 샌드위치", "타마고 샌드", "たまごサンド"] },
       { id: "29", addedDate: "2026-12-01", name: "고구마맛탕 (다이가쿠이모)", store: "7-ELEVEN", img: "images/seven_daigakuimo.png", price: 235, tag: "SNS·커뮤추천",
@@ -2469,7 +2476,7 @@
       { id: "74", addedDate: "2026-12-02", name: "초코파이 3개입", store: "7-ELEVEN", img: "images/seven-choco-pie-3pcs.png", price: 192, tag: "신상·콜라보",
         desc: "코코아 파이에 생크림 초코크림. 3개입 12/8 발매",
         keys: ["초코파이", "チョコパイ"] },
-      { id: "75", addedDate: "2026-12-02", name: "츠나마요 오니기리", store: "7-ELEVEN", img: "images/tsunamayo-onigiri.png", price: 196, tag: "판매량·인기 1위",
+      { id: "75", morning: true, addedDate: "2026-12-02", name: "츠나마요 오니기리", store: "7-ELEVEN", img: "images/tsunamayo-onigiri.png", price: 196, tag: "판매량·인기 1위",
         desc: "오니기리협회 조사 주요 4개사 통년 1위 속재료. 실패 없는 주먹밥",
         keys: ["츠나마요", "참치마요", "ツナマヨ"] },
       { id: "76", addedDate: "2026-12-02", name: "크랜베리 화이트초콜릿 스콘", store: "LAWSON", img: "images/lawson-cranberry-scone.png", price: 246, tag: "신상·콜라보",
@@ -2478,27 +2485,27 @@
       { id: "77", addedDate: "2026-12-02", name: "초코 크림 츄로키", store: "FamilyMart", img: "images/famima-choco-churro.png", price: 198, tag: "신상·콜라보",
         desc: "겉 초코 코팅, 속 초코크림 츄로. 12/1 초코 축제 신상",
         keys: ["츄로키", "추로스", "チュロッキー"] },
-      { id: "78", addedDate: "2026-12-02", name: "자가리코 샐러드", store: "공통", img: "images/jagariko-salad.png", price: 213, tag: "스테디", honsul: true,
+      { id: "78", carryon: true, addedDate: "2026-12-02", name: "자가리코 샐러드", store: "공통", img: "images/jagariko-salad.png", price: 213, tag: "스테디", honsul: true,
         desc: "일본 감자스틱 대표템. 짭짤담백해 이동 중 간식으로 최고",
         keys: ["자가리코", "쟈가리코", "じゃがりこ"] },
-      { id: "79", addedDate: "2026-12-02", name: "블랙썬더 한입 사이즈", store: "공통", img: "images/black-thunder-bite.png", price: 129, tag: "스테디",
+      { id: "79", carryon: true, addedDate: "2026-12-02", name: "블랙썬더 한입 사이즈", store: "공통", img: "images/black-thunder-bite.png", price: 129, tag: "스테디",
         desc: "쿠키·비스킷을 초코로 감싼 국민 초코바. 2026.8 리뉴얼",
         keys: ["블랙썬더", "블랙썬다", "ブラックサンダー"] },
-      { id: "80", addedDate: "2026-12-02", name: "삿포로 이치방 미소라멘", store: "공통", img: "images/sapporo-ichiban-miso.png", price: 146, tag: "스테디",
+      { id: "80", carryon: true, addedDate: "2026-12-02", name: "삿포로 이치방 미소라멘", store: "공통", img: "images/sapporo-ichiban-miso.png", price: 146, tag: "스테디",
         desc: "봉지라면 스테디. 숙소에서 물만 끓이면 삿포로 미소 완성",
         keys: ["삿포로 이치방", "삿포로이치방", "サッポロ一番"] },
-      { id: "81", addedDate: "2026-12-02", name: "야키소바 UFO", store: "공통", img: "images/ufo-yakisoba.png", price: 267, tag: "스테디",
+      { id: "81", carryon: true, addedDate: "2026-12-02", name: "야키소바 UFO", store: "공통", img: "images/ufo-yakisoba.png", price: 267, tag: "스테디",
         desc: "굵은 면에 진한 소스. 일본 컵야키소바의 기준",
         keys: ["UFO", "야키소바", "焼そば"] },
       { id: "82", addedDate: "2026-12-02", name: "에셀 슈퍼컵 초바닐라", store: "공통", img: "images/essel-supercup-vanilla.png", price: 194, tag: "스테디",
         desc: "진한 바닐라에 가격도 착한 일본 대표 컵 아이스",
         keys: ["에셀", "슈퍼컵", "エッセル"] },
-      { id: "83", addedDate: "2026-12-02", name: "키트캇 3개입", store: "공통", img: "images/kitkat-3pcs.png", price: 162, tag: "스테디",
+      { id: "83", carryon: true, addedDate: "2026-12-02", name: "키트캇 3개입", store: "공통", img: "images/kitkat-3pcs.png", price: 162, tag: "스테디",
         desc: "일본 한정 맛 고르는 재미. 3개입이라 나눠 먹기 좋아요",
         keys: ["킷캇", "키트캣", "キットカット"] },
 
       /* ── 공통 11 ── */
-      { id: "20", addedDate: "2026-12-01", name: "알포트", store: "공통", img: "images/alfort.jpg", price: 236, tag: "스테디",
+      { id: "20", carryon: true, morning: true, addedDate: "2026-12-01", name: "알포트", store: "공통", img: "images/alfort.jpg", price: 236, tag: "스테디",
         desc: "범선 초콜릿 비스킷. 커피랑 같이 먹는 스테디 간식",
         keys: ["アルフォート", "알포토"] },
       { id: "21", addedDate: "2026-12-01", name: "오하요 브륄레 밀크", store: "공통", img: "images/brulee.jpg", price: 419, tag: "스테디",
@@ -2513,10 +2520,10 @@
       { id: "24", addedDate: "2026-12-01", name: "유키미다이후쿠 러브베리", store: "공통", img: "images/yukimi_loveberry.png", price: 226, tag: "신상·콜라보",
         desc: "12/7 발매 하트 모찌. 딸기+라즈베리 새콤달콤",
         keys: ["러브베리", "ラブベリー"] },
-      { id: "37", addedDate: "2026-12-01", name: "오이시 우유 450ml", store: "공통", img: "images/common_oishii_milk.png", price: 195, tag: "SNS·커뮤추천",
+      { id: "37", morning: true, addedDate: "2026-12-01", name: "오이시 우유 450ml", store: "공통", img: "images/common_oishii_milk.png", price: 195, tag: "SNS·커뮤추천",
         desc: "메이지 오이시이 우유. 디저트랑 같이 마시면 딱",
         keys: ["오이시", "おいしい牛乳"] },
-      { id: "38", addedDate: "2026-12-01", name: "타카치호 목장 카페오레", store: "공통", img: "images/common_takachiho_cafeole.png", price: 198, tag: "SNS·커뮤추천",
+      { id: "38", morning: true, addedDate: "2026-12-01", name: "타카치호 목장 카페오레", store: "공통", img: "images/common_takachiho_cafeole.png", price: 198, tag: "SNS·커뮤추천",
         desc: "생유 72%+유기농 커피. 목에 걸리지 않는 부드러운 카페오레",
         keys: ["타카치호", "카페오레", "カフェ・オ・レ"] },
       { id: "39", addedDate: "2026-12-01", name: "아이스노미 포도&머스캣", store: "공통", img: "images/common_ice_no_mi.png", price: 183, tag: "SNS·커뮤추천",
@@ -2528,7 +2535,7 @@
       { id: "41", addedDate: "2026-12-01", name: "하겐다즈 미니컵 그린티", store: "공통", img: "images/common_hagendazs_greentea.png", price: 372, tag: "SNS·커뮤추천",
         desc: "한국에 없는 일본 한정 녹차 맛. 진하고 쌉싸름",
         keys: ["하겐다즈", "グリーンティー"] },
-      { id: "42", addedDate: "2026-12-01", name: "돈베이 키츠네 우동", store: "공통", img: "images/common_donbei_kitsune.png", price: 267, tag: "SNS·커뮤추천",
+      { id: "42", carryon: true, morning: true, addedDate: "2026-12-01", name: "돈베이 키츠네 우동", store: "공통", img: "images/common_donbei_kitsune.png", price: 267, tag: "SNS·커뮤추천",
         desc: "유부 든 컵우동. 여행자 후기 '사온 컵라면 1등'",
         keys: ["돈베이", "유부우동", "どん兵衛"] },
 
@@ -2578,7 +2585,7 @@
       { id: "98", addedDate: "2026-12-08", name: "라이온 커피 와플", store: "FamilyMart", img: "images/famima-lion-coffee-waffle.png", price: 223, tag: "신상·콜라보",
         desc: "라이온커피 콜라보 와플. 아라비카 커피 향 진한 패미마 한정",
         keys: ["라이온커피", "와플", "ワッフル"] },
-      { id: "99", addedDate: "2026-12-08", name: "홋카이도 유업 후르츠 샐러드 요거트", store: "공통", img: "images/common-hokunyu-fruit-yogurt.png", price: 266, tag: "스테디",
+      { id: "99", morning: true, addedDate: "2026-12-08", name: "홋카이도 유업 후르츠 샐러드 요거트", store: "공통", img: "images/common-hokunyu-fruit-yogurt.png", price: 266, tag: "스테디",
         desc: "직접 먹고 반한 요거트. 귤·백도·파인애플·포도 대왕 과육이 진한 생유 요거트에",
         keys: ["후르츠 샐러드", "요거트", "フルーツサラダヨーグルト"] },
       { id: "100", addedDate: "2026-12-08", name: "하겐다즈 컵 쥬와토 이치고", store: "7-ELEVEN", img: "images/seven-hagendazs-juwa-ichigo.png", price: 460, tag: "신상·콜라보",
@@ -2688,13 +2695,13 @@
         keys: ["치즈 도리아", "도리아", "5種チーズ", "チーズドリア"] },
 
       /* ── 2026-12-14 추가: 12/14(월) 신규 발매 5종 — 12/13(토)은 신규 식품 0건이었다 (총 136종) ── */
-      { id: "133", addedDate: "2026-12-14", name: "포테토칩 콘소메펀치 365%", store: "공통", img: "images/calbee-consomme-punch-365.png", price: 289, tag: "신상·콜라보", honsul: true,
+      { id: "133", carryon: true, addedDate: "2026-12-14", name: "포테토칩 콘소메펀치 365%", store: "공통", img: "images/calbee-consomme-punch-365.png", price: 289, tag: "신상·콜라보", honsul: true,
         desc: "컨소메 풍미를 365%로 끌어올린 82g·449kcal. 컴비니 전용 수량한정, 12/14 발매 당일 '맛 진하다' 후기 폭발",
         keys: ["콘소메펀치", "콘소메", "365", "コンソメパンチ"] },
-      { id: "134", addedDate: "2026-12-14", name: "포테토칩 시아와세버터 365%", store: "공통", img: "images/calbee-shiawase-butter-365.png", price: 289, tag: "신상·콜라보", honsul: true,
+      { id: "134", carryon: true, addedDate: "2026-12-14", name: "포테토칩 시아와세버터 365%", store: "공통", img: "images/calbee-shiawase-butter-365.png", price: 289, tag: "신상·콜라보", honsul: true,
         desc: "버터 배합 365% 증량판. 버터·꿀·파슬리·마스카르포네 4가지 맛이 더 진해진 82g·452kcal",
         keys: ["시아와세 버터", "행복버터", "しあわせバタ", "365"] },
-      { id: "135", addedDate: "2026-12-14", name: "컵누들 도미노피자 칠리토마토", store: "공통", img: "images/cupnoodle-domino-pizza-chilitomato.png", price: 267, tag: "신상·콜라보",
+      { id: "135", carryon: true, addedDate: "2026-12-14", name: "컵누들 도미노피자 칠리토마토", store: "공통", img: "images/cupnoodle-domino-pizza-chilitomato.png", price: 267, tag: "신상·콜라보",
         desc: "도미노 '델럭스' 맛 재현. 구운 치즈 향 칠리토마토 스프에 이탈리안 소시지풍 미트를 넣은 81g·390kcal, 뚜껑 안쪽 피자 1,000엔 할인 쿠폰 추첨",
         keys: ["도미노", "칠리토마토", "チリトマト", "ドミノ・ピザ"] },
       { id: "136", addedDate: "2026-12-14", name: "타라미 겨울 소냐에 꿀레몬 젤리", store: "7-ELEVEN", img: "images/tarami-fuyu-no-sonyae-jelly.png", price: 232, tag: "신상·콜라보",
@@ -2959,7 +2966,103 @@
         keys: ["半熟くんたま", "반숙 훈제 달걀", "くんたま"] },
       { id: "258", addedDate: "2026-12-23", name: "벚나무 칩 훈연 메추리알", store: "FamilyMart", img: "images/famima-sakura-chip-uzura.png", price: 278, tag: "SNS·커뮤추천", honsul: true,
         desc: "메추리알을 벚나무 칩으로 훈연한 안주. 패밀리마트 직원 추천 랭킹 5위에 오른 스테디셀러 · 전국",
-        keys: ["桜チップで薫製したうずらたまご", "うずらたまご", "메추리알", "우즈라"] }
+        keys: ["桜チップで薫製したうずらたまご", "うずらたまご", "메추리알", "우즈라"] },
+
+      /* ── 2026-12-23 추가 2차: 체력회복템·조식·모닝템·귀국 캐리어템·저당·단백질템 신규 29종 — 3사 공식 상품 페이지·전국 판매 확인 (편의점 204종 / 전체 245종) ── */
+      /* ── 체력회복템 7종 ── */
+      { id: "259", addedDate: "2026-12-23", name: "오로나민C 드링크 120ml", store: "7-ELEVEN", img: "images/seven-oronamin-c.png", price: 146, tag: "스테디", recovery: true,
+        desc: "비타민C·B군이 들어간 오츠카제약의 스테디셀러 탄산 영양드링크. '元気ハツラツ!' 한 병으로 기력 충전 · 전국",
+        keys: ["오로나민C", "오로나민", "オロナミンC", "オロナミンＣ"] },
+      { id: "260", addedDate: "2026-12-23", name: "산토리 데카비타C 병 210ml", store: "7-ELEVEN", img: "images/seven-dekavita-c.png", price: 167, tag: "스테디", recovery: true,
+        desc: "산토리의 비타민C 탄산 드링크. 상큼한 과일맛으로 피로·숙취에 당길 때 한 병 · 전국(오키나와 제외)",
+        keys: ["데카비타C", "데카비타", "デカビタC", "デカビタ"] },
+      { id: "261", addedDate: "2026-12-23", name: "액티바스 「경구보수액」 500ml", store: "7-ELEVEN", img: "images/seven-aquarius-oral-rehydration.png", price: 201, tag: "스테디", recovery: true,
+        desc: "코카콜라의 경구보수액. 땀·설사·숙취로 빠진 수분과 전해질을 빠르게 보충 · 전국",
+        keys: ["액티바스", "アクエリアス", "経口補水液", "경구보수액"] },
+      { id: "262", addedDate: "2026-12-23", name: "포카리스웨트 이온워터 900ml", store: "7-ELEVEN", img: "images/seven-pocari-ionwater.png", price: 179, tag: "스테디", recovery: true,
+        desc: "오츠카제약의 마시기 편한 이온워터. 수분·전해질 보충용 스포츠드링크 · 전국",
+        keys: ["포카리스웨트", "ポカリスエット", "イオンウォーター", "이온워터"] },
+      { id: "263", addedDate: "2026-12-23", name: "in제리 비타민+트리플 에센스", store: "FamilyMart", img: "images/famima-injelly-vitamin.png", price: 226, tag: "SNS·커뮤추천", recovery: true,
+        desc: "비타민 10종·콜라겐·히알루론산·세라마이드를 한 팩에. 핑크자몽맛 에너지젤리, 패밀리마트 한정 · 전국",
+        keys: ["inゼリー", "인제리", "ビタミン+トリプルエッセンス", "트리플 에센스"] },
+      { id: "264", addedDate: "2026-12-23", name: "시지미 미소시루", store: "LAWSON", img: "images/lawson-shijimi-miso-soup.png", price: 187, tag: "스테디", recovery: true, morning: true,
+        desc: "껍질째 넣은 시지미의 감칠맛이 퍼지는 즉석 미소시루 50g. 숙취 아침에 뜨끈하게 · 전국",
+        keys: ["しじみのおみそ汁", "시지미", "재첩", "しじみ"] },
+      { id: "265", addedDate: "2026-12-23", name: "키레이트레몬 MUKUMI 155ml", store: "공통", img: "images/kire-to-lemon-mukumi.png", price: 189, tag: "SNS·커뮤추천", recovery: true,
+        desc: "레몬 유래 모노글루코실헤스페리딘 300mg의 기능성표시식품. 비타민C·구연산 1,350mg, 얼굴 붓기 완화 보고 · 전국 편의점 판매",
+        keys: ["キレートレモン", "MUKUMI", "키레이트레몬", "むくみ", "붓기"] },
+
+      /* ── 조식·모닝템 6종(시지미 미소시루와 합쳐 7종) ── */
+      { id: "266", addedDate: "2026-12-23", name: "달걀과 햄 샌드", store: "FamilyMart", img: "images/famima-ham-and-egg-sand.png", price: 358, tag: "스테디", morning: true,
+        desc: "인기 재료인 달걀과 햄을 넣은 샌드위치. 아침 커피와 딱 좋은 클래식 조식 · 전국",
+        keys: ["たまごとハムのサンド", "달걀과 햄", "에그햄"] },
+      { id: "267", addedDate: "2026-12-23", name: "직권 구운 연어 오니기리", store: "FamilyMart", img: "images/famima-yakishake-onigiri.png", price: 187, tag: "스테디", morning: true,
+        desc: "향긋하게 구운 연어 살을 감싼 직권 오니기리. 아침 7시 오픈런 조식으로 간편 · 전국",
+        keys: ["焼しゃけ", "직권 구운 연어", "연어 오니기리", "焼鮭"] },
+      { id: "268", addedDate: "2026-12-23", name: "마시는 요구르트 플레인", store: "FamilyMart", img: "images/famima-nomu-yogurt-plain.png", price: 160, tag: "스테디", morning: true,
+        desc: "생유 베이스에 살아서 장까지 가는 비피더스균을 넣은 플레인 마시는 요구르트 · 전국",
+        keys: ["のむヨーグルト", "마시는 요구르트", "飲むヨーグルト"] },
+      { id: "269", addedDate: "2026-12-23", name: "7프리미엄 카페라테 무당 240ml", store: "7-ELEVEN", img: "images/seven-cafe-latte-sugarfree.png", price: 194, tag: "스테디", morning: true,
+        desc: "당류 0g으로 깔끔한 무당 카페라테. 아침 커피 대용으로 부담 없어요 · 전국",
+        keys: ["カフェラテ 砂糖不使用", "무당 카페라테", "카페라테"] },
+      { id: "270", addedDate: "2026-12-23", name: "알알이 옥수수 콘포타주", store: "LAWSON", img: "images/lawson-corn-pottage.png", price: 187, tag: "스테디", morning: true,
+        desc: "옥수수 단맛이 녹아든 알알이 콘포타주 27.3g. 뜨거운 물만 붓는 아침 한 그릇 · 전국",
+        keys: ["コーンポタージュ", "콘포타주", "コーンスープ"] },
+      { id: "271", addedDate: "2026-12-23", name: "7프리미엄 구운 연어 후리카케", store: "7-ELEVEN", img: "images/seven-yaki-shake-furikake.png", price: 214, tag: "스테디", morning: true, carryon: true,
+        desc: "구운 연어의 고소함을 살린 7-Eleven 후리카케. 아침 밥에 뿌리고, 귀국 캐리어에도 쏙 · 전국",
+        keys: ["焼鮭ふりかけ", "연어 후리카케", "ふりかけ"] },
+
+      /* ── 귀국 캐리어템 8종 ── */
+      { id: "272", addedDate: "2026-12-23", name: "카메다 카키노타네", store: "7-ELEVEN", img: "images/seven-kameda-kakinotane.png", price: 119, tag: "스테디", carryon: true,
+        desc: "카메다제과의 국민 쌀과자. 개별 포장으로 나눠 먹기 좋고 가벼워 귀국 캐리어템 1순위 · 전국",
+        keys: ["柿の種", "카키노타네", "亀田の柿の種"] },
+      { id: "273", addedDate: "2026-12-23", name: "7프리미엄 한입 가부키아게", store: "7-ELEVEN", img: "images/seven-hitokuchi-kabukiage.jpg", price: 149, tag: "스테디", carryon: true,
+        desc: "한입 크기로 바삭한 간장맛 쌀과자. 봉지째 가볍고 상온 보관이 쉬운 귀국 간식 · 전국",
+        keys: ["歌舞伎揚", "가부키아게", "ひとくち歌舞伎揚"] },
+      { id: "274", addedDate: "2026-12-23", name: "나가타니엔 연어 차즈케 6봉", store: "7-ELEVEN", img: "images/seven-nagatanien-sake-chazuke.png", price: 322, tag: "스테디", carryon: true,
+        desc: "나가타니엔의 연어 차즈케 6봉. 뜨거운 물만 부으면 돼 상온 보관·반입이 간편 · 전국",
+        keys: ["さけ茶づけ", "차즈케", "お茶づけ", "연어 차즈케"] },
+      { id: "275", addedDate: "2026-12-23", name: "7프리미엄 노리타마고 후리카케", store: "7-ELEVEN", img: "images/seven-noritamago-furikake.png", price: 214, tag: "스테디", carryon: true,
+        desc: "김과 달걀의 고소한 후리카케. 도시락·밥 위에 뿌리기 좋은 가벼운 귀국템 · 전국",
+        keys: ["のりたまごふりかけ", "노리타마고", "ふりかけ"] },
+      { id: "276", addedDate: "2026-12-23", name: "국산 고구마 고구마켄피", store: "LAWSON", img: "images/lawson-satsumaimo-kenpi.png", price: 106, tag: "스테디", carryon: true,
+        desc: "국산 고구마의 단맛을 살린 고구마켄피 61g. 106엔 가성비, 상온에서 오래 가는 귀국 간식 · 전국",
+        keys: ["さつま芋けんぴ", "고구마켄피", "芋けんぴ"] },
+      { id: "277", addedDate: "2026-12-23", name: "오시부리 스루메 소멘", store: "LAWSON", img: "images/lawson-shaburi-suru-somen.png", price: 208, tag: "스테디", carryon: true,
+        desc: "오징어 감칠맛을 살린 달콤한 오징어채 22g. 씹을수록 맛있는 일본식 안주·귀국 간식 · 전국",
+        keys: ["おしゃぶりするめそうめん", "스루메소멘", "오징어채"] },
+      { id: "278", addedDate: "2026-12-23", name: "메추리알 조림", store: "LAWSON", img: "images/lawson-uzura-ajitsuke-tamago.png", price: 411, tag: "스테디", carryon: true,
+        desc: "국산 메추리알을 가쓰오·곤부 다시 맛으로 조린 70g. 상온 보관 가능한 일본식 반찬 · 전국",
+        keys: ["うずらの味付けたまご", "메추리알", "うずら"] },
+      { id: "279", addedDate: "2026-12-23", name: "향과 바디 인스턴트 커피 5P", store: "FamilyMart", img: "images/famima-instant-coffee-5p.png", price: 354, tag: "스테디", carryon: true,
+        desc: "브라질산 원두 100% 인스턴트 커피 5스틱. 가볍고 부피 없어 귀국 캐리어에 넣기 좋아요 · 전국",
+        keys: ["インスタントコーヒー", "인스턴트 커피", "インスタントコーヒー5P"] },
+
+      /* ── 저당·단백질템 8종 ── */
+      { id: "280", addedDate: "2026-12-23", name: "7프리미엄 샐러드치킨 플레인", store: "7-ELEVEN", img: "images/seven-sala-chicken-plain.jpg", price: 279, tag: "SNS·커뮤추천", protein: true,
+        desc: "닭가슴살을 부드럽게 쪄 낸 고단백 저칼로리 샐러드치킨. 다이어트·헬스 식단 스테디 · 전국",
+        keys: ["サラダチキン", "샐러드치킨", "サラダチキン プレーン"] },
+      { id: "281", addedDate: "2026-12-23", name: "모리나가 in바 프로틴 바닐라", store: "7-ELEVEN", img: "images/seven-inbar-protein-vanilla.png", price: 205, tag: "스테디", protein: true,
+        desc: "모리나가 in바 프로틴 바닐라. 한 개로 단백질 보충이 되는 휴대용 프로틴 바 · 전국",
+        keys: ["inバー", "인바", "プロテインバニラ"] },
+      { id: "282", addedDate: "2026-12-23", name: "아사히 1본만족바 프로틴 초코", store: "7-ELEVEN", img: "images/seven-ippon-manzoku-protein-choco.png", price: 185, tag: "스테디", protein: true,
+        desc: "아사히 1본만족바 프로틴 초코. 고단백·간편 포장으로 운동 후·아침 대용으로 · 전국",
+        keys: ["1本満足バー", "1본만족바", "プロテインチョコ"] },
+      { id: "283", addedDate: "2026-12-23", name: "아몬드효과 프로틴 넛츠믹스", store: "7-ELEVEN", img: "images/seven-almond-protein-nutsmix.png", price: 214, tag: "스테디", protein: true,
+        desc: "아몬드 효과 프로틴 넛츠믹스. 1병으로 단백질을 간편하게, 아침·운동 후 한 병 · 전국",
+        keys: ["アーモンド効果", "아몬드효과", "プロテイン"] },
+      { id: "284", addedDate: "2026-12-23", name: "7P 당질0g 저칼로리 면 탄탄면", store: "7-ELEVEN", img: "images/seven-lowcarb-tantanmen.jpg", price: 268, tag: "스테디", protein: true,
+        desc: "당질 0g·저칼로리 면으로 만든 탄탄면. 부담 없이 즐기는 야식·다이어트 한 끼 · 전국",
+        keys: ["糖質０ｇ低カロリー麺", "당질0g", "저칼로리면", "担々麺"] },
+      { id: "285", addedDate: "2026-12-23", name: "단백질 30.3g 샐러드치킨 플레인", store: "LAWSON", img: "images/lawson-sala-chicken-plain.png", price: 289, tag: "SNS·커뮤추천", protein: true,
+        desc: "닭고기와 소금만으로 만든 단백질 30.3g 샐러드치킨 110g. 141kcal로 고단백 저지방 · 전국",
+        keys: ["サラダチキン プレーン", "샐러드치킨", "たんぱく質30.3g"] },
+      { id: "286", addedDate: "2026-12-23", name: "마이프로틴 바나나밀크", store: "FamilyMart", img: "images/famima-myprotein-banana-milk.png", price: 298, tag: "스테디", protein: true,
+        desc: "영국 마이프로틴의 바나나밀크. 단백질 15g에 바나나 퓨레를 넣은 패밀리마트 한정·수량한정 · 전국",
+        keys: ["マイプロテイン", "마이프로틴", "バナナミルク"] },
+      { id: "287", addedDate: "2026-12-23", name: "돌체 마이프로틴바 딸기맛", store: "FamilyMart", img: "images/famima-dolce-myprotein-bar.png", price: 218, tag: "스테디", protein: true,
+        desc: "패밀리마트 선행 발매한 딸기맛 프로틴 바. 단백질이 풍부하고 당질은 낮아 간식 대용으로 · 전국",
+        keys: ["マイプロテインバー", "프로틴바", "イチゴ風味", "ドルチェ"] }
     ].map(p => Object.assign({}, p));
 
     // 최상단 '✈️ 오미야게' 화면 전용 카탈로그 — 공항·백화점·지역 명물 41종 (편의점 매대 상품 아님)
@@ -3160,7 +3263,8 @@
     function makeDefaultItems() {
       return ALL_CATALOG.map(p => ({
         id: p.id, name: p.name, store: p.store, region: p.region || null, img: p.img,
-        price: p.price, tag: p.tag, honsul: !!p.honsul, desc: p.desc, addedDate: p.addedDate || null,
+        price: p.price, tag: p.tag, honsul: !!p.honsul, recovery: !!p.recovery, morning: !!p.morning, carryon: !!p.carryon, protein: !!p.protein,
+        desc: p.desc, addedDate: p.addedDate || null,
         qty: 0, purchased: false
       }));
     }
@@ -3172,6 +3276,10 @@
         if (!item.price) item.price = hit.price;
         if (!item.tag) item.tag = hit.tag;
         if (hit.honsul) item.honsul = true;
+        if (hit.recovery) item.recovery = true;
+        if (hit.morning) item.morning = true;
+        if (hit.carryon) item.carryon = true;
+        if (hit.protein) item.protein = true;
         if (!item.desc) item.desc = hit.desc;
         if (!item.img) item.img = hit.img;
         if (!item.region) item.region = hit.region || null;
@@ -3221,6 +3329,10 @@
           price: typeof o.price === "number" ? o.price : (c ? c.price : 0),
           tag: migrateTag(o.tag || (c ? c.tag : "직접 추가")),
           honsul: typeof o.honsul === "boolean" ? o.honsul : !!(c && c.honsul),
+          recovery: typeof o.recovery === "boolean" ? o.recovery : !!(c && c.recovery),
+          morning: typeof o.morning === "boolean" ? o.morning : !!(c && c.morning),
+          carryon: typeof o.carryon === "boolean" ? o.carryon : !!(c && c.carryon),
+          protein: typeof o.protein === "boolean" ? o.protein : !!(c && c.protein),
           desc: typeof o.desc === "string" ? o.desc : (c ? c.desc : ""),
           addedDate: o.addedDate || (c ? (c.addedDate || null) : null),
           qty: typeof o.qty === "number" ? o.qty : 0,
@@ -3243,6 +3355,10 @@
         if (hit) {
           hit.tag = p.tag;
           hit.honsul = !!p.honsul;
+          hit.recovery = !!p.recovery;
+          hit.morning = !!p.morning;
+          hit.carryon = !!p.carryon;
+          hit.protein = !!p.protein;
           hit.desc = p.desc;
           hit.price = p.price;
           if (p.addedDate) hit.addedDate = p.addedDate;
@@ -3258,7 +3374,8 @@
         } else if (!deleted.has(String(p.id))) {
           out.push({
             id: p.id, name: p.name, store: p.store, region: p.region || null, img: p.img,
-            price: p.price, tag: p.tag, honsul: !!p.honsul, desc: p.desc, addedDate: p.addedDate || null,
+            price: p.price, tag: p.tag, honsul: !!p.honsul, recovery: !!p.recovery, morning: !!p.morning, carryon: !!p.carryon, protein: !!p.protein,
+            desc: p.desc, addedDate: p.addedDate || null,
             qty: 0, purchased: false
           });
         }
@@ -3559,7 +3676,7 @@
     //   · 배지가 다른 커뮤추천이어도 설명에 발매일(12/x)·신작·한정·콜라보·감수·부활·주년·첫 출시가
     //     적힌 2026년 12월 신제품 → ✨ 신상템 (아래 목록)
     //   · 그 밖의 상시 판매·인기 1위·SNS·커뮤추천·편의점 오미야게·스테디 → ⭐ 스테디템
-    // 두 탭은 겹치지 않고, 편의점 상품 198종이 전부 둘 중 하나에 들어간다.
+    // 두 탭은 겹치지 않고, 편의점 상품 204종이 전부 둘 중 하나에 들어간다.
     const NEW_ITEM_IDS = new Set([
       "36",  // 몽블랑 타르트 — 가을·겨울 한정
       "51",  // 팡과 에스프레소 프렌치토스트 — 도쿄 베이커리 콜라보
@@ -3662,12 +3779,20 @@
     }
 
     // ---- 배지 필터 칩바 ----
-    // 상품 배지는 판매량·신상·SNS 3종 + 혼술템(안주 플래그, 다른 배지와 함께 붙을 수 있음) + 편의점 오미야게
+    // 상품 배지는 판매량·신상·SNS 3종 + 테마 멀티 배지(혼술템·체력회복템·조식·모닝템·귀국 캐리어템·저당·단백질템, 다른 배지와 겹쳐 붙음) + 편의점 오미야게
+    // 테마 멀티 배지는 상품 항목의 boolean 플래그(honsul·recovery·morning·carryon·protein)로 저장한다.
+    const FLAG_BADGES = [
+      { key: "honsul",   name: "혼술템",       cls: "tag-honsul",   color: "#e8590c" },
+      { key: "recovery", name: "체력회복템",   cls: "tag-recovery", color: "#e03131" },
+      { key: "morning",  name: "조식·모닝템",  cls: "tag-morning",  color: "#f59f00" },
+      { key: "carryon",  name: "귀국 캐리어템", cls: "tag-carryon",  color: "#0c8599" },
+      { key: "protein",  name: "저당·단백질템", cls: "tag-protein",  color: "#2b8a3e" }
+    ];
     const BADGES = [
       { name: "판매량·인기 1위", cls: "tag-rank", color: "#e8a300" },
       { name: "신상·콜라보", cls: "tag-new", color: "#12b886" },
       { name: "SNS·커뮤추천", cls: "tag-sns", color: "#3b5bdb" },
-      { name: "혼술템", cls: "tag-honsul", color: "#e8590c" },
+      ...FLAG_BADGES.map(f => ({ name: f.name, cls: f.cls, color: f.color })),
       { name: "오미야게 추천템", cls: "tag-omiyage", color: "#7048e8", chip: "🎁 편의점 오미야게" }
     ];
 
@@ -3683,14 +3808,16 @@
       if (t.indexOf("신상") >= 0 || t.indexOf("콜라보") >= 0 || t.indexOf("한정") >= 0) return "신상·콜라보";
       return "";
     }
-    // '혼술템'은 술 종류·페어링 없이 순수 안주·혼술용인 편의점 상품을 뜻하는 별도 배지(honsul)라
-    // 기존 배지(판매량·신상·SNS·오미야게)와 겹쳐서 붙는다.
+    // 테마 멀티 배지는 기존 배지(판매량·신상·SNS·오미야게)와 겹쳐서 붙는다.
     function hasBadge(item, name) {
-      if (name === "혼술템") return !!item.honsul;
+      const fb = FLAG_BADGES.find(x => x.name === name);
+      if (fb) return !!item[fb.key];
       return badgeName(item.tag) === name;
     }
-    function honsulBadgeHtml(item) {
-      return item && item.honsul ? `<span class="badge tag-honsul">혼술템</span>` : "";
+    function flagBadgesHtml(item) {
+      if (!item) return "";
+      return FLAG_BADGES.filter(f => item[f.key])
+        .map(f => `<span class="badge ${f.cls}">${f.name}</span>`).join("");
     }
     function badgeCls(name) {
       const b = BADGES.find(x => x.name === name);
@@ -3722,7 +3849,7 @@
         i.store !== OMIYAGE_STORE.id &&
         matchesKind(i, kindTab) &&
         (tab === "전체" || i.store === tab) &&
-        (!q || norm(i.name).includes(q) || norm(i.desc).includes(q) || norm(i.tag).includes(q) || norm(badgeName(i.tag)).includes(q) || (i.honsul && norm("혼술템").includes(q)))
+        (!q || norm(i.name).includes(q) || norm(i.desc).includes(q) || norm(i.tag).includes(q) || norm(badgeName(i.tag)).includes(q) || FLAG_BADGES.some(f => i[f.key] && norm(f.name).includes(q)))
       );
       bar.querySelectorAll(".fchip").forEach(chip => {
         const t = chip.dataset.tag || "";
@@ -3872,13 +3999,13 @@
       return `<span class="badge ${badgeCls(name)}">${name}</span>`;
     }
 
-    // 상품 배지 목록: 기본 배지(tag) + 혼술템 플래그
+    // 상품 배지 목록: 기본 배지(tag) + 테마 멀티 배지(혼술템·체력회복템·조식·모닝템·귀국 캐리어템·저당·단백질템)
     function badgeHtmls(item) {
       const parts = [];
       const main = badgeHtml(item.tag);
       if (main) parts.push(main);
-      const honsul = honsulBadgeHtml(item);
-      if (honsul) parts.push(honsul);
+      const flags = flagBadgesHtml(item);
+      if (flags) parts.push(flags);
       return parts;
     }
 
@@ -3973,7 +4100,7 @@
       if (q) {
         visible = visible.filter(i =>
           norm(i.name).includes(q) || norm(i.desc).includes(q) || norm(i.tag).includes(q) ||
-          norm(badgeName(i.tag)).includes(q) || (i.honsul && norm("혼술템").includes(q)) || norm(regionLabel(i.region)).includes(q));
+          norm(badgeName(i.tag)).includes(q) || FLAG_BADGES.some(f => i[f.key] && norm(f.name).includes(q)) || norm(regionLabel(i.region)).includes(q));
       }
 
       const purchasedCount = pool.filter(i => i.purchased).length;
@@ -4334,6 +4461,10 @@
         price: hit ? hit.price : 0,
         tag: hit ? hit.tag : "직접 추가",
         honsul: hit ? !!hit.honsul : false,
+        recovery: hit ? !!hit.recovery : false,
+        morning: hit ? !!hit.morning : false,
+        carryon: hit ? !!hit.carryon : false,
+        protein: hit ? !!hit.protein : false,
         desc: hit ? hit.desc : "",
         addedDate: hit ? (hit.addedDate || null) : null,
         qty: 0,
