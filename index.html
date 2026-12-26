@@ -4698,12 +4698,13 @@
       window.scrollTo({ top: 0, behavior: "auto" });
     }
 
-    // ---- 👀 누적 방문자 수 (GoatCounter /counter/TOTAL.json) ----
-    // 봇을 뺀 실제 방문자(count_unique)를 상단 안내줄 오른쪽 작은 배지로 보여 준다.
-    // 응답 전·실패(광고차단기·오프라인)에는 배지를 숨겨 레이아웃이 흔들리지 않게 한다.
+    // ---- 👀 누적 방문 수 (GoatCounter /counter/TOTAL.json) ----
+    // GoatCounter가 봇·크롤러를 빼고 집계한 누적 수(count — 현재 count_unique 와 같은 값)를
+    // 상단 안내줄 오른쪽 작은 배지로 보여 준다. 응답 전·실패(광고차단기·오프라인)에는
+    // 배지를 숨겨 레이아웃이 흔들리지 않게 한다.
+    // (GoatCounter counter 응답은 최대 4시간 캐시되어 새 방문이 배지에 바로 반영되지는 않는다)
     const VISITOR_URL = "https://conbini-list.goatcounter.com/counter/TOTAL.json";
-    let visitorCount = null;   // 누적 방문자(봇 제외) — null = 확인 전/실패 → 숨김
-    let visitorViews = null;   // 총 조회수(참고용, title 에만 표시)
+    let visitorCount = null;   // 누적 방문 수 — null = 확인 전/실패 → 숨김
 
     function fmtVisitor(n) {
       return Number(n).toLocaleString("ko-KR");
@@ -4722,9 +4723,8 @@
       if (show) {
         const num = document.getElementById("visitorCount");
         if (num) num.textContent = fmtVisitor(visitorCount);
-        const views = visitorViews !== null ? ` · 총 조회 ${fmtVisitor(visitorViews)}회` : "";
-        badge.setAttribute("aria-label", `지금까지 누적 방문자 ${fmtVisitor(visitorCount)}명 (봇 제외, GoatCounter)`);
-        badge.setAttribute("title", `GoatCounter 누적 방문자 ${fmtVisitor(visitorCount)}명 (봇 제외${views})`);
+        badge.setAttribute("aria-label", `지금까지 누적 방문 ${fmtVisitor(visitorCount)}명 (봇 제외, GoatCounter)`);
+        badge.setAttribute("title", `GoatCounter 누적 방문 ${fmtVisitor(visitorCount)} (봇·크롤러 제외)`);
         badge.style.display = "inline-flex";
       }
       strip.classList.toggle("solo", !hasBanner);
@@ -4740,12 +4740,11 @@
           const n = Number(String(v == null ? "" : v).replace(/,/g, ""));
           return Number.isFinite(n) && n >= 0 ? n : null;
         };
-        const unique = pick(data && data.count_unique);
         const total = pick(data && data.count);
-        const n = unique !== null ? unique : total;
+        const unique = pick(data && data.count_unique);
+        const n = total !== null ? total : unique;
         if (n === null) return;
         visitorCount = n;
-        visitorViews = total;
         applyVisitorBadge();
       } catch (e) {
         // 광고차단기·오프라인 등으로 막히면 배지를 숨긴 채 둔다
