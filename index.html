@@ -1532,6 +1532,44 @@
       font-weight: 800;
     }
 
+    /* ── 상단 안내줄: 최신 업데이트 배너 + 👀 누적 방문자 수 배지 ── */
+    .top-strip {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      padding: 9px 12px 0;
+    }
+    .top-strip.solo {
+      justify-content: flex-end;
+    }
+    .top-strip .latest-banner {
+      flex: 1 1 auto;
+      width: auto;
+      min-width: 0;
+      margin: 0;
+    }
+    .visitor-badge {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 5px 9px;
+      border: 1px solid #e5e8ec;
+      border-radius: 9px;
+      background: #f8f9fa;
+      color: #6b7684;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .visitor-badge .vb-num {
+      color: #495057;
+      font-weight: 800;
+    }
+
     /* ── 배지 필터 칩바 (가로 스크롤 없이 여러 줄로 줄바꿈) ── */
     .filter-bar {
       position: sticky;
@@ -4584,8 +4622,10 @@
         content.innerHTML = html;
       } else {
         let html = "";
-        // 전체 화면(세부 탭·가게 탭·배지·검색 없음) 맨 위에 최신 업데이트 얇은 배너
-        if (kindTab === "전체" && tab === "전체" && !badgeTag && !q) html += latestBannerHtml();
+        // 맨 위 얇은 안내줄: 전체 화면(세부 탭·가게 탭·배지·검색 없음)이면 최신 업데이트 배너,
+        // 그 옆에 👀 누적 방문자 수 배지(응답 성공 시에만 표시 — applyVisitorBadge)
+        const banner = (kindTab === "전체" && tab === "전체" && !badgeTag && !q) ? latestBannerHtml() : "";
+        html += `<div class="top-strip" id="topStrip" style="display:none;">${banner}${visitorBadgeHtml()}</div>`;
         for (const store of STORES) {
           let list = visible.filter(i => i.store === store.id);
           if (!list.length) continue;
@@ -4606,6 +4646,7 @@
       renderCartBar();
       renderRateBar();
       updateTopH();
+      applyVisitorBadge();
     }
 
     function renderCartBar() {
@@ -4655,6 +4696,60 @@
       }
       render();
       window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    // ---- 👀 누적 방문자 수 (GoatCounter /counter/TOTAL.json) ----
+    // 봇을 뺀 실제 방문자(count_unique)를 상단 안내줄 오른쪽 작은 배지로 보여 준다.
+    // 응답 전·실패(광고차단기·오프라인)에는 배지를 숨겨 레이아웃이 흔들리지 않게 한다.
+    const VISITOR_URL = "https://conbini-list.goatcounter.com/counter/TOTAL.json";
+    let visitorCount = null;   // 누적 방문자(봇 제외) — null = 확인 전/실패 → 숨김
+    let visitorViews = null;   // 총 조회수(참고용, title 에만 표시)
+
+    function fmtVisitor(n) {
+      return Number(n).toLocaleString("ko-KR");
+    }
+
+    function visitorBadgeHtml() {
+      return `<span class="visitor-badge" id="visitorBadge" role="img" style="display:none;">👀 <span class="vb-txt">방문 <b class="vb-num" id="visitorCount">0</b>명</span></span>`;
+    }
+
+    function applyVisitorBadge() {
+      const strip = document.getElementById("topStrip");
+      if (!strip) return;
+      const badge = document.getElementById("visitorBadge");
+      const hasBanner = !!strip.querySelector(".latest-banner");
+      const show = visitorCount !== null && !!badge;
+      if (show) {
+        const num = document.getElementById("visitorCount");
+        if (num) num.textContent = fmtVisitor(visitorCount);
+        const views = visitorViews !== null ? ` · 총 조회 ${fmtVisitor(visitorViews)}회` : "";
+        badge.setAttribute("aria-label", `지금까지 누적 방문자 ${fmtVisitor(visitorCount)}명 (봇 제외, GoatCounter)`);
+        badge.setAttribute("title", `GoatCounter 누적 방문자 ${fmtVisitor(visitorCount)}명 (봇 제외${views})`);
+        badge.style.display = "inline-flex";
+      }
+      strip.classList.toggle("solo", !hasBanner);
+      strip.style.display = (hasBanner || show) ? "flex" : "none";
+    }
+
+    async function loadVisitorCount() {
+      try {
+        const res = await fetch(VISITOR_URL, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        const pick = v => {
+          const n = Number(String(v == null ? "" : v).replace(/,/g, ""));
+          return Number.isFinite(n) && n >= 0 ? n : null;
+        };
+        const unique = pick(data && data.count_unique);
+        const total = pick(data && data.count);
+        const n = unique !== null ? unique : total;
+        if (n === null) return;
+        visitorCount = n;
+        visitorViews = total;
+        applyVisitorBadge();
+      } catch (e) {
+        // 광고차단기·오프라인 등으로 막히면 배지를 숨긴 채 둔다
+      }
     }
 
     function setTab(id) {
@@ -5111,6 +5206,7 @@
     renderRegionBar();
     render();
     refreshRate();  // 접속 시 환율 조회(실패하면 저장값/기본값 유지)
+    loadVisitorCount();  // 👀 누적 방문자 수(GoatCounter) — 실패하면 배지 숨김
     setInterval(() => {
       if (rateMode === "auto" && document.visibilityState === "visible") refreshRate();
     }, RATE_TTL);
