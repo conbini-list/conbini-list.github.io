@@ -1585,6 +1585,15 @@
       position: relative;
       height: 58px;
       overflow: hidden;
+      /* 이 상품 줄 위에서 위·아래로 스와이프하면 페이지 스크롤 대신 신상을 넘긴다
+         (카드의 다른 부분·페이지는 평소처럼 스크롤된다) */
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+      cursor: grab;
+    }
+    .sp-viewport.sp-dragging {
+      cursor: grabbing;
     }
     button.sp-slide {
       border: none;
@@ -1594,7 +1603,9 @@
       text-align: left;
       color: inherit;
       cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
     }
+    /* 세로 티커: 기본(대기)은 아래(+100%)에 숨어 있고, .before는 위(-100%), .active는 제자리 */
     .sp-slide {
       position: absolute;
       inset: 0;
@@ -1603,14 +1614,21 @@
       align-items: center;
       gap: 12px;
       opacity: 0;
-      transform: translateY(6px);
-      transition: opacity 0.28s ease, transform 0.28s ease;
+      transform: translateY(100%);
+      transition: transform 0.32s cubic-bezier(.22, 1, .36, 1), opacity 0.32s cubic-bezier(.22, 1, .36, 1);
       pointer-events: none;
+      will-change: transform, opacity;
+    }
+    .sp-slide.before {
+      transform: translateY(-100%);
     }
     .sp-slide.active {
       opacity: 1;
       transform: translateY(0);
       pointer-events: auto;
+    }
+    .sp-slide.no-anim {
+      transition: none !important;
     }
     .sp-thumb {
       flex: none;
@@ -1724,8 +1742,39 @@
       width: 12px;
       background: #e64980;
     }
+    .sp-foot-right {
+      flex: none;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    /* 아주 작은 ▲ ▼ 위·아래 넘김 버튼 — 터치 영역은 26px, 줄 높이는 늘리지 않는다 */
+    .sp-arrow {
+      flex: none;
+      width: 26px;
+      height: 26px;
+      margin: -8px 0;
+      padding: 0;
+      border: none;
+      border-radius: 8px;
+      background: none;
+      font-family: inherit;
+      font-size: 9px;
+      line-height: 1;
+      color: #adb5bd;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .sp-arrow:active {
+      background: #f1f3f5;
+      color: #868e96;
+    }
     .sp-more {
       flex: none;
+      margin-left: 4px;
       border: none;
       background: none;
       padding: 0;
@@ -1745,11 +1794,68 @@
       }
     }
 
-    /* ── 👀 누적 방문자 수: 상단 헤더 오른쪽, 제목·컨트롤 두 줄을 아우르는 큰 카드 ── */
-    .visitor-badge {
+    /* ── 상단 헤더 오른쪽 배지 두 개: ✨ 매일 업뎃 + 👀 방문 N명 (제목·컨트롤 두 줄을 꽉 채운다) ── */
+    .head-badges {
       grid-column: 2;
       grid-row: 1 / span 2;
       align-self: stretch;
+      display: flex;
+      align-items: stretch;
+      justify-content: flex-end;
+      gap: 6px;
+      min-width: 0;
+    }
+    .daily-badge {
+      flex: none;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      min-width: 58px;
+      padding: 6px 10px;
+      background: #fff0f6;
+      border: 1px solid #fcc2d7;
+      border-radius: 12px;
+      font-family: inherit;
+      text-align: center;
+      white-space: nowrap;
+      line-height: 1.15;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .daily-badge:active {
+      transform: scale(0.96);
+      background: #ffe3ee;
+    }
+    .daily-badge .db-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #c2255c;
+      letter-spacing: -0.3px;
+    }
+    .daily-badge .db-ic {
+      flex: none;
+      width: 10px;
+      height: 10px;
+      display: block;
+    }
+    .daily-badge .db-val {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      color: #e64980;
+      letter-spacing: -0.5px;
+      line-height: 1.12;
+    }
+
+    /* ── 👀 누적 방문자 수: 상단 헤더 오른쪽, 제목·컨트롤 두 줄을 아우르는 큰 카드 ── */
+    .visitor-badge {
+      flex: none;
       display: inline-flex;
       flex-direction: column;
       align-items: center;
@@ -1763,6 +1869,42 @@
       text-align: center;
       white-space: nowrap;
       line-height: 1.15;
+    }
+
+    /* 아주 좁은 화면(360px 이하): 배지·제목을 살짝 조여 한 줄에 들어오게 */
+    @media (max-width: 360px) {
+      .head-badges {
+        gap: 4px;
+      }
+      .daily-badge {
+        min-width: 50px;
+        padding: 5px 7px;
+      }
+      .daily-badge .db-label {
+        font-size: 9.5px;
+        letter-spacing: -0.4px;
+      }
+      .daily-badge .db-val {
+        font-size: 13.5px;
+      }
+      .visitor-badge {
+        min-width: 58px;
+        padding: 5px 8px;
+      }
+      .visitor-badge .vb-label {
+        font-size: 9.5px;
+      }
+      .visitor-badge .vb-num {
+        font-size: 17px;
+      }
+      .topbar-head .title {
+        font-size: 14px;
+        gap: 4px;
+      }
+      .topbar-head .controls .chip-btn {
+        font-size: 10px;
+        padding: 4px 6px;
+      }
     }
     .visitor-badge .vb-label {
       font-size: 10.5px;
@@ -2637,7 +2779,13 @@
           <span id="titleText">🇯🇵 일본 편의점 쇼핑</span>
           <span class="count-badge" id="totalCount">0종</span>
         </div>
-        <span class="visitor-badge" id="visitorBadge" role="img" style="display:none;"><span class="vb-label">👀 방문</span><span class="vb-val"><b class="vb-num" id="visitorCount">0</b><span class="vb-unit">명</span></span></span>
+        <div class="head-badges" id="headBadges">
+          <button class="daily-badge" id="dailyBadge" type="button" onclick="openDailyUpdate()" aria-label="매일 업데이트 — 최신 업데이트 탭 열기" title="매일 새로운 신상을 올려요 — 최신 업데이트 탭으로 이동">
+            <span class="db-label"><svg class="db-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>매일</span>
+            <span class="db-val">업뎃</span>
+          </button>
+          <span class="visitor-badge" id="visitorBadge" role="img" style="display:none;"><span class="vb-label">👀 방문</span><span class="vb-val"><b class="vb-num" id="visitorCount">0</b><span class="vb-unit">명</span></span></span>
+        </div>
         <div class="controls">
           <button class="chip-btn view-btn" id="viewBtn" onclick="toggleView()">☰ 메뉴판</button>
           <button class="chip-btn active" id="sortBtn" onclick="toggleSort()">가나다순</button>
@@ -4892,13 +5040,21 @@
       window.scrollTo({ top: 0, behavior: "auto" });
     }
 
+    // 헤더의 '✨ 매일 업뎃' 배지 → 상품 화면으로 돌아가 최신 업데이트 탭을 연다
+    function openDailyUpdate() {
+      if (screen !== "shop") setScreen("shop");
+      goLatest();
+    }
+
     // ---- 🆕 전체 화면 상단: 롤링 신상 스포트라이트 카드 ----
     // 최근 추가된 신상(최신 addedDate)을 7-ELEVEN → LAWSON → FamilyMart 순서로 번갈아
-    // 3초마다 페이드/슬라이드로 보여 준다. (필터 없는 전체 화면에서만)
+    // 3초마다 세로 티커 전환으로 보여 준다. 손가락으로 위·아래 스와이프해 직접 넘길 수도 있다. (필터 없는 전체 화면에서만)
     const SP_INTERVAL = 3000;
     let spIndex = 0;
     let spTimer = null;
     let spSlides = [];   // 현재 카드에 그린 슬라이드의 상품 id 목록
+    let spDrag = null;   // 위·아래 스와이프 중인 포인터 상태
+    let spSuppressClick = 0; // 스와이프 직후 딸려 오는 click(상세 모달)을 잠깐 막는 시각
 
     function kstTodayYmd() {
       try {
@@ -4938,8 +5094,10 @@
         ? `<img src="${item.img}" alt="${item.name}" loading="lazy" />`
         : `<span class="sp-noimg">🛍️</span>`;
       const won = item.price ? `<span class="sp-won">약 ${wonRounded(item.price).toLocaleString("ko-KR")}원</span>` : "";
-      return `<button class="sp-slide ${active ? "active" : ""}" type="button" tabindex="${active ? 0 : -1}"
-        onclick="openDetail('${item.id}')" aria-label="${item.name} 상세 보기" aria-hidden="${active ? "false" : "true"}">
+      // 대기 위치: 현재보다 앞 상품은 위(.before), 뒤 상품은 아래(기본)에 숨어 있다
+      const state = active ? "active" : (i < spIndex ? "before" : "after");
+      return `<button class="sp-slide ${state}" type="button" tabindex="${active ? 0 : -1}"
+        onclick="spSlideClick(event, '${item.id}')" aria-label="${item.name} 상세 보기" aria-hidden="${active ? "false" : "true"}">
         <span class="sp-thumb">${thumb}</span>
         <span class="sp-info">${storeMark}<span class="sp-name">${item.name}</span></span>
         <span class="sp-price"><span class="sp-yen">${item.price ? yen(item.price) : "가격 미정"}</span>${won}</span>
@@ -4974,28 +5132,82 @@
           <div class="sp-count" aria-label="신상 ${n}종">${n}</div>
         </div>
         <div class="sp-divider"></div>
-        <div class="sp-viewport">${slides}</div>
+        <div class="sp-viewport" onpointerdown="spDragStart(event)" onpointermove="spDragMove(event)" onpointerup="spDragEnd(event)" onpointercancel="spDragEnd(event, true)" onkeydown="spKey(event)">${slides}</div>
         <div class="sp-foot">
           <div class="sp-dots" role="tablist" aria-label="신상 슬라이드 선택">${dots}</div>
-          <button class="sp-more" type="button" onclick="goLatest()" aria-label="최신 업데이트 탭 열기">전체 보기 →</button>
+          <div class="sp-foot-right">
+            <button class="sp-arrow" type="button" onclick="spStep(-1)" aria-label="이전 신상 보기" title="이전 신상 (아래로 넘기기)">▲</button>
+            <button class="sp-arrow" type="button" onclick="spStep(1)" aria-label="다음 신상 보기" title="다음 신상 (위로 넘기기)">▼</button>
+            <button class="sp-more" type="button" onclick="goLatest()" aria-label="최신 업데이트 탭 열기">전체 보기 →</button>
+          </div>
         </div>
       </section>`;
     }
 
-    function applySpotlight() {
-      const card = document.getElementById("spotlight");
-      if (!card) return;
-      card.querySelectorAll(".sp-slide").forEach((el, i) => {
-        const on = i === spIndex;
-        el.classList.toggle("active", on);
-        el.setAttribute("aria-hidden", on ? "false" : "true");
-        el.tabIndex = on ? 0 : -1;
-      });
+    // 슬라이드 하나의 상태(active / before=위 대기 / after=아래 대기)를 맞춘다
+    function spSetSlideState(el, state) {
+      el.classList.toggle("active", state === "active");
+      el.classList.toggle("before", state === "before");
+      el.classList.toggle("after", state === "after");
+      el.setAttribute("aria-hidden", state === "active" ? "false" : "true");
+      el.tabIndex = state === "active" ? 0 : -1;
+    }
+
+    function spClearInline(el) {
+      if (!el) return;
+      el.style.transition = "";
+      el.style.transform = "";
+      el.style.opacity = "";
+    }
+
+    function spSyncDots(card, index) {
       card.querySelectorAll(".sp-dot").forEach((el, i) => {
-        const on = i === spIndex;
+        const on = i === index;
         el.classList.toggle("active", on);
         el.setAttribute("aria-pressed", on ? "true" : "false");
       });
+    }
+
+    // 세로 티커 전환: dir=1(다음) → 지금 상품이 위로 빠지고 새 상품이 아래에서 올라온다
+    //                 dir=-1(이전) → 지금 상품이 아래로 빠지고 새 상품이 위에서 내려온다
+    function spShow(newIndex, dir) {
+      const card = document.getElementById("spotlight");
+      if (!card) return;
+      const all = Array.from(card.querySelectorAll(".sp-slide"));
+      const total = all.length;
+      if (!total) return;
+      newIndex = ((Number(newIndex) || 0) % total + total) % total;
+      const oldIndex = spIndex % total;
+      if (dir !== 1 && dir !== -1) dir = newIndex >= oldIndex ? 1 : -1;
+      const oldEl = all[oldIndex];
+      const newEl = all[newIndex];
+      spIndex = newIndex;
+      if (!newEl || oldEl === newEl) {
+        all.forEach((el, i) => spSetSlideState(el, i === newIndex ? "active" : (i < newIndex ? "before" : "after")));
+        spSyncDots(card, newIndex);
+        return;
+      }
+      // 나머지 상품들은 새 순서 기준의 대기 위치로 조용히 옮겨 둔다
+      all.forEach((el, i) => {
+        if (el === oldEl || el === newEl) return;
+        el.classList.add("no-anim");
+        spClearInline(el);
+        spSetSlideState(el, i === newIndex ? "active" : (i < newIndex ? "before" : "after"));
+        void el.offsetWidth;
+        el.classList.remove("no-anim");
+      });
+      // 새 상품: 들어오는 쪽 끝에서 출발시킨 뒤(애니메이션 없이) 제자리로 보낸다
+      newEl.classList.add("no-anim");
+      spClearInline(newEl);
+      spSetSlideState(newEl, dir === 1 ? "after" : "before");
+      void newEl.offsetWidth;
+      newEl.classList.remove("no-anim");
+      // 지금 상품: 반대쪽으로 빠진다
+      spClearInline(oldEl);
+      spSetSlideState(oldEl, dir === 1 ? "before" : "after");
+      // 새 상품 등장 (여기서 CSS transition이 걸린다)
+      spSetSlideState(newEl, "active");
+      spSyncDots(card, newIndex);
     }
 
     function prefersReducedMotion() {
@@ -5019,8 +5231,8 @@
         if (!el || document.hidden || !el.offsetParent) { stopSpotlight(); return; }
         const all = el.querySelectorAll(".sp-slide");
         if (all.length < 2) { stopSpotlight(); return; }
-        spIndex = (spIndex + 1) % all.length;
-        applySpotlight();
+        if (spDrag) return; // 손으로 넘기는 중이면 자동 회전은 잠시 멈춘다
+        spShow((spIndex + 1) % all.length, 1);
       }, SP_INTERVAL);
     }
 
@@ -5030,8 +5242,154 @@
       if (!card) return;
       const total = card.querySelectorAll(".sp-slide").length;
       if (!total) return;
-      spIndex = ((Number(i) || 0) % total + total) % total;
-      applySpotlight();
+      const next = ((Number(i) || 0) % total + total) % total;
+      const cur = spIndex % total;
+      if (next !== cur) spShow(next, next > cur ? 1 : -1);
+      startSpotlight();
+    }
+
+    // ▲ ▼ 버튼·키보드로 한 칸씩 넘기기
+    function spStep(dir) {
+      const card = document.getElementById("spotlight");
+      if (!card) return;
+      const total = card.querySelectorAll(".sp-slide").length;
+      if (total < 2) return;
+      const step = dir < 0 ? -1 : 1;
+      spShow((spIndex % total) + step, step);
+      startSpotlight();
+    }
+
+    function spKey(e) {
+      if (e.key === "ArrowDown") { e.preventDefault(); spStep(1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); spStep(-1); }
+    }
+
+    // 슬라이드 탭 → 상세 모달. 방금 스와이프한 직후에 딸려 오는 click은 무시한다
+    function spSlideClick(e, id) {
+      if (spSuppressClick) {
+        const fresh = performance.now() < spSuppressClick;
+        spSuppressClick = 0;
+        if (fresh) {
+          if (e) { e.preventDefault(); e.stopPropagation(); }
+          return;
+        }
+      }
+      openDetail(id);
+    }
+
+    // ---- 스포트라이트 위·아래 스와이프 (마우스 드래그도 동작) ----
+    function spDragStart(e) {
+      if (e.isPrimary === false) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      if (spDrag) return;
+      const card = document.getElementById("spotlight");
+      if (!card) return;
+      const all = card.querySelectorAll(".sp-slide");
+      if (all.length < 2) return;
+      spSuppressClick = 0;
+      spDrag = {
+        id: e.pointerId,
+        vp: e.currentTarget,
+        x0: e.clientX,
+        y0: e.clientY,
+        dy: 0,
+        active: false,
+        moved: false,
+        oldEl: null,
+        nextEl: null,
+        prevEl: null,
+        nbr: null
+      };
+    }
+
+    // 다가올 이웃 상품을 손가락이 가는 쪽 끝에 대기시킨다 (side: after=아래, before=위)
+    function spPrepNeighbor(el, side) {
+      if (!el) return;
+      el.classList.add("no-anim");
+      el.style.opacity = "";
+      el.style.transform = "";
+      spSetSlideState(el, side);
+      void el.offsetWidth;
+      el.classList.remove("no-anim");
+      el.style.transition = "none";
+    }
+
+    function spDragMove(e) {
+      const d = spDrag;
+      if (!d || e.pointerId !== d.id) return;
+      if (!d.vp.isConnected) { spDrag = null; return; }
+      const dy = e.clientY - d.y0;
+      const dx = e.clientX - d.x0;
+      if (!d.moved) {
+        if (Math.abs(dy) < 6 && Math.abs(dx) < 6) return;
+        d.moved = true;
+        if (Math.abs(dx) > Math.abs(dy)) return; // 가로 이동은 넘기지 않는다
+        d.active = true;
+        d.vp.classList.add("sp-dragging");
+        try { d.vp.setPointerCapture(e.pointerId); } catch (err) {}
+        stopSpotlight();
+        const all = d.vp.querySelectorAll(".sp-slide");
+        const total = all.length;
+        const cur = spIndex % total;
+        d.oldEl = all[cur];
+        d.nextEl = total > 1 ? all[(cur + 1) % total] : null;
+        d.prevEl = total > 1 ? all[(cur - 1 + total) % total] : null;
+        d.oldEl.style.transition = "none";
+      }
+      if (!d.active) return;
+      if (e.cancelable) e.preventDefault();
+      d.dy = dy;
+      // 손가락을 따라 0.35배로 살짝 따라오게 ("슥슥")
+      const pull = Math.max(-64, Math.min(64, dy * 0.35));
+      d.oldEl.style.transform = `translateY(${pull}px)`;
+      // 넘기는 방향의 이웃 상품이 끝에서 따라 들어온다
+      const nbr = dy < 0 ? d.nextEl : d.prevEl;
+      if (d.nbr !== nbr) {
+        if (d.nbr) {
+          spClearInline(d.nbr);
+          spSetSlideState(d.nbr, d.nbr === d.nextEl ? "after" : "before");
+        }
+        d.nbr = nbr;
+        spPrepNeighbor(nbr, dy < 0 ? "after" : "before");
+      }
+      if (nbr) {
+        nbr.style.transform = dy < 0
+          ? `translateY(calc(100% + ${pull}px))`
+          : `translateY(calc(-100% + ${pull}px))`;
+        nbr.style.opacity = String(Math.min(1, Math.abs(pull) / 36));
+      }
+    }
+
+    function spDragEnd(e, cancelled) {
+      const d = spDrag;
+      if (!d || e.pointerId !== d.id) return;
+      spDrag = null;
+      if (!d.vp.isConnected) return;
+      try { d.vp.releasePointerCapture(e.pointerId); } catch (err) {}
+      if (!d.active) {
+        // 손가락이 거의 안 움직였으면 탭 — 버튼의 click이 상세 모달을 연다
+        if (d.moved) spSuppressClick = performance.now() + 400;
+        return;
+      }
+      d.vp.classList.remove("sp-dragging");
+      spSuppressClick = performance.now() + 400;
+      const card = document.getElementById("spotlight");
+      const total = card ? card.querySelectorAll(".sp-slide").length : 0;
+      const cur = total ? spIndex % total : 0;
+      const dy = d.dy;
+      if (!cancelled && total > 1 && dy <= -28) {
+        spShow((cur + 1) % total, 1);           // 위로 넘김 → 다음 상품
+      } else if (!cancelled && total > 1 && dy >= 28) {
+        spShow((cur - 1 + total) % total, -1);  // 아래로 넘김 → 이전 상품
+      } else {
+        // 기준에 못 미치면 제자리로 스르륵 되돌린다
+        spClearInline(d.oldEl);
+        spClearInline(d.nextEl);
+        spClearInline(d.prevEl);
+        if (d.oldEl) spSetSlideState(d.oldEl, "active");
+        if (d.nextEl) spSetSlideState(d.nextEl, "after");
+        if (d.prevEl) spSetSlideState(d.prevEl, "before");
+      }
       startSpotlight();
     }
 
@@ -5526,7 +5884,7 @@
       const dt = Date.now() - swipeT;
       swipeX = 0;
       // 가로 스크롤 영역·폼·모달 위에서는 화면을 넘기지 않는다
-      if (e.target.closest && e.target.closest(".subtabs, .subtab, .store-tabs, .filter-bar, .region-bar, .chip-btn, .fchip, .rchip, .tab, .sheet, .zoom-pop, .rate-pop, .detail, input, select")) return;
+      if (e.target.closest && e.target.closest(".subtabs, .subtab, .store-tabs, .filter-bar, .region-bar, .chip-btn, .fchip, .rchip, .tab, .sheet, .zoom-pop, .rate-pop, .detail, .sp-viewport, input, select")) return;
       if (dt > 700 || Math.abs(dx) < 70 || Math.abs(dy) > 60) return;
       const order = ["shop", "omiyage", "phrase", "requests"];
       const idx = order.indexOf(screen);
