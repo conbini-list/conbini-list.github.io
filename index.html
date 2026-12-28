@@ -1450,10 +1450,10 @@
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
     }
 
-    /* ── 상품 세부 탭 (전체 | ✨ 신상템 | ⭐ 스테디템) ── */
+    /* ── 상품 세부 탭 (전체 | ✨ 신상템 | 🔥 준스테디 | ⭐ 스테디템 | 🆕 최신 업데이트) ── */
     .subtabs {
       display: flex;
-      gap: 2px;
+      gap: 1px;
       margin: -2px 0 7px;
       border-bottom: 1px solid var(--line);
     }
@@ -1464,13 +1464,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 2px;
       border: none;
       background: none;
-      padding: 6px 3px 8px;
-      font-size: 11px;
+      padding: 6px 1px 8px;
+      font-size: 10.5px;
       font-weight: 800;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.6px;
       color: #868e96;
       cursor: pointer;
       line-height: 1.1;
@@ -1478,13 +1478,21 @@
       transition: color 0.15s;
     }
     .subtab .subtab-n {
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 800;
       color: #adb5bd;
       background: #f1f3f5;
       border-radius: 999px;
-      padding: 1.5px 5px;
+      padding: 1.5px 4px;
       line-height: 1.25;
+    }
+    @media (max-width: 365px) {
+      .subtab { font-size: 10px; letter-spacing: -0.7px; }
+      .subtab .subtab-n { font-size: 8.5px; padding: 1.5px 3.5px; }
+    }
+    @media (max-width: 340px) {
+      .subtab { font-size: 9.5px; letter-spacing: -0.8px; gap: 1px; }
+      .subtab .subtab-n { font-size: 8px; padding: 1.5px 3px; }
     }
     .subtab.active {
       color: #1a1d20;
@@ -2560,7 +2568,7 @@
     // 최상단 '✈️ 오미야게' 화면 전용 가게 정보 (편의점 매대 상품이 아닌 공항·백화점·지역 명물)
     const OMIYAGE_STORE = { id: "OMIYAGE", label: "지역·공항 오미야게", logo: null, tabText: "✈️ 오미야게", headerText: "✈️ 지역·공항 오미야게" };
 
-    // 278종 카탈로그 (2026-12-27 기준 세후 가격) — 12/15 정기 발매 16종 + 12/20 추가 11종 + 12/21 추가 12종 + 12/22 추가 15종 + 12/23 혼술 안주 18종 + 12/23 테마 4분류 신규 29종 + 12/25 신규 6종 + 12/26 신규 12종 + 12/27 식사·안주 15종 (+ 별도 오미야게 41종)
+    // 233종 카탈로그 (2026-12-28 1차 정리: 신상템 정리로 45종 삭제·278→233, 세후 가격) — 12/15 정기 발매 16종 + 12/20 추가 11종 + 12/21 추가 12종 + 12/22 추가 15종 + 12/23 혼술 안주 18종 + 12/23 테마 4분류 신규 29종 + 12/25 신규 6종 + 12/26 신규 12종 + 12/27 식사·안주 15종 (+ 별도 오미야게 41종)
     const CATALOG = [
       /* ── LAWSON 18 ── */
       { id: "1", addedDate: "2026-12-01", name: "가라아게쿤", store: "LAWSON", img: "images/karaagekun.png", price: 288, tag: "판매량·인기 1위", honsul: true,
@@ -2569,9 +2577,6 @@
       { id: "2", addedDate: "2026-12-01", name: "프리미엄 롤케이크", store: "LAWSON", img: "images/rollcake.png", price: 214, tag: "스테디",
         desc: "생크림 100%에 폭신 시트. 5억 개 팔린 로손 대표 디저트",
         keys: ["롤케이크", "우치카페", "ロールケーキ"] },
-      { id: "3", addedDate: "2026-12-01", name: "가라아게쿤 황금치킨", store: "LAWSON", img: "images/karaage_gold.png", price: 298, tag: "신상·콜라보", honsul: true,
-        desc: "크리스마스 치킨맛 재현. 12/7까지 1개 더 들어요",
-        keys: ["황금치킨", "黄金チキン"] },
       { id: "4", addedDate: "2026-12-01", name: "도라모찌 팥&휩", store: "LAWSON", img: "images/doramocchi_anko.png", price: 214, tag: "판매량·인기 1위",
         desc: "모찌 같은 도라야키에 팥+우유크림. 스위츠 랭킹 단골",
         keys: ["도라모찌", "도라모치", "どらもっち"] },
@@ -2581,7 +2586,7 @@
       { id: "6", addedDate: "2026-12-01", name: "고디바 쇼콜라 롤케이크", store: "LAWSON", img: "images/godiva_roll.png", price: 430, tag: "신상·콜라보",
         desc: "진한 쇼콜라 시트에 초코 크런치가 콕콕",
         keys: ["고디바롤", "쇼콜라롤"] },
-      { id: "7", addedDate: "2026-12-01", name: "모찌푸요 생초콜릿", store: "LAWSON", img: "images/mozipuyo.png", price: 157, tag: "신상·콜라보",
+      { id: "7", addedDate: "2026-12-01", name: "모찌푸요 생초콜릿", store: "LAWSON", img: "images/mozipuyo.png", price: 157, tag: "준스테디",
         desc: "157엔의 가성비. 쫀득 코코아 반죽 안에 생초콜릿",
         keys: ["모찌푸요", "모찌뿌요", "もちぷよ"] },
       { id: "25", addedDate: "2026-12-01", name: "모찌리 크레이프 생초코", store: "LAWSON", img: "images/lawson_mocchiri_crepe.png", price: 214, tag: "SNS·커뮤추천",
@@ -2610,32 +2615,20 @@
       { id: "52", addedDate: "2026-12-02", name: "두바이초코 샌드", store: "LAWSON", img: "images/lawson-dubai-choco-sand.png", price: 322, tag: "SNS·커뮤추천",
         desc: "피스타치오+카다이프 씹는 맛. SNS 품절 대란 났던 그 맛",
         keys: ["두바이", "ドバイチョコ"] },
-      { id: "53", addedDate: "2026-12-02", name: "밀크레프 초코", store: "LAWSON", img: "images/lawson-millecrepe-choco.png", price: 275, tag: "SNS·커뮤추천",
-        desc: "얇은 크레이프 수십 겹에 진한 초코. 12월 신작 중 가장 진한 맛",
-        keys: ["밀크레프", "ミルクレープ"] },
       { id: "54", addedDate: "2026-12-02", name: "하치텐도 크로칸슈", store: "LAWSON", img: "images/lawson-hattendo-croquant.png", price: 257, tag: "SNS·커뮤추천",
         desc: "하카타 크림빵집 하치텐도 감수. 아몬드 향 바삭한 슈에 커스터드 가득",
         keys: ["하치텐도", "크로칸슈", "クロッカンシュー"] },
 
       /* ── 2026-12-02 추가: SNS·커뮤추천(일본) ── */
-      { id: "64", addedDate: "2026-12-02", name: "모리나가 야키푸린 아이스", store: "LAWSON", img: "images/lawson-yaki-pudding-ice.png", price: 268, tag: "SNS·커뮤추천",
-        desc: "야키푸린 맛 그대로 옮긴 첫 컵 아이스. 재현도 높다는 후기",
-        keys: ["야키푸린", "푸린", "焼プリンアイス"] },
 
       /* ── 7-ELEVEN 24 ── */
       { id: "8", addedDate: "2026-12-01", name: "슈가버터의 나무 샌드", store: "7-ELEVEN", img: "images/sugarbutter.jpg", price: 300, tag: "오미야게 추천템",
         desc: "편의점 오미야게의 대표주자. 은의부도와 공동개발한 7종 시리얼 생지를 슈가버터로 구워 밀키 초콜릿을 샌드한 3개입 · 전국 세븐일레븐",
         keys: ["슈가버터", "슈가버터의 나무", "슈가버터샌드트리", "シュガーバター"] },
-      { id: "9", addedDate: "2026-12-01", name: "미니 카마쿠라", store: "7-ELEVEN", img: "images/kamakura.png", price: 518, tag: "신상·콜라보",
-        desc: "크리스마스 케이크를 한 입 사이즈로. 바바로아+딸기+생크림",
-        keys: ["카마쿠라", "かまくら"] },
-      { id: "10", addedDate: "2026-12-01", name: "치이카와 모몬가 오믈렛", store: "7-ELEVEN", img: "images/chiikawa_omuret.png", price: 302, tag: "신상·콜라보",
-        desc: "모몬가가 오믈렛에 딱 감겼어요. 바닐라+밀크 크림 두 겹",
-        keys: ["치이카와", "모몬가", "ちいかわ"] },
-      { id: "11", addedDate: "2026-12-01", name: "21시의 아이스 딸기", store: "7-ELEVEN", img: "images/ice21_ichigo.png", price: 462, tag: "신상·콜라보",
+      { id: "11", addedDate: "2026-12-01", name: "21시의 아이스 딸기", store: "7-ELEVEN", img: "images/ice21_ichigo.png", price: 462, tag: "준스테디",
         desc: "밤 9시에 먹는 딸기 파르페 아이스. 과육이 그대로",
         keys: ["21시", "이십일시", "21時にアイス"] },
-      { id: "12", addedDate: "2026-12-01", name: "흰 도라야키 말차", store: "7-ELEVEN", img: "images/shirodorayaki_matcha.png", price: 227, tag: "신상·콜라보",
+      { id: "12", addedDate: "2026-12-01", name: "흰 도라야키 말차", store: "7-ELEVEN", img: "images/shirodorayaki_matcha.png", price: 227, tag: "준스테디",
         desc: "하얀 모찌 도라야키에 말차크림+딸기소스, 쫀득 담백",
         keys: ["흰 도라야키", "도라야키", "白いどら焼"] },
       { id: "13", addedDate: "2026-12-01", name: "다마고 스푸레 4개입", store: "7-ELEVEN", img: "images/tamago_souffle.png", price: 313, tag: "스테디",
@@ -2710,32 +2703,17 @@
       { id: "16", addedDate: "2026-12-01", name: "사쿠토 삼각 치즈케이크", store: "FamilyMart", img: "images/triangle_cheese.png", price: 278, tag: "판매량·인기 1위",
         desc: "쿠키로 감싼 한 손 치즈케이크. 지금 품절 대란 중",
         keys: ["삼각 치즈", "트라이앵글", "三角チーズ"] },
-      { id: "17", addedDate: "2026-12-01", name: "BE:FIRST 말차 타르트", store: "FamilyMart", img: "images/befirst_matcha.png", price: 298, tag: "신상·콜라보",
-        desc: "MANATO가 만든 2층 말차 타르트. 화이트 초콜릿 마무리",
-        keys: ["비퍼스트", "be:first", "抹茶のタルト"] },
-      { id: "18", addedDate: "2026-12-01", name: "자쿠호로 슈 초코", store: "FamilyMart", img: "images/zakuhoro_shu.png", price: 285, tag: "신상·콜라보",
-        desc: "초코 코팅 슈에 초코+휩 더블 크림. 12월 초코 기획전 신상",
-        keys: ["자쿠호로", "ざくほろ", "ザクほろ"] },
-      { id: "19", addedDate: "2026-12-01", name: "모찌모찌 쇼콜라 크레페", store: "FamilyMart", img: "images/mochimochi_crepe.png", price: 278, tag: "신상·콜라보",
-        desc: "쫀득 초코 크레이프에 초코크림+파삭 초콜릿",
-        keys: ["모찌모찌", "쇼콜라 크레페", "もちもちショコラ"] },
       { id: "34", addedDate: "2026-12-01", name: "이모켄피", store: "FamilyMart", img: "images/fm_imokenpi.png", price: 158, tag: "SNS·커뮤추천", honsul: true,
         desc: "국산 고구마로 만든 쫀득 고구마스틱. 안주 겸 간식",
         keys: ["이모켄피", "고구마스틱", "いもけんぴ"] },
       { id: "35", addedDate: "2026-12-01", name: "스트로베리 프라페", store: "FamilyMart", img: "images/fm_strawberry_frappe.png", price: 380, tag: "SNS·커뮤추천",
         desc: "매장에서 갈아 주는 딸기 프라페. '마시고 싶은 맛' 1위",
         keys: ["프라페", "ストロベリーフラッペ"] },
-      { id: "36", addedDate: "2026-12-01", name: "몽블랑 타르트", store: "FamilyMart", img: "images/fm_montblanc_tart.png", price: 278, tag: "SNS·커뮤추천",
-        desc: "이탈리아산 밤 페이스트 듬뿍. 가을·겨울 한정 디저트",
-        keys: ["몽블랑", "モンブラン"] },
 
       /* ── 2026-12-02 추가: FamilyMart ── */
       { id: "49", addedDate: "2026-12-02", name: "크림 타이야키", store: "FamilyMart", img: "images/famima-cream-taiyaki.png", price: 178, tag: "SNS·커뮤추천",
         desc: "패밀리마트 붕어빵은 커스터드. 차갑게 먹으면 더 쫀득",
         keys: ["크림타이야키", "붕어빵", "クリームたい焼き"] },
-      { id: "55", addedDate: "2026-12-02", name: "생초코 푹신 샌드", store: "FamilyMart", img: "images/famima-rawchoco-sand.png", price: 248, tag: "SNS·커뮤추천",
-        desc: "초코 코팅 사이에 생초코+휩. 12월 초코 기획전 신작",
-        keys: ["생초코", "ふんわりサンド"] },
       { id: "56", addedDate: "2026-12-02", name: "6층 오페라케이크", store: "FamilyMart", img: "images/famima-opera-cake.png", price: 378, tag: "SNS·커뮤추천",
         desc: "6겹 초코·헤이즐넛·솔트캬라멜. 378엔에 이 층수는 반칙",
         keys: ["오페라", "オペラケーキ"] },
@@ -2758,24 +2736,15 @@
         keys: ["도넛", "초코도넛", "ドーナツ"] },
 
       /* ── 2026-12-02 추가: 전국구·12월 신상 12종 (총 82종) ── */
-      { id: "72", addedDate: "2026-12-02", name: "이탈리아 밤 초코생산도", store: "7-ELEVEN", img: "images/italia-chestnut-choco-sand.png", price: 280, tag: "SNS·커뮤추천",
-        desc: "이탈리아산 밤 페이스트 휩크림을 케이크 시트로 샌드. 관동·긴키 한정",
-        keys: ["이탈리아 밤", "밤 생산도", "イタリア栗", "チョコ生サンド"] },
-      { id: "73", addedDate: "2026-12-02", name: "돈베이 오아게풍 아이스", store: "7-ELEVEN", img: "images/donbei-oage-ice.png", price: 246, tag: "신상·콜라보",
+      { id: "73", addedDate: "2026-12-02", name: "돈베이 오아게풍 아이스", store: "7-ELEVEN", img: "images/donbei-oage-ice.png", price: 246, tag: "준스테디",
         desc: "돈베이 50주년 기념 아이스. 부순 유부 식감에 단짠 바닐라, 12/8 발매",
         keys: ["돈베이 아이스", "おあげ風アイス", "どん兵衛"] },
-      { id: "74", addedDate: "2026-12-02", name: "초코파이 3개입", store: "7-ELEVEN", img: "images/seven-choco-pie-3pcs.png", price: 192, tag: "신상·콜라보",
-        desc: "코코아 파이에 생크림 초코크림. 3개입 12/8 발매",
-        keys: ["초코파이", "チョコパイ"] },
       { id: "75", morning: true, addedDate: "2026-12-02", name: "츠나마요 오니기리", store: "7-ELEVEN", img: "images/tsunamayo-onigiri.png", price: 196, tag: "판매량·인기 1위",
         desc: "오니기리협회 조사 주요 4개사 통년 1위 속재료. 실패 없는 주먹밥",
         keys: ["츠나마요", "참치마요", "ツナマヨ"] },
-      { id: "76", addedDate: "2026-12-02", name: "크랜베리 화이트초콜릿 스콘", store: "LAWSON", img: "images/lawson-cranberry-scone.png", price: 246, tag: "신상·콜라보",
+      { id: "76", addedDate: "2026-12-02", name: "크랜베리 화이트초콜릿 스콘", store: "LAWSON", img: "images/lawson-cranberry-scone.png", price: 246, tag: "준스테디",
         desc: "크랜베리와 화이트초콜릿 스콘 4개입. 12/1 발매",
         keys: ["스콘", "スコーン", "크랜베리"] },
-      { id: "77", addedDate: "2026-12-02", name: "초코 크림 츄로키", store: "FamilyMart", img: "images/famima-choco-churro.png", price: 198, tag: "신상·콜라보",
-        desc: "겉 초코 코팅, 속 초코크림 츄로. 12/1 초코 축제 신상",
-        keys: ["츄로키", "추로스", "チュロッキー"] },
       { id: "78", carryon: true, addedDate: "2026-12-02", name: "자가리코 샐러드", store: "공통", img: "images/jagariko-salad.png", price: 213, tag: "스테디", honsul: true,
         desc: "일본 감자스틱 대표템. 짭짤담백해 이동 중 간식으로 최고",
         keys: ["자가리코", "쟈가리코", "じゃがりこ"] },
@@ -2805,10 +2774,10 @@
       { id: "22", addedDate: "2026-12-01", name: "저지푸딩 우유맛", store: "공통", img: "images/jerseypudding.png", price: 221, tag: "스테디",
         desc: "쟈지 우유+크림 2층 푸딩. 우유 프린 시장 1위",
         keys: ["저지푸딩", "쟈지푸딩", "ジャージー牛乳プリン"] },
-      { id: "23", addedDate: "2026-12-01", name: "유키미다이후쿠 45주년", store: "공통", img: "images/yukimi.png", price: 226, tag: "신상·콜라보",
+      { id: "23", addedDate: "2026-12-01", name: "유키미다이후쿠 45주년", store: "공통", img: "images/yukimi.png", price: 226, tag: "스테디",
         desc: "45주년 리뉴얼 모찌. 더 쫀득해진 겨울 필수 아이스",
         keys: ["유키미", "雪見だいふく"] },
-      { id: "24", addedDate: "2026-12-01", name: "유키미다이후쿠 러브베리", store: "공통", img: "images/yukimi_loveberry.png", price: 226, tag: "신상·콜라보",
+      { id: "24", addedDate: "2026-12-01", name: "유키미다이후쿠 러브베리", store: "공통", img: "images/yukimi_loveberry.png", price: 226, tag: "준스테디",
         desc: "12/7 발매 하트 모찌. 딸기+라즈베리 새콤달콤",
         keys: ["러브베리", "ラブベリー"] },
       { id: "37", morning: true, addedDate: "2026-12-01", name: "오이시 우유 450ml", store: "공통", img: "images/common_oishii_milk.png", price: 195, tag: "SNS·커뮤추천",
@@ -2840,165 +2809,96 @@
       { id: "86", addedDate: "2026-12-08", name: "고디바 프티 노엘 쇼콜라", store: "LAWSON", img: "images/lawson-godiva-petit-noel.png", price: 599, tag: "신상·콜라보",
         desc: "크리스마스 미니 케이크. 초코 무스·밀크초코 무스·화이트초코 크림 층층이",
         keys: ["고디바", "GODIVA", "노엘", "プティノエル"] },
-      { id: "87", addedDate: "2026-12-08", name: "홍차 시폰케이크 (복숭아 크림)", store: "LAWSON", img: "images/lawson-tea-chiffon-peach.png", price: 235, tag: "신상·콜라보",
+      { id: "87", addedDate: "2026-12-08", name: "홍차 시폰케이크 (복숭아 크림)", store: "LAWSON", img: "images/lawson-tea-chiffon-peach.png", price: 235, tag: "준스테디",
         desc: "홍차 향 폭신 시폰에 복숭아 크림 듬뿍. 235엔 가성비 디저트",
         keys: ["시폰", "홍차", "シフォンケーキ"] },
-      { id: "88", addedDate: "2026-12-08", name: "버터모찌 4개입", store: "LAWSON", img: "images/lawson-butter-mochi-4pcs.png", price: 246, tag: "신상·콜라보",
-        desc: "겉은 노릇, 속은 쫀득. 버터 향 모찌 4개입, 커피·우유랑 잘 맞아요",
-        keys: ["버터모찌", "バターもち"] },
-      { id: "89", addedDate: "2026-12-08", name: "마제마제 스위츠 크리스마스 피스타치오&딸기", store: "7-ELEVEN", img: "images/seven-mazemaze-xmas.png", price: 398, tag: "신상·콜라보",
-        desc: "빨대로 섞어 먹는 컵 디저트. 피스타치오 휩+딸기 와라비모찌+밀크라테",
-        keys: ["마제마제", "피스타치오", "まぜまぜスイーツ"] },
-      { id: "90", addedDate: "2026-12-08", name: "크림 범벅 커스터드 슈", store: "7-ELEVEN", img: "images/seven-cream-custard-shu.png", price: 398, tag: "신상·콜라보",
+      { id: "90", addedDate: "2026-12-08", name: "크림 범벅 커스터드 슈", store: "7-ELEVEN", img: "images/seven-cream-custard-shu.png", price: 398, tag: "준스테디",
         desc: "슈 안에 커스터드슈를 통째로 넣고 크림 범벅. 배덕 431kcal",
         keys: ["커스터드슈", "크림범벅", "カスタードシュー"] },
-      { id: "91", addedDate: "2026-12-08", name: "닌니쿠 오시 샌드 오니기리 프라이드치킨", store: "7-ELEVEN", img: "images/seven-garlic-chicken-onigiri.png", price: 321, tag: "신상·콜라보",
-        desc: "마늘·후추 향 후라이드치킨에 가릭마요. 밥 반찬 없이도 든든",
-        keys: ["프라이드치킨 오니기리", "마늘 오니기리", "にんにく推し"] },
-      { id: "92", addedDate: "2026-12-08", name: "치이카와 배덕 라멘", store: "7-ELEVEN", img: "images/seven-chiikawa-haitoku-ramen.jpg", price: 496, tag: "신상·콜라보",
+      { id: "92", addedDate: "2026-12-08", name: "치이카와 배덕 라멘", store: "7-ELEVEN", img: "images/seven-chiikawa-haitoku-ramen.jpg", price: 496, tag: "준스테디",
         desc: "치이카와 12종 콜라보. 돈코츠 쇼유 라멘, 전자레인지 데워 먹는 컴팩트 컵",
         keys: ["치이카와", "라멘", "背徳ラーメン"] },
-      { id: "93", addedDate: "2026-12-08", name: "피에르 에르메 앙솔로지 커피 에클레르", store: "FamilyMart", img: "images/famima-herme-coffee-eclair.png", price: 260, tag: "신상·콜라보",
+      { id: "93", addedDate: "2026-12-08", name: "피에르 에르메 앙솔로지 커피 에클레르", store: "FamilyMart", img: "images/famima-herme-coffee-eclair.png", price: 260, tag: "준스테디",
         desc: "피에르 에르메 앙솔로지 6탄. 시리즈 첫 에클레르에 커피칩 토핑",
         keys: ["피에르에르메", "에클레르", "エクレア"] },
-      { id: "94", addedDate: "2026-12-08", name: "차갑게 먹는 촉촉 초코 바움쿠헨", store: "FamilyMart", img: "images/famima-choco-baumkuchen.png", price: 218, tag: "신상·콜라보",
-        desc: "초코 축제 한정. 촉촉 초코 바움에 초코 코팅, 차갑게 먹으면 더 진해요",
-        keys: ["바움쿠헨", "バウム", "チョコバウム"] },
-      { id: "95", addedDate: "2026-12-08", name: "딸기 쇼트케이크", store: "FamilyMart", img: "images/famima-strawberry-shortcake.png", price: 520, tag: "신상·콜라보",
-        desc: "생딸기 반쪽 올린 쇼트케이크. 홀케이크 대신 1인용으로 딱",
-        keys: ["쇼트케이크", "딸기케이크", "ショートケーキ"] },
-      { id: "96", addedDate: "2026-12-08", name: "쥬와토로 메이플 멜론빵", store: "FamilyMart", img: "images/famima-maple-melonpan.png", price: 178, tag: "신상·콜라보",
+      { id: "96", addedDate: "2026-12-08", name: "쥬와토로 메이플 멜론빵", store: "FamilyMart", img: "images/famima-maple-melonpan.png", price: 178, tag: "준스테디",
         desc: "메이플 시럽이 쥬와~ 하고 스며든 메론빵. 178엔",
         keys: ["메론빵", "메이플", "メロンパン"] },
-      { id: "97", addedDate: "2026-12-08", name: "차갑게 먹는 토로케루 크림빵 밀크티", store: "FamilyMart", img: "images/famima-milktea-cream-pan.png", price: 298, tag: "신상·콜라보",
-        desc: "하치텐도 크림빵 밀크티판. 밀크 크림+밀크티 크림 2층, 패미마 한정",
-        keys: ["크림빵", "밀크티", "くりーむパン"] },
-      { id: "98", addedDate: "2026-12-08", name: "라이온 커피 와플", store: "FamilyMart", img: "images/famima-lion-coffee-waffle.png", price: 223, tag: "신상·콜라보",
+      { id: "98", addedDate: "2026-12-08", name: "라이온 커피 와플", store: "FamilyMart", img: "images/famima-lion-coffee-waffle.png", price: 223, tag: "준스테디",
         desc: "라이온커피 콜라보 와플. 아라비카 커피 향 진한 패미마 한정",
         keys: ["라이온커피", "와플", "ワッフル"] },
       { id: "99", morning: true, addedDate: "2026-12-08", name: "홋카이도 유업 후르츠 샐러드 요거트", store: "공통", img: "images/common-hokunyu-fruit-yogurt.png", price: 266, tag: "스테디",
         desc: "직접 먹고 반한 요거트. 귤·백도·파인애플·포도 대왕 과육이 진한 생유 요거트에",
         keys: ["후르츠 샐러드", "요거트", "フルーツサラダヨーグルト"] },
-      { id: "100", addedDate: "2026-12-08", name: "하겐다즈 컵 쥬와토 이치고", store: "7-ELEVEN", img: "images/seven-hagendazs-juwa-ichigo.png", price: 460, tag: "신상·콜라보",
+      { id: "100", addedDate: "2026-12-08", name: "하겐다즈 컵 쥬와토 이치고", store: "7-ELEVEN", img: "images/seven-hagendazs-juwa-ichigo.png", price: 460, tag: "준스테디",
         desc: "12/8 신작. 과육·과즙 32% 딸기 아이스에 진한 딸기소스를 접어 넣었어요",
         keys: ["하겐다즈", "딸기", "じゅわっと苺", "ハーゲンダッツ"] },
-      { id: "101", addedDate: "2026-12-08", name: "코쿠코이 비프시츄 콜로케", store: "7-ELEVEN", img: "images/seven-beef-stew-croquette.png", price: 167, tag: "신상·콜라보",
+      { id: "101", addedDate: "2026-12-08", name: "코쿠코이 비프시츄 콜로케", store: "7-ELEVEN", img: "images/seven-beef-stew-croquette.png", price: 167, tag: "준스테디",
         desc: "포동보 육수로 끓인 비프시츄가 콜로케 속에서 흘러나와요. 12/8 신작",
         keys: ["비프시츄", "콜로케", "コロッケ", "ビーフシチュー"] },
-      { id: "102", addedDate: "2026-12-08", name: "닌니쿠오시 1타마분 하이토쿠 페페론치노", store: "7-ELEVEN", img: "images/seven-garlic-peperoncino.png", price: 630, tag: "신상·콜라보",
+      { id: "102", addedDate: "2026-12-08", name: "닌니쿠오시 1타마분 하이토쿠 페페론치노", store: "7-ELEVEN", img: "images/seven-garlic-peperoncino.png", price: 630, tag: "준스테디",
         desc: "마늘 한 통을 통째로 쓴 배덕 파스타. 834kcal, 마늘 4종 식감",
         keys: ["페페론치노", "마늘", "ペペロンチーノ", "にんにく"] },
-      { id: "103", addedDate: "2026-12-08", name: "닌니쿠오시 스타미나 돈야키니쿠동", store: "7-ELEVEN", img: "images/seven-garlic-pork-don.png", price: 648, tag: "신상·콜라보",
+      { id: "103", addedDate: "2026-12-08", name: "닌니쿠오시 스타미나 돈야키니쿠동", store: "7-ELEVEN", img: "images/seven-garlic-pork-don.png", price: 648, tag: "준스테디",
         desc: "간장다레 돼지구이에 통마늘 토핑. 마늘 좋아하면 밥도둑 12/8 신작",
         keys: ["돈야키니쿠동", "덮밥", "豚焼肉丼", "スタミナ"] },
-      { id: "104", addedDate: "2026-12-08", name: "7프리미엄 토쿠모리 노코 G계 마제소바", store: "7-ELEVEN", img: "images/seven-g-series-mazesoba.png", price: 698, tag: "신상·콜라보",
+      { id: "104", addedDate: "2026-12-08", name: "7프리미엄 토쿠모리 노코 G계 마제소바", store: "7-ELEVEN", img: "images/seven-g-series-mazesoba.png", price: 698, tag: "준스테디",
         desc: "냉동인데 G계 그대로. 마늘·등지방 진한 타레에 와시와시 면, 대용량",
         keys: ["마제소바", "G계", "まぜそば", "特盛り"] },
-      { id: "105", addedDate: "2026-12-08", name: "시폿토리 식감 케이크도넛 말차크림", store: "7-ELEVEN", img: "images/seven-matcha-cake-donut.png", price: 178, tag: "신상·콜라보",
-        desc: "말차 반죽+말차크림+말차코팅 3중. 촉촉한 케이크 도넛, 192엔",
-        keys: ["말차도넛", "케이크도넛", "抹茶", "ケーキドーナツ"] },
-      { id: "106", addedDate: "2026-12-08", name: "나카마데 시미테루 초코라스크", store: "LAWSON", img: "images/lawson-choco-rusk.jpg", price: 218, tag: "신상·콜라보",
-        desc: "속까지 초코가 스며든 한입 러스크. 커피 옆에 두면 순삭",
-        keys: ["초코라스크", "라스크", "チョコラスク", "ラスク"] },
-      { id: "107", addedDate: "2026-12-08", name: "초코가케 시미초코콘", store: "LAWSON", img: "images/lawson-shimi-choco-corn.jpg", price: 248, tag: "신상·콜라보",
+      { id: "107", addedDate: "2026-12-08", name: "초코가케 시미초코콘", store: "LAWSON", img: "images/lawson-shimi-choco-corn.jpg", price: 248, tag: "준스테디",
         desc: "초코 입힌 시미콘. 바삭하다 쫀득하게 초코가 배어든 과자",
         keys: ["시미초코콘", "초코콘", "しみチョココーン"] },
-      { id: "108", addedDate: "2026-12-08", name: "우즈마키 롤케이크 카페모카", store: "LAWSON", img: "images/lawson-cafe-mocha-roll.png", price: 171, tag: "신상·콜라보",
-        desc: "커피 향 폴폴 나는 카페모카 롤. 크림 2종이 나선으로 들어 있어요",
-        keys: ["롤케이크", "카페모카", "ロールケーキ", "うずまき"] },
-      { id: "109", addedDate: "2026-12-08", name: "코우바시 밀크프랑스", store: "LAWSON", img: "images/lawson-milk-france.png", price: 171, tag: "신상·콜라보",
-        desc: "겉은 바삭한 프랑스빵, 속은 밀크크림 가득. 우유랑 먹으면 딱",
-        keys: ["밀크프랑스", "프랑스빵", "ミルクフランス"] },
-      { id: "110", addedDate: "2026-12-08", name: "노무 하치미츠노도아메 (마시는 목캔디)", store: "LAWSON", img: "images/lawson-drink-honey-candy.png", price: 198, tag: "신상·콜라보",
-        desc: "로손 한정. 국산 카린+국산 꿀로 만든 마시는 허니 목캔디 200g",
-        keys: ["목캔디", "허니", "はちみつのど飴", "飲む"] },
-      { id: "111", addedDate: "2026-12-08", name: "파미치키 흑트러플맛", store: "FamilyMart", img: "images/famima-famichiki-truffle.png", price: 249, tag: "신상·콜라보", honsul: true,
-        desc: "크리스마스 한정. 이탈리아산 흑트러플 파우더 입힌 프리미엄 파미치키, 268엔",
-        keys: ["파미치키", "트러플", "ファミチキ", "黒トリュフ"] },
 
       /* ── 2026-12-09 추가: 12/9 신상 3종 + 12/8 화제템 9종 (총 122종) ── */
-      { id: "112", addedDate: "2026-12-09", name: "코쿠미 비프시츄 롤", store: "7-ELEVEN", img: "images/seven-beef-stew-roll.png", price: 356, tag: "신상·콜라보",
-        desc: "12/9 신작. 진한 비프시츄에 감자·소고기·치즈 2종 올려 구운 롤빵. 데워 먹으면 더 진해요",
-        keys: ["비프시츄", "ビーフシチュー", "赤ワイン", "ロール"] },
-      { id: "113", addedDate: "2026-12-09", name: "브리토 타코스미트 살사치즈", store: "7-ELEVEN", img: "images/seven-taco-burrito.png", price: 311, tag: "신상·콜라보",
-        desc: "12/9 신작. 매콤 타코스미트+살사소스+치즈를 밀어 넣은 브리토, 전국 판매",
-        keys: ["브리토", "타코스", "ブリトー", "タコス"] },
-      { id: "114", addedDate: "2026-12-09", name: "후르츠 믹스 샌드", store: "7-ELEVEN", img: "images/seven-fruit-mix-sand.png", price: 419, tag: "신상·콜라보",
-        desc: "12/9 신작. 황도·백도·귤·파인애플 4종 과육 가득, 디저트로도 먹는 과일 샌드",
-        keys: ["후르츠 샌드", "과일 샌드", "フルーツミックスサンド", "フルーツサンド"] },
-      { id: "115", addedDate: "2026-12-09", name: "BE:FIRST 코쿠미 미소 아부라소바", store: "FamilyMart", img: "images/famima-miso-aburasoba.png", price: 646, tag: "신상·콜라보",
+      { id: "115", addedDate: "2026-12-09", name: "BE:FIRST 코쿠미 미소 아부라소바", store: "FamilyMart", img: "images/famima-miso-aburasoba.png", price: 646, tag: "준스테디",
         desc: "BE:FIRST SHUNTO 감수. 2종 미소+돈코츠 타레에 마늘·고명 가득, 후기 갈린 진한 맛",
         keys: ["미소 아부라소바", "아부라소바", "味噌油そば", "BE:FIRST"] },
-      { id: "116", addedDate: "2026-12-09", name: "극지 흑돈만 코가시조유", store: "FamilyMart", img: "images/famima-kurobutaman-kogashi-shoyu.png", price: 250, tag: "신상·콜라보", honsul: true,
+      { id: "116", addedDate: "2026-12-09", name: "극지 흑돈만 코가시조유", store: "FamilyMart", img: "images/famima-kurobutaman-kogashi-shoyu.png", price: 250, tag: "준스테디", honsul: true,
         desc: "국산 흑돈 100% 만두에 고가시 간장소스 넣은 3중 구조. 겨울 한정, 12/8 발매",
         keys: ["흑돈만", "쿠로부타만", "黒豚まん", "焦がし醤油"] },
-      { id: "117", addedDate: "2026-12-09", name: "모리나가 W치즈케이크 아이스", store: "FamilyMart", img: "images/famima-w-cheesecake-ice.png", price: 330, tag: "신상·콜라보",
+      { id: "117", addedDate: "2026-12-09", name: "모리나가 W치즈케이크 아이스", store: "FamilyMart", img: "images/famima-w-cheesecake-ice.png", price: 330, tag: "준스테디",
         desc: "구운 치즈케이크+레어 치즈케이크 2층에 쿠키크런치. 패미마 한정·수량한정",
         keys: ["치즈케이크 아이스", "Wチーズケーキ", "森永"] },
-      { id: "118", addedDate: "2026-12-09", name: "클램차우더 스프 파스타", store: "FamilyMart", img: "images/famima-clam-chowder-pasta.png", price: 550, tag: "신상·콜라보",
-        desc: "바지락 진하게 우린 클램차우더에 파스타를 말아 넣은 겨울 컵 파스타",
-        keys: ["클램차우더", "스프 파스타", "クラムチャウダー", "スープパスタ"] },
-      { id: "119", addedDate: "2026-12-09", name: "칼비 포테토칩 밀도 하니머스터드맛", store: "FamilyMart", img: "images/famima-honey-mustard-chips.png", price: 198, tag: "신상·콜라보", honsul: true,
-        desc: "꿀 단맛에 머스터드 알싸함이 겹치는 진한 시즈닝 감자칩. 수량한정, 198엔",
-        keys: ["허니머스터드", "감자칩", "ハニーマスタード", "カルビー"] },
       { id: "120", addedDate: "2026-12-09", name: "배덕 메이플&버터&밀크", store: "LAWSON", img: "images/lawson-haitoku-maple-milk.png", price: 238, tag: "SNS·커뮤추천",
         desc: "메이플·버터·밀크를 한 컵에 담은 180ml. 로손 X 캠페인에 '마시고 싶다' 반응 폭발",
         keys: ["메이플 버터 밀크", "메이플", "背徳のメープル", "メープル"] },
       { id: "121", addedDate: "2026-12-09", name: "폭지 배덕 유소바", store: "LAWSON", img: "images/lawson-haitoku-aburasoba.png", price: 324, tag: "SNS·커뮤추천",
         desc: "기름을 더 때려 넣은 790kcal 컵 유소바. '부부카'보다 등지방 많다는 로손 한정",
         keys: ["배덕 유소바", "유소바", "油そば", "爆脂", "明星"] },
-      { id: "122", addedDate: "2026-12-09", name: "감자칩 금단의 갈릭버터맛", store: "LAWSON", img: "images/lawson-garlic-butter-chips.png", price: 214, tag: "SNS·커뮤추천", honsul: true,
-        desc: "로손 한정. 갈릭·버터를 진하게 배어들게 한 감자칩 47g, 214엔",
-        keys: ["갈릭버터", "ガーリックバター", "山芳"] },
-      { id: "123", addedDate: "2026-12-09", name: "베이컨 치즈 리스 에피", store: "LAWSON", img: "images/lawson-wreath-epi.png", price: 214, tag: "신상·콜라보",
-        desc: "크리스마스 리스 모양으로 꽈배기처럼 꼰 에피. 베이컨·치즈가 사이사이, 12/8 발매",
-        keys: ["리스 에피", "에피", "リースエピ", "エピ"] },
 
       /* ── 2026-12-11 추가: 12/8 발매·12/10까지 화제 이어진 미반영 5종 (총 127종) ── */
       { id: "124", addedDate: "2026-12-11", name: "마카롱 아이스 화이트초코", store: "7-ELEVEN", img: "images/seven-macaron-ice-white-choco.png", price: 321, tag: "SNS·커뮤추천",
         desc: "마카롱 아이스 시리즈 첫 화이트초코. 화이트 생초코소스 넣은 아이스를 마카롱으로 샌드, 12/8 발매",
         keys: ["마카롱 아이스", "마카롱아이스", "マカロンアイス", "ホワイトチョコ"] },
-      { id: "125", addedDate: "2026-12-11", name: "세븐프리미엄 피스타치오 초코프레첼", store: "7-ELEVEN", img: "images/seven-pistachio-choco-pretzel.png", price: 300, tag: "신상·콜라보",
+      { id: "125", addedDate: "2026-12-11", name: "세븐프리미엄 피스타치오 초코프레첼", store: "7-ELEVEN", img: "images/seven-pistachio-choco-pretzel.png", price: 300, tag: "준스테디",
         desc: "쇼콜라티에 츠치야 코지 감수. 짭짤한 프레첼에 진한 피스타치오 초콜릿을 입힌 12/8 신작",
         keys: ["초코 프레첼", "프레첼", "ピスタチオ", "プレッツェル"] },
-      { id: "126", addedDate: "2026-12-11", name: "이카타코 오코노미 스틱", store: "LAWSON", img: "images/lawson-ika-tako-okonomi-stick.png", price: 225, tag: "SNS·커뮤추천", honsul: true,
-        desc: "홍생강·가쓰오부시·아오사 들어간 해산물 오코노미야키맛 어묵 스틱. 57kcal라 안주로 인기",
-        keys: ["오코노미 스틱", "이카타코", "いかたこ", "お好みスティック"] },
-      { id: "127", addedDate: "2026-12-11", name: "증량 라멘소 콘도르 돼지라멘", store: "FamilyMart", img: "images/famima-extra-ton-ramen.png", price: 698, tag: "신상·콜라보",
-        desc: "라멘소 역사를 새기다 감수. 차슈 1.5배 증량 한정판, 1,118kcal 궁극의 돼지 라멘",
-        keys: ["돼지라멘", "豚ラーメン", "ラーメン荘", "増量"] },
       { id: "128", addedDate: "2026-12-11", name: "가리가리군 리치 초코초코초코칩", store: "공통", img: "images/garigari-rich-choco-choco-chocochip.png", price: 194, tag: "SNS·커뮤추천",
         desc: "리치 20주년 마지막, 3년 만 부활. 초코칩 200% 증량해 한입마다 초코가 씹히는 맛",
         keys: ["가리가리군", "가리가리", "ガリガリ君", "チョコチョコ"] },
 
       /* ── 2026-12-13 추가: 12/8 발매분 중 12/11~13 화제가 오른 미반영 4종 (총 131종) ── */
-      { id: "129", addedDate: "2026-12-13", name: "세븐카페 우지 말차 스무디", store: "7-ELEVEN", img: "images/seven-uji-matcha-smoothie.png", price: 431, tag: "신상·콜라보",
+      { id: "129", addedDate: "2026-12-13", name: "세븐카페 우지 말차 스무디", store: "7-ELEVEN", img: "images/seven-uji-matcha-smoothie.png", price: 431, tag: "준스테디",
         desc: "교토 기온 165년 찻집 '기타가와 한베이' 말차. 얼린 큐브를 흔들어 마시는 진한 말차, 수량한정 재등장 (스무디 취급 점포만)",
         keys: ["말차 스무디", "우지 말차", "스무디", "宇治抹茶スムージー", "スムージー"] },
       { id: "130", addedDate: "2026-12-13", name: "쫀득 반죽 치즈 군고구마 모찌", store: "FamilyMart", img: "images/famima-cheese-satsumaimo-mochi.png", price: 343, tag: "SNS·커뮤추천",
         desc: "홋카이도 홍하루카 고구마 앙금에 치즈를 넣은 4개입 냉동 이모모찌. 공식 'SNS에서 화제' 문구까지 붙은 이번 주 인기템",
         keys: ["이모모찌", "군고구마 모찌", "チーズさつまいももち", "さつまいももち", "いももち"] },
-      { id: "131", addedDate: "2026-12-13", name: "마늘 듬뿍 볶음밥", store: "7-ELEVEN", img: "images/seven-garlic-mashi-chahan.png", price: 289, tag: "신상·콜라보",
+      { id: "131", addedDate: "2026-12-13", name: "마늘 듬뿍 볶음밥", store: "7-ELEVEN", img: "images/seven-garlic-mashi-chahan.png", price: 289, tag: "준스테디",
         desc: "다진마늘·갈은마늘·마늘가루 3중 사용한 200g 냉동볶음밥. 전자레인지 500W 3분 50초면 완성, 배덕메시 페어",
         keys: ["마늘 볶음밥", "볶음밥", "にんにくマシマシ炒飯", "チャーハン"] },
-      { id: "132", addedDate: "2026-12-13", name: "5종 치즈 진한 치즈 도리아", store: "FamilyMart", img: "images/famima-five-cheese-doria.png", price: 538, tag: "SNS·커뮤추천",
-        desc: "고다·모차렐라·스테펜·체다·파르메산 5종 치즈를 노른자와 함께 구운 도리아. 진한 치즈 맛으로 후기 몰린 한 끼템",
-        keys: ["치즈 도리아", "도리아", "5種チーズ", "チーズドリア"] },
 
       /* ── 2026-12-14 추가: 12/14(월) 신규 발매 5종 — 12/13(토)은 신규 식품 0건이었다 (총 136종) ── */
-      { id: "133", carryon: true, addedDate: "2026-12-14", name: "포테토칩 콘소메펀치 365%", store: "공통", img: "images/calbee-consomme-punch-365.png", price: 289, tag: "신상·콜라보", honsul: true,
+      { id: "133", carryon: true, addedDate: "2026-12-14", name: "포테토칩 콘소메펀치 365%", store: "공통", img: "images/calbee-consomme-punch-365.png", price: 289, tag: "준스테디", honsul: true,
         desc: "컨소메 풍미를 365%로 끌어올린 82g·449kcal. 컴비니 전용 수량한정, 12/14 발매 당일 '맛 진하다' 후기 폭발",
         keys: ["콘소메펀치", "콘소메", "365", "コンソメパンチ"] },
-      { id: "134", carryon: true, addedDate: "2026-12-14", name: "포테토칩 시아와세버터 365%", store: "공통", img: "images/calbee-shiawase-butter-365.png", price: 289, tag: "신상·콜라보", honsul: true,
+      { id: "134", carryon: true, addedDate: "2026-12-14", name: "포테토칩 시아와세버터 365%", store: "공통", img: "images/calbee-shiawase-butter-365.png", price: 289, tag: "준스테디", honsul: true,
         desc: "버터 배합 365% 증량판. 버터·꿀·파슬리·마스카르포네 4가지 맛이 더 진해진 82g·452kcal",
         keys: ["시아와세 버터", "행복버터", "しあわせバタ", "365"] },
-      { id: "135", carryon: true, addedDate: "2026-12-14", name: "컵누들 도미노피자 칠리토마토", store: "공통", img: "images/cupnoodle-domino-pizza-chilitomato.png", price: 267, tag: "신상·콜라보",
+      { id: "135", carryon: true, addedDate: "2026-12-14", name: "컵누들 도미노피자 칠리토마토", store: "공통", img: "images/cupnoodle-domino-pizza-chilitomato.png", price: 267, tag: "준스테디",
         desc: "도미노 '델럭스' 맛 재현. 구운 치즈 향 칠리토마토 스프에 이탈리안 소시지풍 미트를 넣은 81g·390kcal, 뚜껑 안쪽 피자 1,000엔 할인 쿠폰 추첨",
         keys: ["도미노", "칠리토마토", "チリトマト", "ドミノ・ピザ"] },
-      { id: "136", addedDate: "2026-12-14", name: "타라미 겨울 소냐에 꿀레몬 젤리", store: "7-ELEVEN", img: "images/tarami-fuyu-no-sonyae-jelly.png", price: 232, tag: "신상·콜라보",
-        desc: "겨울 한정 고양이 캐릭터 '소냐에' 콜라보 젤리. 꿀레몬맛 152kcal에 비타민C 하루 권장량 1/8",
-        keys: ["타라미", "소냐에", "ゼリー", "冬のそにゃえ", "たらみ"] },
-      { id: "137", addedDate: "2026-12-14", name: "세븐프리미엄골드 金의 생초콜릿", store: "7-ELEVEN", img: "images/seven-gold-nama-choco.png", price: 537, tag: "신상·콜라보",
+      { id: "137", addedDate: "2026-12-14", name: "세븐프리미엄골드 金의 생초콜릿", store: "7-ELEVEN", img: "images/seven-gold-nama-choco.png", price: 537, tag: "준스테디",
         desc: "파티스리 '테오브로마' 츠치야 코지 셰프 감수. 프루티한 카카오 향과 부드러운 입안 녹음, 12/14 전국 발매",
         keys: ["생초콜릿", "금의 생초콜릿", "生チョコレート", "金の生チョコ"] },
 
@@ -3029,10 +2929,10 @@
         keys: ["플로랑탕", "플로렌탄", "フロランタン"] },
 
       /* ── 2026-12-16 추가: 12/15(화) 정기 발매분 16종 — 3사 공식 상품 페이지·보도자료 기준 (편의점 160종) ── */
-      { id: "154", addedDate: "2026-12-16", name: "세븐 프리미엄 모리나가 생캐러멜 크레이프", store: "7-ELEVEN", img: "images/seven-morinaga-nama-caramel-crepe.jpg", price: 322, tag: "신상·콜라보",
+      { id: "154", addedDate: "2026-12-16", name: "세븐 프리미엄 모리나가 생캐러멜 크레이프", store: "7-ELEVEN", img: "images/seven-morinaga-nama-caramel-crepe.jpg", price: 322, tag: "준스테디",
         desc: "모리나가 밀크캐러멜 맛을 그대로 옮긴 생캐러멜 소스 크레이프. 냉동이라 바로 먹으면 딱딱하고, 1~2분 두면 촉촉해지며 캐러멜이 흘러요 · 273kcal · 12/15 전국",
         keys: ["생캐러멜 크레이프", "캐러멜 크레이프", "森永製菓監修", "生キャラメルクレープ", "ミルクキャラメル"] },
-      { id: "155", addedDate: "2026-12-16", name: "세븐 프리미엄 모리나가 생초코 롤크레이프", store: "7-ELEVEN", img: "images/seven-morinaga-nama-choco-roll-crepe.jpg", price: 322, tag: "신상·콜라보",
+      { id: "155", addedDate: "2026-12-16", name: "세븐 프리미엄 모리나가 생초코 롤크레이프", store: "7-ELEVEN", img: "images/seven-morinaga-nama-choco-roll-crepe.jpg", price: 322, tag: "준스테디",
         desc: "모리나가 다스(DARS) 맛 생초코를 가득 넣은 냉동 롤크레이프. 초코가 당길 때 고르는 쪽이에요, 266kcal · 12/15 전국",
         keys: ["생초코 롤크레이프", "롤크레이프", "生チョコロールクレープ", "ダース"] },
       { id: "156", addedDate: "2026-12-16", name: "토로케루 농후 생초콜릿", store: "7-ELEVEN", img: "images/seven-torokeru-nama-choco.jpg", price: 486, tag: "SNS·커뮤추천",
@@ -3044,15 +2944,9 @@
       { id: "158", addedDate: "2026-12-16", name: "스페이스 베로베로바 콜라&소다", store: "7-ELEVEN", img: "images/seven-space-beroberoba-cola-soda.jpg", price: 214, tag: "SNS·커뮤추천",
         desc: "혀 모양 아이스바 '베로베로바'의 우주 콘셉트판. 콜라 맛과 소다 맛이 위아래로 겹쳐 있어 한 입에 두 맛이 나요 · 12/15 전국",
         keys: ["베로베로바", "콜라 소다", "スペースベロベロバー", "ベロベロバー"] },
-      { id: "159", addedDate: "2026-12-16", name: "세븐 프리미엄 골드 이이다 상점 미소 라멘", store: "7-ELEVEN", img: "images/seven-gold-iidashoten-miso-ramen.jpg", price: 354, tag: "신상·콜라보",
+      { id: "159", addedDate: "2026-12-16", name: "세븐 프리미엄 골드 이이다 상점 미소 라멘", store: "7-ELEVEN", img: "images/seven-gold-iidashoten-miso-ramen.jpg", price: 354, tag: "준스테디",
         desc: "유가와라 줄 서는 라멘집 '이이다 상점' 감독 컵라면. 미소 여러 종을 배합하고 돼지·닭 육즙과 양파 향을 살린 진한 국물, 뜨거운 물 5분 · 486kcal · 12/15 전국",
         keys: ["이이다 상점", "미소 라멘", "飯田商店", "味噌らぁ麺"] },
-      { id: "160", addedDate: "2026-12-16", name: "금단의 치즈 비빔밥 오니기리 2개입", store: "7-ELEVEN", img: "images/seven-cheese-bibimbap-onigiri.jpg", price: 365, tag: "SNS·커뮤추천",
-        desc: "늘어나는 모차렐라 치즈에 고추장 2종을 넣은 냉동 비빔밥 주먹밥. 전자레인지에 데워 먹는 2개입, 194kcal · 12/15 전국",
-        keys: ["비빔밥 오니기리", "치즈 비빔밥", "禁断のチーズビビンバおにぎり", "ビビンバ"] },
-      { id: "161", addedDate: "2026-12-16", name: "Uchi Café × Mrs. GREEN APPLE 노엘 프로마주", store: "LAWSON", img: "images/lawson-mrsgreenapple-noel-fromage.jpg", price: 527, tag: "신상·콜라보",
-        desc: "미세스 그린 애플 멤버가 고른 크리스마스 치즈케이크. 치즈층 2겹에 크럼블·슈거파우더를 올리고 트리 픽까지 꽂았어요 · 271kcal · 12/15 (내추럴 로손 제외)",
-        keys: ["노엘 프로마주", "노엘프로마주", "ノエルフロマージュ", "Mrs. GREEN APPLE"] },
       { id: "162", addedDate: "2026-12-16", name: "Uchi Café × Mrs. GREEN APPLE 모치식감 롤 (티라미수)", store: "LAWSON", img: "images/lawson-mrsgreenapple-mochi-roll-tiramisu.jpg", price: 441, tag: "신상·콜라보",
         desc: "줄무늬 모찌 생지에 커피크림·마스카르포네 크림·커피젤리를 넣은 6개입 롤. 촉촉한 티라미수 맛, 487kcal · 12/15 (오키나와·내추럴 로손 제외)",
         keys: ["모치식감 롤", "모찌식감 롤", "もち食感ロール", "ティラミス"] },
@@ -3062,56 +2956,35 @@
       { id: "164", addedDate: "2026-12-16", name: "고디바 감독 프리미엄 비프 카레", store: "LAWSON", img: "images/lawson-godiva-premium-beef-curry.jpg", price: 994, tag: "신상·콜라보",
         desc: "고디바가 감독한 편의점 카레. 큼직한 비프가 들어간 진한 데미 소스에 밥까지 한 팩, 562kcal · 12/15",
         keys: ["고디바 카레", "프리미엄 비프 카레", "ゴディバ監修", "プレミアムビーフカレー"] },
-      { id: "165", addedDate: "2026-12-16", name: "클런키 초코 데니시", store: "FamilyMart", img: "images/famima-crunchy-choco-danish.jpg", price: 198, tag: "신상·콜라보",
+      { id: "165", addedDate: "2026-12-16", name: "클런키 초코 데니시", store: "FamilyMart", img: "images/famima-crunchy-choco-danish.jpg", price: 198, tag: "준스테디",
         desc: "롯데 클런키와 과자빵 첫 콜라보. 초코 데니시에 초코크림을 짜고 코팅한 뒤 퍼프초코까지 올렸어요 · 12/15 (오키나와는 12/14·가격 다름)",
         keys: ["클런키 데니시", "클런키", "クランキーチョコデニッシュ", "CRUNKY"] },
-      { id: "166", addedDate: "2026-12-16", name: "클런키 초코 크로와상 도넛", store: "FamilyMart", img: "images/famima-crunchy-choco-croissant-donut.jpg", price: 198, tag: "신상·콜라보",
+      { id: "166", addedDate: "2026-12-16", name: "클런키 초코 크로와상 도넛", store: "FamilyMart", img: "images/famima-crunchy-choco-croissant-donut.jpg", price: 198, tag: "준스테디",
         desc: "크로와상 도넛에 초코크림·클런치·퍼프초코를 샌드하고 초코 코팅. 오도독 씹히는 식감이 포인트 · 12/15 (오키나와 제외)",
         keys: ["클런키 크로와상", "크로와상 도넛", "クランキーチョコクロワッサンドーナツ"] },
-      { id: "167", addedDate: "2026-12-16", name: "클런키 초코 케이크 샌드", store: "FamilyMart", img: "images/famima-crunchy-choco-cake-sand.jpg", price: 228, tag: "신상·콜라보",
+      { id: "167", addedDate: "2026-12-16", name: "클런키 초코 케이크 샌드", store: "FamilyMart", img: "images/famima-crunchy-choco-cake-sand.jpg", price: 228, tag: "준스테디",
         desc: "코코아 생지에 밀크크림과 퍼프초코를 끼워 초코 코팅한 케이크 샌드. 수량한정이라 보이면 먼저 담아 두세요 · 297kcal · 12/15 (홋카이도·오키나와 제외)",
         keys: ["클런키 케이크 샌드", "초코 케이크 샌드", "クランキーチョコケーキサンド"] },
-      { id: "168", addedDate: "2026-12-16", name: "롯데 클런키 화이트 얌미츠키 포테이토", store: "FamilyMart", img: "images/famima-crunchy-white-potato.jpg", price: 275, tag: "신상·콜라보",
-        desc: "포테이토퍼프에 화이트초콜릿과 꿀, 소금·후추까지 더한 단짠 초콜릿. 패밀리마트 선행 수량한정 · 12/15 전국",
-        keys: ["얌미츠키 포테이토", "클런키 포테이토", "クランキーホワイトやみつきポテト"] },
-      { id: "169", addedDate: "2026-12-16", name: "피에르 에르메 앙솔로지 초콜릿&베리 케이크", store: "FamilyMart", img: "images/famima-pierre-herme-choco-berry-cake.jpg", price: 528, tag: "신상·콜라보",
+      { id: "169", addedDate: "2026-12-16", name: "피에르 에르메 앙솔로지 초콜릿&베리 케이크", store: "FamilyMart", img: "images/famima-pierre-herme-choco-berry-cake.jpg", price: 528, tag: "준스테디",
         desc: "피에르 에르메 앙솔로지가 감독한 홀리데이 케이크. 진한 초콜릿 무스와 상큼한 베리, 골드 트레이까지 수량한정 · 12/15 전국",
         keys: ["피에르 에르메 케이크", "초콜릿 베리", "ピエール・エルメ", "チョコレート＆ベリー"] },
 
       /* ── 2026-12-20 추가: 12/15~12/20 화제의 미반영 전국구 신상 11종 — 3사 공식 상품 페이지·보도자료 기준 (편의점 171종) ── */
-      { id: "170", addedDate: "2026-12-20", name: "삼층 도넛 휘핑 데니시", store: "7-ELEVEN", img: "images/seven-three-layer-whipped-danish-donut.jpg", price: 225, tag: "신상·콜라보",
-        desc: "48겹 데니시 생지에 휘핑크림을 넣고 딸기 초코 코팅·딸기칩·딸기 퍼프를 올린 3층 도넛. 크리스마스 색감 그대로, 382kcal · 12/15 (오키나와 제외)",
-        keys: ["휘핑 데니시 도넛", "3층 도넛", "삼층 도넛", "三層仕立て", "ホイップデニッシュドーナツ"] },
-      { id: "171", addedDate: "2026-12-20", name: "치즈 듬뿍 쿼트로 치즈 구운 파스타 (꿀소스)", store: "7-ELEVEN", img: "images/seven-quattro-cheese-baked-pasta.jpg", price: 646, tag: "신상·콜라보",
+      { id: "171", addedDate: "2026-12-20", name: "치즈 듬뿍 쿼트로 치즈 구운 파스타 (꿀소스)", store: "7-ELEVEN", img: "images/seven-quattro-cheese-baked-pasta.jpg", price: 646, tag: "준스테디",
         desc: "배덕 메시 페어 2탄 '치즈' 편. 늘어나는 치즈소스 2종을 버무려 구운 파스타에 따로 든 꿀소스를 곁들여요. 전자레인지로 데워 먹는 672kcal · 12/15 (오키나와 제외)",
         keys: ["쿼트로 치즈", "구운 파스타", "치즈 파스타", "クワトロチーズ焼きパスタ", "背徳メシ"] },
-      { id: "172", addedDate: "2026-12-20", name: "치즈 듬뿍 카초에페페 풍 진한 치즈 파스타", store: "7-ELEVEN", img: "images/seven-cacio-e-pepe-cheese-pasta.jpg", price: 594, tag: "신상·콜라보",
+      { id: "172", addedDate: "2026-12-20", name: "치즈 듬뿍 카초에페페 풍 진한 치즈 파스타", store: "7-ELEVEN", img: "images/seven-cacio-e-pepe-cheese-pasta.jpg", price: 594, tag: "준스테디",
         desc: "고다·파르메산 치즈를 듬뿍 넣은 진한 치즈 파스타에 굵게 간 흑후추를 올렸어요. 꿀 없이 짭짤하게 즐기는 배덕 메시 2탄, 629kcal · 12/15 (오키나와 제외)",
         keys: ["카초에페페", "카치오에페페", "카초에 페페", "カチョエペペ", "濃厚パスタ"] },
-      { id: "173", addedDate: "2026-12-20", name: "Uchi Café 노엘 피스타치오", store: "LAWSON", img: "images/lawson-noel-pistache.jpg", price: 497, tag: "신상·콜라보",
-        desc: "피스타치오 생지·무스·크림에 화이트초코 커스터드를 겹친 1인용 크리스마스 케이크. 500엔 미만에 '전문점급'이라는 후기가 쏟아졌어요, 193kcal · 12/15 (오키나와·내추럴 로손 제외)",
-        keys: ["노엘 피스타치오", "노엘피스타치오", "ノエルピスターシュ", "ピスタチオ"] },
-      { id: "174", addedDate: "2026-12-20", name: "Uchi Café 노엘 루즈", store: "LAWSON", img: "images/lawson-noel-rouge.jpg", price: 473, tag: "신상·콜라보",
-        desc: "베리 생지·크림·무스에 베리 젤리와 바닐라 크림을 겹친 빨간 크리스마스 케이크. 가운데 젤리가 산뜻한 산미를 내요, 174kcal · 12/15 (오키나와 제외)",
-        keys: ["노엘 루즈", "노엘루즈", "ノエルルージュ", "ベリーケーキ"] },
       { id: "175", addedDate: "2026-12-20", name: "쫄깃 버터떡", store: "LAWSON", img: "images/lawson-mocchi-butter-mochi.jpg", price: 171, tag: "SNS·커뮤추천",
         desc: "겉은 카누레처럼 노릇하고 속은 쫀득한 버터떡. 진한 버터 풍미와 짭짤함이 쿠세 되는 171엔 스위츠, 164kcal · 12/15 (오키나와 제외)",
         keys: ["모찌 버터떡", "버터떡", "もっちバター餅", "バター餅"] },
-      { id: "176", addedDate: "2026-12-20", name: "마카다미아 초콜릿 케이크", store: "FamilyMart", img: "images/famima-macadamia-chocolate-cake.jpg", price: 278, tag: "신상·콜라보",
+      { id: "176", addedDate: "2026-12-20", name: "마카다미아 초콜릿 케이크", store: "FamilyMart", img: "images/famima-macadamia-chocolate-cake.jpg", price: 278, tag: "준스테디",
         desc: "하와이안 호스트와 콜라보한 패밀리마트 한정 케이크. 초콜릿·마카다미아 초코 수플레·초코 푸딩 3층에 초코가나슈까지, 278엔 · 12/15 (오키나와 제외)",
         keys: ["마카다미아 초콜릿 케이크", "하와이안 호스트", "マカダミアナッツチョコレートケーキ", "ハワイアンホースト"] },
-      { id: "177", addedDate: "2026-12-20", name: "피에르 에르메 앙솔로지 트리플 쇼콜라&바닐라", store: "FamilyMart", img: "images/famima-pierre-herme-triple-chocolat-vanilla.jpg", price: 378, tag: "신상·콜라보",
+      { id: "177", addedDate: "2026-12-20", name: "피에르 에르메 앙솔로지 트리플 쇼콜라&바닐라", store: "FamilyMart", img: "images/famima-pierre-herme-triple-chocolat-vanilla.jpg", price: 378, tag: "준스테디",
         desc: "피에르 에르메 앙솔로지 감독 컵아이스. 초콜릿 3종에 바닐라를 더하고 코코아 비스킷·생초코 소스까지 넣어 퍼먹을 때마다 식감이 바뀌어요, 254kcal · 12/15 전국",
         keys: ["트리플 쇼콜라", "피에르 에르메 아이스", "トリプルショコラ", "ピエール・エルメ"] },
-      { id: "178", addedDate: "2026-12-20", name: "스트로베리 휘핑 샌드", store: "FamilyMart", img: "images/famima-strawberry-whip-sand.jpg", price: 348, tag: "신상·콜라보",
-        desc: "과육 딸기소스와 딸기 휘핑크림을 가득 넣은 겨울 한정 과일 샌드. 산뜻한 딸기 산미가 먼저 오고 부드러운 휘핑이 받쳐 줘요, 329kcal · 12/15 전국",
-        keys: ["딸기 휘핑 샌드", "스트로베리 샌드", "ストロベリーホイップサンド"] },
-      { id: "179", addedDate: "2026-12-20", name: "패미마 프리미엄 치킨 (뼈 있는)", store: "FamilyMart", img: "images/famima-premium-chicken-bone-in.jpg", price: 380, tag: "신상·콜라보", honsul: true,
-        desc: "18종 스파이스·허브로 양념한 크리스마스 수량한정 뼈 있는 치킨. BE:FIRST 새 TV CM에 나오고, 12/20~25일엔 2개당 30엔 할인 · 12/15 전국",
-        keys: ["프리미엄 치킨", "뼈 있는 치킨", "ファミマプレミアムチキン", "クリスマスチキン"] },
-      { id: "180", addedDate: "2026-12-20", name: "직화구이 로스트 치킨 레그", store: "FamilyMart", img: "images/famima-direct-fire-roast-chicken-leg.jpg", price: 510, tag: "신상·콜라보", honsul: true,
-        desc: "달짝지근한 특제 양념으로 직화구이한 뼈 있는 닭다리. 사과즙과 향채를 숨겨 고소하고 전자레인지로 데우면 더 좋아요 · 12/15 전국",
-        keys: ["로스트 치킨 레그", "치킨 레그", "直火焼ローストチキンレッグ", "ローストチキン"] },
 
       /* ── 2026-12-21 추가: 12/21 당일 발매 전국구 신상·콜라보 9종 + 12/15~12/21 화제 미반영 3종 — 3사 공식 상품 페이지·보도자료 기준 (편의점 183종) ── */
       { id: "214", addedDate: "2026-12-21", name: "7프리미엄 컵 미소시루 이시카리나베", store: "7-ELEVEN", img: "images/seven-cup-miso-ishikarinabe.png", price: 268, tag: "신상·콜라보",
@@ -3418,7 +3291,7 @@
         desc: "냉담한 상어 캐릭터 '사메지마'의 상어 모양 구미, 포도소다맛 신작. 패키지 한마디는 '보라색 상어 따위 없잖아요' · 178엔(세전)·192엔(세금 포함), 12/22 발매, 전국 패밀리마트 한정·수량한정",
         keys: ["サメジマは今日もサメてる", "サメジマ", "사메지마", "グレープソーダ", "포도소다 구미", "サメ型グミ"] },
 
-      /* ── 2026-12-27 추가: 꿀고굼(@kkulgogum2) 님 비서 요청 식사·안주 보강 15종 — 3사 공식 상품 페이지·신상 목록 기준 (편의점 278종) ── */
+      /* ── 2026-12-27 추가: 꿀고굼(@kkulgogum2) 님 비서 요청 식사·안주 보강 15종 — 3사 공식 상품 페이지·신상 목록 기준 (당시 편의점 278종 → 12/28 정리 후 233종) ── */
       /* ── 7-ELEVEN 5종: 12/26 케첩 오므라이스·12/22 신상 오니기리·필라프 + 스테디 안주(야키토리·에다마메) ── */
       { id: "306", addedDate: "2026-12-27", name: "토마토 케첩 오므라이스", store: "7-ELEVEN", img: "images/seven-ketchup-omurice.png", price: 538, tag: "신상·콜라보",
         desc: "치킨라이스를 달걀 지단으로 감싸 케첩소스를 두른 심플한 오므라이스. 503kcal·단백질 19.5g · 498엔(세전)·537.84엔(세금 포함), 12/26 발매, 도호쿠·사이타마·치바·도쿄·가나가와·니가타·호쿠리쿠·도카이·긴키·돗토리·시마네·오카야마·히로시마·시코쿠·오키나와 판매(홋카이도·이바라키·도치기·군마·야마나시·나가노·규슈 대부분 제외)",
@@ -3638,7 +3511,7 @@
     let tab = "전체";         // 전체 | LAWSON | 7-ELEVEN | FamilyMart | 공통
     let badgeTag = "";        // "" = 전체, 그 외 = 선택한 배지
     let regionTab = "all";     // all | kanto | kansai | kyushu | hokkaido | chubu | other (오미야게 지역 필터)
-    let kindTab = "전체";      // 전체 | new(신상템) | steady(스테디템)
+    let kindTab = "전체";      // 전체 | new(신상템) | semi(준스테디) | steady(스테디템) | latest(최신 업데이트)
     let screen = "shop";      // shop | omiyage | phrase | requests
     let sortByName = true;
     let editMode = false;
@@ -3787,7 +3660,13 @@
           });
         }
       }
-      return out;
+      // 카탈로그에서 빠진(정리·삭제된) 상품은 저장값에 남아 있어도 목록에서 뺀다.
+      // 직접 추가한 상품은 id가 'u…'라서 그대로 둔다.
+      const catalogIds = new Set(ALL_CATALOG.map(p => String(p.id)));
+      return out.filter(it => {
+        const id = String(it.id);
+        return id.charAt(0) === "u" || catalogIds.has(id);
+      });
     }
 
     // 같은 이름이 두 번 들어가면(옛 저장값 + 새 카탈로그) 하나로 합친다
@@ -4082,33 +3961,15 @@
       }).join("");
     }
 
-    // ---- 세부 탭: ✨ 신상템 / ⭐ 스테디템 ----
+    // ---- 세부 탭: ✨ 신상템 / 🔥 준스테디 / ⭐ 스테디템 ----
     // 나누는 기준
+    //   · SEMI_ITEM_IDS의 상품 → 🔥 준스테디 (신상으로 올라왔는데 1주일 넘게 판매가 이어지고 반응도 꾸준한 상품)
     //   · 배지가 '신상·콜라보'인 상품 → ✨ 신상템
-    //   · 배지가 다른 커뮤추천이어도 설명에 발매일(12/x)·신작·한정·콜라보·감수·부활·주년·첫 출시가
-    //     적힌 2026년 12월 신제품 → ✨ 신상템 (아래 목록)
-    //   · 그 밖의 상시 판매·인기 1위·SNS·커뮤추천·편의점 오미야게·스테디 → ⭐ 스테디템
-    // 두 탭은 겹치지 않고, 편의점 상품 204종이 전부 둘 중 하나에 들어간다.
+    //   · 배지가 다른 커뮤추천이어도 최근(7일 이내) 추가된 2026년 12월 신제품 → ✨ 신상템 (아래 목록)
+    //   · 그 밖의 상시 판매·인기 1위·SNS·커뮤추천·스테디 → ⭐ 스테디템
+    // 세 탭은 겹치지 않고, 편의점 상품 233종이 전부 셋 중 하나에 들어간다.
+    // (2026-12-28 1차 정리: 신상템 163 → 65. 삭제 45 · 준스테디 52 · 스테디 1)
     const NEW_ITEM_IDS = new Set([
-      "36",  // 몽블랑 타르트 — 가을·겨울 한정
-      "51",  // 팡과 에스프레소 프렌치토스트 — 도쿄 베이커리 콜라보
-      "53",  // 밀크레프 초코 — 12월 신작
-      "54",  // 하치텐도 크로칸슈 — 하치텐도 감수
-      "55",  // 생초코 푹신 샌드 — 12월 초코 기획전 신작
-      "58",  // 하겐다즈 마차 쇼콜라 타르트 — 세븐 한정
-      "62",  // 음용 돈베이 다시캔 — 돈베이 50주년
-      "64",  // 모리나가 야키푸린 아이스 — 첫 컵 아이스
-      "72",  // 이탈리아 밤 초코생산도 — 관동·긴키 한정
-      "120", // 배덕 메이플&버터&밀크 — 로손 X 캠페인
-      "121", // 폭지 배덕 유소바 — 로손 한정
-      "122", // 감자칩 금단의 갈릭버터맛 — 로손 한정
-      "124", // 마카롱 아이스 화이트초코 — 12/8 발매
-      "126", // 이카타코 오코노미 스틱 — 12/8 발매분 신제품
-      "128", // 가리가리군 리치 초코초코초코칩 — 리치 20주년·3년 만 부활
-      "130", // 쫀득 반죽 치즈 군고구마 모찌 — 12/8 발매분 중 이번 주 화제
-      "132", // 5종 치즈 진한 치즈 도리아 — 12/8 발매분 중 화제
-      "156", "157", "158", "160", // 12/15 전국 발매
-      "175", // 12/15 발매 — 모찌 버터떡(배지 SNS·커뮤추천)
       "217", // 7프리미엄 오렌지필 초콜릿 — 12/21 전국 발매
       "218", // 7프리미엄 초코토 마시멜로 — 12/21 전국 발매
       "223", // Uchi Café 후와후와 돔케이크 — 12/15 발매·부활
@@ -4123,14 +3984,25 @@
       "304"  // 미숫가루 크림 코로네 — 12/22 발매(배지 SNS·커뮤추천)
     ]);
 
+    // 🔥 준스테디 52종 — 2026-12-28 1차 정리에서 ✨ 신상템(12/20 이전 추가) 중 판매 지속·최근 X 반응이 꾸준한 상품을 승격
+    // (구분: tag가 "준스테디" 39종 + "SNS·커뮤추천" 13종. card-meta에는 '준스테디' 배지가 없어 깔끔하게 비고, 혼술 등 테마 배지만 붙는다)
+    const SEMI_ITEM_IDS = new Set([
+      "7", "11", "12", "24", "51", "54", "58", "62", "73", "76", "87", "90", "92", "93", "96", "98",
+      "100", "101", "102", "103", "104", "107", "115", "116", "117", "120", "121", "124", "125", "128",
+      "129", "130", "131", "133", "134", "135", "137", "154", "155", "156", "157", "158", "159", "165",
+      "166", "167", "169", "171", "172", "175", "176", "177"
+    ]);
+
     const KINDS = [
       { id: "전체", label: "전체", emoji: "" },
       { id: "new", label: "신상템", emoji: "✨" },
+      { id: "semi", label: "준스테디", emoji: "🔥" },
       { id: "steady", label: "스테디템", emoji: "⭐" },
       { id: "latest", label: "최신 업데이트", emoji: "🆕" }
     ];
 
     function itemKind(item) {
+      if (SEMI_ITEM_IDS.has(String(item.id))) return "semi";
       if (badgeName(item.tag) === "신상·콜라보") return "new";
       if (NEW_ITEM_IDS.has(String(item.id))) return "new";
       return "steady";
@@ -4178,11 +4050,14 @@
       }
       wrap.style.display = "";
       const shopItems = items.filter(i => i.store !== OMIYAGE_STORE.id);
-      const nNew = shopItems.filter(i => itemKind(i) === "new").length;
       const counts = {
-        "전체": shopItems.length, new: nNew, steady: shopItems.length - nNew,
+        "전체": shopItems.length, new: 0, semi: 0, steady: 0,
         latest: shopItems.filter(isLatestItem).length
       };
+      for (const i of shopItems) {
+        const k = itemKind(i);
+        if (k in counts) counts[k]++;
+      }
       wrap.innerHTML = KINDS.map(k => `
         <button class="subtab ${kindTab === k.id ? "active" : ""}" role="tab" aria-selected="${kindTab === k.id}"
           onclick="setKind('${k.id}')" aria-label="${k.label} ${counts[k.id]}종">
@@ -4785,7 +4660,7 @@
 
     // ---- 동작 ----
     function setKind(id) {
-      kindTab = (id === "new" || id === "steady" || id === "latest") ? id : "전체";
+      kindTab = (id === "new" || id === "semi" || id === "steady" || id === "latest") ? id : "전체";
       render();
       if (window.scrollY > 40) window.scrollTo({ top: 0, behavior: "auto" });
     }
