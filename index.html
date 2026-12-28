@@ -4575,8 +4575,78 @@
       });
     }
 
+    // ---- 브라우저 뒤로가기(history) 상태 관리 ----
+    // 화면·세부 탭·편의점 탭·상세 모달을 히스토리 상태로 기록해 둔다. 안드로이드/브라우저의
+    // 뒤로가기가 사이트를 벗어나지 않고 직전 화면으로 돌아가게 한다.
+    let isPopping = false;   // popstate로 상태를 되돌리는 중에는 새 히스토리를 쌓지 않는다
+
+    function navStateNow() {
+      return { screen: screen, kindTab: kindTab, tab: tab, modal: detailId || null };
+    }
+
+    function sameNavState(a, b) {
+      if (!a || !b) return false;
+      return a.screen === b.screen && a.kindTab === b.kindTab && a.tab === b.tab &&
+        (a.modal || null) === (b.modal || null);
+    }
+
+    // 현재 화면이 실제로 바뀐 경우에만 히스토리 항목을 추가한다(같은 상태 중복 방지)
+    function pushNavState() {
+      if (isPopping) return;
+      const next = navStateNow();
+      if (sameNavState(next, history.state)) return;
+      try { history.pushState(next, ""); } catch (e) {}
+    }
+
+    function replaceNavState() {
+      try { history.replaceState(navStateNow(), ""); } catch (e) {}
+    }
+
+    function normalizedNavState(st) {
+      const s = (st && typeof st === "object") ? st : {};
+      return {
+        screen: (s.screen === "omiyage" || s.screen === "phrase" || s.screen === "requests") ? s.screen : "shop",
+        kindTab: (s.kindTab === "new" || s.kindTab === "semi" || s.kindTab === "steady" || s.kindTab === "latest") ? s.kindTab : "전체",
+        tab: (typeof s.tab === "string" && s.tab) ? s.tab : "전체",
+        modal: s.modal ? String(s.modal) : null
+      };
+    }
+
+    // 뒤로가기/앞으로가기 → 히스토리 상태에서 화면·세부 탭·편의점 탭·상세 모달을 복원
+    window.addEventListener("popstate", function (event) {
+      isPopping = true;
+      try {
+        const next = normalizedNavState(event.state);
+        const viewChanged = (screen !== next.screen) || (kindTab !== next.kindTab) || (tab !== next.tab);
+
+        if (screen !== next.screen) {
+          kindTab = next.kindTab;
+          tab = next.tab;
+          setScreen(next.screen);   // 화면 전환 + 렌더 + 맨 위로 (isPopping이라 히스토리는 추가하지 않음)
+        } else if (viewChanged) {
+          kindTab = next.kindTab;
+          tab = next.tab;
+          if (screen === "shop" || screen === "omiyage") render();
+          else if (screen === "phrase") renderPhraseScreen();
+          else if (screen === "requests") renderRequestsScreen();
+          window.scrollTo({ top: 0, behavior: "auto" });
+        }
+
+        // 상세 모달: null이면 닫고, id면 연다(모달만 닫히는 경우 스크롤·재렌더 없음)
+        if (next.modal) {
+          if (detailId !== next.modal) openDetail(next.modal);
+        } else if (detailId) {
+          hideDetail();
+        }
+      } catch (e) {
+        // 복원 중 오류가 나도 아래 finally에서 isPopping은 반드시 해제된다
+      } finally {
+        isPopping = false;
+      }
+    });
+
     // ---- 화면 전환: 상품 ⇄ 오미야게 ⇄ 일본어 회화 ⇄ 추가 요청 ----
-    function setScreen(id) {
+    function setScreen(id, opts) {
       screen = (id === "phrase" || id === "omiyage" || id === "requests") ? id : "shop";
       const phrase = screen === "phrase";
       const requests = screen === "requests";
@@ -4609,6 +4679,7 @@
       }
       updateTopH();
       window.scrollTo({ top: 0, behavior: "auto" });
+      if (!(opts && opts.skipHistory)) pushNavState();
     }
 
     // ---- 추가 요청 화면 (Google Apps Script 웹앱 연동) ----
@@ -5024,6 +5095,7 @@
       kindTab = (id === "new" || id === "semi" || id === "steady" || id === "latest") ? id : "전체";
       render();
       if (window.scrollY > 40) window.scrollTo({ top: 0, behavior: "auto" });
+      pushNavState();
     }
 
     // 전체 상단 배너 → 최신 업데이트 탭으로 이동 (가게·배지·검색 필터는 초기화)
@@ -5038,11 +5110,13 @@
       }
       render();
       window.scrollTo({ top: 0, behavior: "auto" });
+      pushNavState();
     }
 
     // 헤더의 '✨ 매일 업뎃' 배지 → 상품 화면으로 돌아가 최신 업데이트 탭을 연다
     function openDailyUpdate() {
-      if (screen !== "shop") setScreen("shop");
+      // 화면 전환과 최신 탭 열기를 한 번의 히스토리 항목으로 합친다(뒤로가기 한 번이면 직전 화면)
+      if (screen !== "shop") setScreen("shop", { skipHistory: true });
       goLatest();
     }
 
@@ -5450,6 +5524,7 @@
       tab = id;
       render();
       if (window.scrollY > 40) window.scrollTo({ top: 0, behavior: "auto" });
+      pushNavState();
     }
 
     function toggleView() {
@@ -5551,9 +5626,11 @@
       document.getElementById("detail").classList.add("show");
       document.getElementById("detail").setAttribute("aria-hidden", "false");
       document.body.classList.add("detail-open");
+      pushNavState();   // { ..., modal: id }
     }
 
-    function closeDetail() {
+    // 모달 DOM만 닫는다(히스토리는 건드리지 않음 — popstate 복원용)
+    function hideDetail() {
       detailId = null;
       document.getElementById("detailBackdrop").classList.remove("show");
       document.getElementById("detail").classList.remove("show");
@@ -5561,9 +5638,19 @@
       document.body.classList.remove("detail-open");
     }
 
+    function closeDetail() {
+      if (!detailId) return;
+      const openedByHistory = !isPopping && !!(history.state && history.state.modal);
+      hideDetail();
+      // 모달을 열며 push한 히스토리 항목은 한 칸 뒤로 돌아가 정리한다(popstate 복원은 같은 상태라 아무 일도 하지 않음)
+      if (openedByHistory) {
+        try { history.back(); } catch (e) {}
+      }
+    }
+
     function renderDetail() {
       const item = items.find(i => i.id === detailId);
-      if (!item) { closeDetail(); return; }
+      if (!item) { hideDetail(); return; }
       const store = STORES.find(s => s.id === item.store) || (item.store === OMIYAGE_STORE.id ? OMIYAGE_STORE : null);
       const storeName = store
         ? (store.id === OMIYAGE_STORE.id ? `✈️ 오미야게 · ${regionLabel(item.region)}` : store.label)
@@ -5896,6 +5983,7 @@
     loadRateCache();
     items = loadItems();
     save();
+    replaceNavState();   // 첫 화면(홈) 상태를 히스토리에 기록
     renderBadgeFilter();
     renderRegionBar();
     render();
