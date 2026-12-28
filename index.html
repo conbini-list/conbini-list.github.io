@@ -56,14 +56,18 @@
       padding: 9px 12px 8px;
     }
     .topbar-head {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: auto auto;
       align-items: center;
-      justify-content: space-between;
-      gap: 5px 8px;
+      column-gap: 8px;
+      row-gap: 5px;
       margin-bottom: 7px;
     }
     .title {
+      grid-column: 1;
+      grid-row: 1;
+      min-width: 0;
       font-size: 15.5px;
       font-weight: 800;
       letter-spacing: -0.4px;
@@ -71,6 +75,11 @@
       align-items: center;
       gap: 5px;
       white-space: nowrap;
+    }
+    /* 일본어 회화·추가 요청 탭에서는 컨트롤 줄이 사라지므로 빈 두 번째 줄을 조인다 */
+    .app.phrase-mode .topbar-head,
+    .app.requests-mode .topbar-head {
+      row-gap: 0;
     }
     .count-badge {
       font-size: 10px;
@@ -82,9 +91,11 @@
       letter-spacing: -0.2px;
     }
     .controls {
+      grid-column: 1;
+      grid-row: 2;
       display: flex;
       gap: 4px;
-      flex: 0 0 100%;
+      min-width: 0;
     }
     .chip-btn {
       border: 1px solid #dfe3e8;
@@ -1512,69 +1523,270 @@
       background: var(--blue);
     }
 
-    /* ── 전체 화면 상단: 최신 업데이트 얇은 배너 ── */
-    .latest-banner {
+    /* ── 전체 화면 상단: 롤링 신상 스포트라이트 카드 (필터 없는 전체 화면에서만) ──
+       3초마다 최근 추가된 신상을 한 개씩 페이드/슬라이드로 보여 준다 */
+    .top-strip {
+      padding: 0;
+    }
+    .spotlight {
+      margin: 8px 12px 10px;
+      padding: 14px 16px;
+      background: #fff;
+      border: 1px solid #e5e8eb;
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+    .sp-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sp-head-main {
+      min-width: 0;
+    }
+    .sp-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      color: #e64980;
+      letter-spacing: -0.3px;
+      line-height: 1.36;
+    }
+    .sp-count {
+      flex: none;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #adb5bd;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+    .sp-title {
+      margin-top: 3px;
+      font-size: 18px;
+      font-weight: 800;
+      color: #191f28;
+      letter-spacing: -0.5px;
+      line-height: 1.25;
+    }
+    .sp-sub {
+      margin-top: 3px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #868e96;
+      letter-spacing: -0.5px;
+      line-height: 1.3;
+    }
+    .sp-divider {
+      height: 1px;
+      margin: 12px 0;
+      background: #f1f3f5;
+    }
+    .sp-viewport {
+      position: relative;
+      height: 58px;
+      overflow: hidden;
+    }
+    button.sp-slide {
+      border: none;
+      padding: 0;
+      background: none;
+      font-family: inherit;
+      text-align: left;
+      color: inherit;
+      cursor: pointer;
+    }
+    .sp-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      pointer-events: none;
+    }
+    .sp-slide.active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .sp-thumb {
+      flex: none;
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      background: #f7f8fa;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      width: calc(100% - 24px);
-      margin: 9px 12px 0;
-      padding: 6px 10px;
-      border: 1px solid #d0ebff;
-      border-radius: 9px;
-      background: linear-gradient(90deg, #eef8ff 0%, #f3f0ff 100%);
-      color: #1864ab;
+      overflow: hidden;
+    }
+    .sp-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .sp-thumb .sp-noimg {
+      font-size: 18px;
+      line-height: 1;
+    }
+    .sp-info {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .sp-store-logo {
+      display: block;
+      height: 11px;
+      width: auto;
+      max-width: 140px;
+      margin-bottom: 4px;
+    }
+    .sp-store-name {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #495057;
+      letter-spacing: 0.2px;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .sp-name {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: keep-all;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #191f28;
+      letter-spacing: 0;
+      line-height: 1.28;
+    }
+    .sp-price {
+      flex: none;
+      min-width: 55px;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .sp-yen {
+      display: block;
+      font-size: 17px;
+      font-weight: 800;
+      color: #e64980;
+      letter-spacing: -0.3px;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+    .sp-won {
+      display: block;
+      margin-top: 2px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #868e96;
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+    }
+    .sp-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 13px;
+    }
+    .sp-dots {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      min-width: 0;
+    }
+    .sp-dot {
+      position: relative;
+      flex: none;
+      width: 4px;
+      height: 4px;
+      padding: 0;
+      border: none;
+      border-radius: 999px;
+      background: #dee2e6;
+      cursor: pointer;
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+    /* 점은 작아도 손가락으로 누르기 쉽게 터치 영역을 넓힌다 */
+    .sp-dot::after {
+      content: "";
+      position: absolute;
+      inset: -6px -2px;
+    }
+    .sp-dot.active {
+      width: 12px;
+      background: #e64980;
+    }
+    .sp-more {
+      flex: none;
+      border: none;
+      background: none;
+      padding: 0;
       font-family: inherit;
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: -0.3px;
-      line-height: 1.2;
-      cursor: pointer;
-    }
-    .latest-banner .lb-emoji {
-      font-size: 12px;
-      line-height: 1;
-    }
-    .latest-banner .lb-go {
-      color: #5f3dc4;
-      font-weight: 800;
-    }
-
-    /* ── 전체 화면 상단 안내줄: 최신 업데이트 배너 (필터 없는 전체 화면에서만) ──
-       👀 누적 방문자 수 배지는 상단 헤더(제목 줄) 오른쪽에 붙는다 */
-    .top-strip {
-      display: flex;
-      align-items: stretch;
-      gap: 6px;
-      padding: 9px 12px 0;
-    }
-    .top-strip .latest-banner {
-      flex: 1 1 auto;
-      width: auto;
-      min-width: 0;
-      margin: 0;
-    }
-    .visitor-badge {
-      flex: 0 0 auto;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      padding: 5px 9px;
-      border: 1px solid #e5e8ec;
-      border-radius: 9px;
-      background: #f8f9fa;
-      color: #6b7684;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: -0.3px;
+      color: #1864ab;
+      letter-spacing: -0.2px;
       line-height: 1.2;
       white-space: nowrap;
+      cursor: pointer;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sp-slide,
+      .sp-dot {
+        transition: none;
+      }
+    }
+
+    /* ── 👀 누적 방문자 수: 상단 헤더 오른쪽, 제목·컨트롤 두 줄을 아우르는 큰 카드 ── */
+    .visitor-badge {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: stretch;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      min-width: 68px;
+      padding: 6px 12px;
+      background: #f8f9fa;
+      border: 1px solid #e5e8eb;
+      border-radius: 12px;
+      text-align: center;
+      white-space: nowrap;
+      line-height: 1.15;
+    }
+    .visitor-badge .vb-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #6b7684;
+      letter-spacing: -0.3px;
+    }
+    .visitor-badge .vb-val {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 1px;
     }
     .visitor-badge .vb-num {
-      color: #495057;
+      font-size: 19px;
       font-weight: 800;
+      color: #1864ab;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .visitor-badge .vb-unit {
+      font-size: 12px;
+      font-weight: 800;
+      color: #1864ab;
     }
 
     /* ── 배지 필터 칩바 (가로 스크롤 없이 여러 줄로 줄바꿈) ── */
@@ -2414,7 +2626,7 @@
   <div class="app" id="app">
     <div class="topbar" id="topbar">
       <div class="screen-switch" id="screenSwitch" role="tablist" aria-label="화면 전환">
-        <button class="active" data-screen="shop" onclick="setScreen('shop')" role="tab">🛍️ 상품</button>
+        <button class="active" data-screen="shop" onclick="setScreen('shop')" role="tab">🛍️ 편의점템</button>
         <button data-screen="omiyage" onclick="setScreen('omiyage')" role="tab">✈️ 오미야게</button>
         <button data-screen="phrase" onclick="setScreen('phrase')" role="tab">🗣️ 일본어 회화</button>
         <button data-screen="requests" onclick="setScreen('requests')" role="tab">💬 추가 요청</button>
@@ -2425,7 +2637,7 @@
           <span id="titleText">🇯🇵 일본 편의점 쇼핑</span>
           <span class="count-badge" id="totalCount">0종</span>
         </div>
-        <span class="visitor-badge" id="visitorBadge" role="img" style="display:none;">👀 <span class="vb-txt">방문 <b class="vb-num" id="visitorCount">0</b>명</span></span>
+        <span class="visitor-badge" id="visitorBadge" role="img" style="display:none;"><span class="vb-label">👀 방문</span><span class="vb-val"><b class="vb-num" id="visitorCount">0</b><span class="vb-unit">명</span></span></span>
         <div class="controls">
           <button class="chip-btn view-btn" id="viewBtn" onclick="toggleView()">☰ 메뉴판</button>
           <button class="chip-btn active" id="sortBtn" onclick="toggleSort()">가나다순</button>
@@ -4639,6 +4851,7 @@
       renderRateBar();
       updateTopH();
       applyVisitorBadge();
+      startSpotlight();
     }
 
     function renderCartBar() {
@@ -4666,17 +4879,6 @@
     }
 
     // 전체 상단 배너 → 최신 업데이트 탭으로 이동 (가게·배지·검색 필터는 초기화)
-    function latestBannerHtml() {
-      const d = latestAddedDate();
-      const n = latestItems().length;
-      if (!d || !n) return "";
-      const parts = d.split("-");
-      const md = Number(parts[1]) + "/" + Number(parts[2]);
-      return `<button class="latest-banner" type="button" onclick="goLatest()" aria-label="${md} 신상 ${n}종 업데이트됨 — 최신 업데이트 탭 열기">
-        <span class="lb-emoji">🆕</span><span class="lb-text">${md} 신상 ${n}종 업데이트됨</span><span class="lb-go">보기 →</span>
-      </button>`;
-    }
-
     function goLatest() {
       kindTab = "latest";
       tab = "전체";
@@ -4689,6 +4891,154 @@
       render();
       window.scrollTo({ top: 0, behavior: "auto" });
     }
+
+    // ---- 🆕 전체 화면 상단: 롤링 신상 스포트라이트 카드 ----
+    // 최근 추가된 신상(최신 addedDate)을 7-ELEVEN → LAWSON → FamilyMart 순서로 번갈아
+    // 3초마다 페이드/슬라이드로 보여 준다. (필터 없는 전체 화면에서만)
+    const SP_INTERVAL = 3000;
+    let spIndex = 0;
+    let spTimer = null;
+    let spSlides = [];   // 현재 카드에 그린 슬라이드의 상품 id 목록
+
+    function kstTodayYmd() {
+      try {
+        const parts = new Intl.DateTimeFormat("en-US", {
+          timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit"
+        }).formatToParts(new Date());
+        const get = t => (parts.find(p => p.type === t) || {}).value || "";
+        return `${get("year")}-${get("month")}-${get("day")}`;
+      } catch (e) {
+        const n = new Date();
+        const k = new Date(n.getTime() + (n.getTimezoneOffset() + 540) * 60000);
+        const p = v => String(v).padStart(2, "0");
+        return `${k.getFullYear()}-${p(k.getMonth() + 1)}-${p(k.getDate())}`;
+      }
+    }
+
+    function spotlightItems() {
+      // 최신 상품을 가게 순서(7-ELEVEN → LAWSON → FamilyMart → 공통)로 번갈아 배열
+      const latest = latestItems();
+      const order = ["7-ELEVEN", "LAWSON", "FamilyMart", "공통"];
+      const groups = order.map(s => latest.filter(i => i.store === s));
+      const extra = latest.filter(i => !order.includes(i.store));
+      if (extra.length) groups.push(extra);
+      const out = [];
+      for (let k = 0; out.length < latest.length && k < latest.length; k++) {
+        for (const g of groups) if (g[k]) out.push(g[k]);
+      }
+      return out;
+    }
+
+    function spotlightSlideHtml(item, i, active) {
+      const store = STORES.find(s => s.id === item.store);
+      const storeMark = store && store.logo
+        ? `<img class="sp-store-logo" src="${store.logo}" alt="${store.label}" />`
+        : `<span class="sp-store-name">${item.store}</span>`;
+      const thumb = item.img
+        ? `<img src="${item.img}" alt="${item.name}" loading="lazy" />`
+        : `<span class="sp-noimg">🛍️</span>`;
+      const won = item.price ? `<span class="sp-won">약 ${wonRounded(item.price).toLocaleString("ko-KR")}원</span>` : "";
+      return `<button class="sp-slide ${active ? "active" : ""}" type="button" tabindex="${active ? 0 : -1}"
+        onclick="openDetail('${item.id}')" aria-label="${item.name} 상세 보기" aria-hidden="${active ? "false" : "true"}">
+        <span class="sp-thumb">${thumb}</span>
+        <span class="sp-info">${storeMark}<span class="sp-name">${item.name}</span></span>
+        <span class="sp-price"><span class="sp-yen">${item.price ? yen(item.price) : "가격 미정"}</span>${won}</span>
+      </button>`;
+    }
+
+    function latestBannerHtml() {
+      const d = latestAddedDate();
+      const list = spotlightItems();
+      const n = list.length;
+      if (!d || !n) return "";
+      const parts = d.split("-");
+      const md = Number(parts[1]) + "/" + Number(parts[2]);
+      const isToday = d === kstTodayYmd();
+      const title = isToday ? "오늘 추가된 신상!" : `${md} 추가된 신상!`;
+      const sub = isToday ? "오늘 처음 올라온 신상템을 모았어요." : `${md} 업데이트된 신상템을 모았어요.`;
+      // 같은 목록을 다시 그리면(장바구니 담기 등) 보던 순서를 유지한다
+      const ids = list.map(i => String(i.id)).join(",");
+      if (spSlides.join(",") !== ids) { spIndex = 0; spSlides = list.map(i => String(i.id)); }
+      else spIndex = spIndex % n;
+      const slides = list.map((item, i) => spotlightSlideHtml(item, i, i === spIndex)).join("");
+      const dots = list.map((item, i) =>
+        `<button class="sp-dot ${i === spIndex ? "active" : ""}" type="button" onclick="spGo(${i})"
+          aria-label="${i + 1}번째 신상 보기: ${item.name}" aria-pressed="${i === spIndex}"></button>`).join("");
+      return `<section class="spotlight" id="spotlight" aria-label="새로 추가된 신상 롤링 카드">
+        <div class="sp-head">
+          <div class="sp-head-main">
+            <div class="sp-eyebrow">새로 추가됨</div>
+            <div class="sp-title">${title}</div>
+            <div class="sp-sub">${sub}</div>
+          </div>
+          <div class="sp-count" aria-label="신상 ${n}종">${n}</div>
+        </div>
+        <div class="sp-divider"></div>
+        <div class="sp-viewport">${slides}</div>
+        <div class="sp-foot">
+          <div class="sp-dots" role="tablist" aria-label="신상 슬라이드 선택">${dots}</div>
+          <button class="sp-more" type="button" onclick="goLatest()" aria-label="최신 업데이트 탭 열기">전체 보기 →</button>
+        </div>
+      </section>`;
+    }
+
+    function applySpotlight() {
+      const card = document.getElementById("spotlight");
+      if (!card) return;
+      card.querySelectorAll(".sp-slide").forEach((el, i) => {
+        const on = i === spIndex;
+        el.classList.toggle("active", on);
+        el.setAttribute("aria-hidden", on ? "false" : "true");
+        el.tabIndex = on ? 0 : -1;
+      });
+      card.querySelectorAll(".sp-dot").forEach((el, i) => {
+        const on = i === spIndex;
+        el.classList.toggle("active", on);
+        el.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+
+    function prefersReducedMotion() {
+      return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    }
+
+    function stopSpotlight() {
+      if (spTimer) { clearInterval(spTimer); spTimer = null; }
+    }
+
+    function startSpotlight() {
+      stopSpotlight();
+      const card = document.getElementById("spotlight");
+      if (!card) return;
+      const total = card.querySelectorAll(".sp-slide").length;
+      if (total < 2) return;
+      if (prefersReducedMotion()) return;
+      if (document.hidden) return;
+      spTimer = setInterval(() => {
+        const el = document.getElementById("spotlight");
+        if (!el || document.hidden || !el.offsetParent) { stopSpotlight(); return; }
+        const all = el.querySelectorAll(".sp-slide");
+        if (all.length < 2) { stopSpotlight(); return; }
+        spIndex = (spIndex + 1) % all.length;
+        applySpotlight();
+      }, SP_INTERVAL);
+    }
+
+    // 점을 누르면 그 상품으로 바로 이동하고 3초 타이머를 새로 시작한다
+    function spGo(i) {
+      const card = document.getElementById("spotlight");
+      if (!card) return;
+      const total = card.querySelectorAll(".sp-slide").length;
+      if (!total) return;
+      spIndex = ((Number(i) || 0) % total + total) % total;
+      applySpotlight();
+      startSpotlight();
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopSpotlight();
+      else if (document.getElementById("spotlight")) startSpotlight();
+    });
 
     // ---- 👀 누적 방문 수 (GoatCounter /counter/TOTAL.json) ----
     // GoatCounter가 봇·크롤러를 빼고 집계한 누적 수(count — 현재 count_unique 와 같은 값)를
