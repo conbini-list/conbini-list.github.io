@@ -1581,8 +1581,15 @@
       margin: 12px 0;
       background: #f1f3f5;
     }
+    .sp-body {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
     .sp-viewport {
       position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
       height: 58px;
       overflow: hidden;
       /* 이 상품 줄 위에서 위·아래로 스와이프하면 페이지 스크롤 대신 신상을 넘긴다
@@ -1659,7 +1666,9 @@
       display: block;
       height: 11px;
       width: auto;
-      max-width: 140px;
+      max-width: 100%;
+      object-fit: contain;
+      object-position: left center;
       margin-bottom: 4px;
     }
     .sp-store-name {
@@ -1714,33 +1723,69 @@
       gap: 10px;
       margin-top: 13px;
     }
+    /* 세로 인디케이터: .sp-body 오른쪽 가장자리, 가격 옆에 gap 8px을 두고 최대 5개 점을
+       현재 상품 중심으로 미끄러지는 창으로 보여 준다 (세로 티커 흐름과 같은 방향) */
     .sp-dots {
+      flex: none;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 3px;
-      min-width: 0;
+      justify-content: center;
+      gap: 4px;
+      width: 10px;
+      height: 52px;
+      flex-shrink: 0;
     }
     .sp-dot {
       position: relative;
       flex: none;
-      width: 4px;
-      height: 4px;
+      width: 3.5px;
+      height: 3.5px;
       padding: 0;
       border: none;
       border-radius: 999px;
       background: #dee2e6;
       cursor: pointer;
-      transition: width 0.2s ease, background 0.2s ease;
+      transition: height 0.2s ease, width 0.2s ease, background 0.2s ease;
     }
-    /* 점은 작아도 손가락으로 누르기 쉽게 터치 영역을 넓힌다 */
+    /* 점은 작아도 손가락으로 누르기 쉽게 터치 영역을 넓힌다 (가격 칸은 가리지 않게 가로로만 살짝) */
     .sp-dot::after {
       content: "";
       position: absolute;
-      inset: -6px -2px;
+      inset: -2px -1px;
+    }
+    /* 창 양 끝 점: 그 너머에도 상품이 있을 때 살짝 작고 연하게 */
+    .sp-dot.edge {
+      width: 3px;
+      height: 3px;
+      background: #e9ecef;
     }
     .sp-dot.active {
-      width: 12px;
+      width: 3.5px;
+      height: 12px;
       background: #e64980;
+    }
+    /* 왼쪽 아래: 1 / 15 카운터 (현재 번호만 로즈핑크, 나머지는 차분한 회색) */
+    .sp-counter {
+      flex: none;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 3px;
+      margin: -4px 0;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #f8f9fa;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #adb5bd;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+    .sp-counter .sp-cur {
+      color: #e64980;
+      font-weight: 800;
     }
     .sp-foot-right {
       flex: none;
@@ -5127,7 +5172,9 @@
     let spIndex = 0;
     let spTimer = null;
     let spSlides = [];   // 현재 카드에 그린 슬라이드의 상품 id 목록
+    let spNames = [];    // 같은 순서의 상품 이름 (세로 인디케이터 접근성 라벨용)
     let spDrag = null;   // 위·아래 스와이프 중인 포인터 상태
+    const SP_DOT_MAX = 5; // 세로 인디케이터에 한 번에 보이는 점 개수
     let spSuppressClick = 0; // 스와이프 직후 딸려 오는 click(상세 모달)을 잠깐 막는 시각
 
     function kstTodayYmd() {
@@ -5192,10 +5239,9 @@
       const ids = list.map(i => String(i.id)).join(",");
       if (spSlides.join(",") !== ids) { spIndex = 0; spSlides = list.map(i => String(i.id)); }
       else spIndex = spIndex % n;
+      spNames = list.map(i => i.name);
       const slides = list.map((item, i) => spotlightSlideHtml(item, i, i === spIndex)).join("");
-      const dots = list.map((item, i) =>
-        `<button class="sp-dot ${i === spIndex ? "active" : ""}" type="button" onclick="spGo(${i})"
-          aria-label="${i + 1}번째 신상 보기: ${item.name}" aria-pressed="${i === spIndex}"></button>`).join("");
+      const dots = spDotsHtml(n, spIndex);
       return `<section class="spotlight" id="spotlight" aria-label="새로 추가된 신상 롤링 카드">
         <div class="sp-head">
           <div class="sp-head-main">
@@ -5206,9 +5252,12 @@
           <div class="sp-count" aria-label="신상 ${n}종">${n}</div>
         </div>
         <div class="sp-divider"></div>
-        <div class="sp-viewport" onpointerdown="spDragStart(event)" onpointermove="spDragMove(event)" onpointerup="spDragEnd(event)" onpointercancel="spDragEnd(event, true)" onkeydown="spKey(event)">${slides}</div>
-        <div class="sp-foot">
+        <div class="sp-body">
+          <div class="sp-viewport" onpointerdown="spDragStart(event)" onpointermove="spDragMove(event)" onpointerup="spDragEnd(event)" onpointercancel="spDragEnd(event, true)" onkeydown="spKey(event)">${slides}</div>
           <div class="sp-dots" role="tablist" aria-label="신상 슬라이드 선택">${dots}</div>
+        </div>
+        <div class="sp-foot">
+          <span class="sp-counter" aria-label="신상 ${spIndex + 1} / ${n}"><b class="sp-cur">${spIndex + 1}</b> <span class="sp-tot">/ ${n}</span></span>
           <div class="sp-foot-right">
             <button class="sp-arrow" type="button" onclick="spStep(-1)" aria-label="이전 신상 보기" title="이전 신상 (아래로 넘기기)">▲</button>
             <button class="sp-arrow" type="button" onclick="spStep(1)" aria-label="다음 신상 보기" title="다음 신상 (위로 넘기기)">▼</button>
@@ -5234,12 +5283,38 @@
       el.style.opacity = "";
     }
 
+    // 세로 인디케이터: 현재 위치 중심으로 최대 5개 점만 그린다(앞뒤에 상품이 더 있으면 창이 따라 움직임).
+    // 창 양 끝 점은 그 너머에도 상품이 있을 때 .edge로 살짝 작고 연하게 표시한다.
+    function spDotsHtml(total, cur) {
+      if (!total) return "";
+      let start = 0;
+      if (total > SP_DOT_MAX) {
+        start = Math.max(0, Math.min(total - SP_DOT_MAX, cur - Math.floor(SP_DOT_MAX / 2)));
+      }
+      const end = Math.min(total - 1, start + SP_DOT_MAX - 1);
+      let html = "";
+      for (let j = start; j <= end; j++) {
+        const on = j === cur;
+        const edge = !on && ((j === start && start > 0) || (j === end && end < total - 1));
+        const nm = spNames[j] ? ": " + String(spNames[j]).replace(/"/g, "&quot;") : "";
+        html += `<button class="sp-dot${on ? " active" : ""}${edge ? " edge" : ""}" type="button" data-index="${j}" onclick="spGo(${j})"
+          aria-label="${j + 1}번째 신상 보기${nm}" aria-pressed="${on}"></button>`;
+      }
+      return html;
+    }
+
     function spSyncDots(card, index) {
-      card.querySelectorAll(".sp-dot").forEach((el, i) => {
-        const on = i === index;
-        el.classList.toggle("active", on);
-        el.setAttribute("aria-pressed", on ? "true" : "false");
-      });
+      const total = card.querySelectorAll(".sp-slide").length;
+      const dots = card.querySelector(".sp-dots");
+      if (dots) dots.innerHTML = spDotsHtml(total, index);
+      const counter = card.querySelector(".sp-counter");
+      if (counter) {
+        const curEl = counter.querySelector(".sp-cur");
+        const totEl = counter.querySelector(".sp-tot");
+        if (curEl) curEl.textContent = String(index + 1);
+        if (totEl) totEl.textContent = "/ " + total;
+        counter.setAttribute("aria-label", `신상 ${index + 1} / ${total}`);
+      }
     }
 
     // 세로 티커 전환: dir=1(다음) → 지금 상품이 위로 빠지고 새 상품이 아래에서 올라온다
