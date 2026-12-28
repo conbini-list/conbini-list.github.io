@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#ffffff" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%99%3C/text%3E%3C/svg%3E" />
   <title>일본 편의점 쇼핑</title>
   <style>
@@ -22,7 +25,7 @@
     body {
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
       background: #f5f6f8;
       color: #1a1d20;
     }
@@ -54,9 +57,10 @@
     }
     .topbar-head {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 5px 8px;
       margin-bottom: 7px;
     }
     .title {
@@ -80,7 +84,7 @@
     .controls {
       display: flex;
       gap: 4px;
-      flex: none;
+      flex: 0 0 100%;
     }
     .chip-btn {
       border: 1px solid #dfe3e8;
@@ -587,19 +591,16 @@
       height: 100%;
       object-fit: contain;
     }
-    .card .badge-wrap {
-      position: absolute;
-      top: 6px;
-      left: 6px;
-      right: 6px;
-      z-index: 2;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 3px;
-      pointer-events: none;
-    }
-    .card .badge-wrap .badge {
-      max-width: 100%;
+    /* 3열 카드: 사진 위 색 배지 대신 제품명 아래 한 줄 회색 메타 텍스트 */
+    .card-meta {
+      margin-top: 2px;
+      min-height: 12px;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: -0.2px;
+      line-height: 1.25;
+      color: #98a1ab;
+      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
@@ -1532,15 +1533,13 @@
       font-weight: 800;
     }
 
-    /* ── 상단 안내줄: 최신 업데이트 배너 + 👀 누적 방문자 수 배지 ── */
+    /* ── 전체 화면 상단 안내줄: 최신 업데이트 배너 (필터 없는 전체 화면에서만) ──
+       👀 누적 방문자 수 배지는 상단 헤더(제목 줄) 오른쪽에 붙는다 */
     .top-strip {
       display: flex;
       align-items: stretch;
       gap: 6px;
       padding: 9px 12px 0;
-    }
-    .top-strip.solo {
-      justify-content: flex-end;
     }
     .top-strip .latest-banner {
       flex: 1 1 auto;
@@ -2418,6 +2417,7 @@
           <span id="titleText">🇯🇵 일본 편의점 쇼핑</span>
           <span class="count-badge" id="totalCount">0종</span>
         </div>
+        <span class="visitor-badge" id="visitorBadge" role="img" style="display:none;">👀 <span class="vb-txt">방문 <b class="vb-num" id="visitorCount">0</b>명</span></span>
         <div class="controls">
           <button class="chip-btn view-btn" id="viewBtn" onclick="toggleView()">☰ 메뉴판</button>
           <button class="chip-btn active" id="sortBtn" onclick="toggleSort()">가나다순</button>
@@ -4575,6 +4575,26 @@
       return parts;
     }
 
+    // 카드용 짧은 메타 라벨 — 색 배지 대신 제품명 아래 회색 한 줄로 표시
+    const BADGE_SHORT = {
+      "판매량·인기 1위": "인기 1위",
+      "신상·콜라보": "신상",
+      "SNS·커뮤추천": "SNS",
+      "혼술템": "혼술",
+      "체력회복템": "회복",
+      "조식·모닝템": "모닝",
+      "귀국 캐리어템": "캐리어",
+      "저당·단백질템": "단백질",
+      "오미야게 추천템": "오미야게"
+    };
+    function badgeMetaText(item) {
+      const names = [];
+      const main = badgeName(item.tag);
+      if (main) names.push(main);
+      for (const f of FLAG_BADGES) if (item[f.key]) names.push(f.name);
+      return names.map(n => BADGE_SHORT[n] || n).join(" · ");
+    }
+
     function regionBadgeHtml(item) {
       const r = omiRegion(item);
       return `<span class="rbadge r-${r.id}">${r.short}</span>`;
@@ -4616,13 +4636,13 @@
     function gridCard(item) {
       const added = item.qty > 0;
       const label = added ? (item.qty > 1 ? item.qty : "✓") : "+";
-      const badges = screen === "shop" ? badgeHtmls(item).join("") : "";
       return `
         <div class="card ${item.purchased ? "purchased" : ""}" onclick="cardClick(event, '${item.id}')">
           <button class="del-btn" onclick="deleteItem(event, '${item.id}')" aria-label="삭제">×</button>
-          ${screen === "omiyage" ? regionBadgeHtml(item) : (badges ? `<div class="badge-wrap">${badges}</div>` : "")}
+          ${screen === "omiyage" ? regionBadgeHtml(item) : ""}
           ${thumbHtml(item, "thumb")}
           <div class="card-name">${item.name}</div>
+          ${screen === "shop" ? `<div class="card-meta">${badgeMetaText(item)}</div>` : ""}
           <div class="card-bottom">
             <div class="price">${item.price ? yen(item.price) : "가격 미정"}${wonSubHtml(item.price)}</div>
             <button class="add-circle ${added ? "added" : ""}" onclick="event.stopPropagation(); addToCart('${item.id}')"
@@ -4718,10 +4738,11 @@
         content.innerHTML = html;
       } else {
         let html = "";
-        // 맨 위 얇은 안내줄: 전체 화면(세부 탭·가게 탭·배지·검색 없음)이면 최신 업데이트 배너,
-        // 그 옆에 👀 누적 방문자 수 배지(응답 성공 시에만 표시 — applyVisitorBadge)
+        // 맨 위 얇은 안내줄: 전체 화면(세부 탭·가게 탭·배지·검색 없음)에서만 최신 업데이트 배너를
+        // 띄우고, 필터가 걸린 화면에서는 줄 자체를 없애 빈 공간이 생기지 않게 한다.
+        // (👀 누적 방문자 수 배지는 상단 헤더의 제목 줄에 항상 붙어 있다 — applyVisitorBadge)
         const banner = (kindTab === "전체" && tab === "전체" && !badgeTag && !q) ? latestBannerHtml() : "";
-        html += `<div class="top-strip" id="topStrip" style="display:none;">${banner}${visitorBadgeHtml()}</div>`;
+        if (banner) html += `<div class="top-strip" id="topStrip">${banner}</div>`;
         for (const store of STORES) {
           let list = visible.filter(i => i.store === store.id);
           if (!list.length) continue;
@@ -4796,7 +4817,7 @@
 
     // ---- 👀 누적 방문 수 (GoatCounter /counter/TOTAL.json) ----
     // GoatCounter가 봇·크롤러를 빼고 집계한 누적 수(count — 현재 count_unique 와 같은 값)를
-    // 상단 안내줄 오른쪽 작은 배지로 보여 준다. 응답 전·실패(광고차단기·오프라인)에는
+    // 상단 헤더(제목 줄) 오른쪽 작은 배지로 보여 준다. 응답 전·실패(광고차단기·오프라인)에는
     // 배지를 숨겨 레이아웃이 흔들리지 않게 한다.
     // (GoatCounter counter 응답은 최대 4시간 캐시되어 새 방문이 배지에 바로 반영되지는 않는다)
     const VISITOR_URL = "https://conbini-list.goatcounter.com/counter/TOTAL.json";
@@ -4806,25 +4827,20 @@
       return Number(n).toLocaleString("ko-KR");
     }
 
-    function visitorBadgeHtml() {
-      return `<span class="visitor-badge" id="visitorBadge" role="img" style="display:none;">👀 <span class="vb-txt">방문 <b class="vb-num" id="visitorCount">0</b>명</span></span>`;
-    }
-
     function applyVisitorBadge() {
-      const strip = document.getElementById("topStrip");
-      if (!strip) return;
       const badge = document.getElementById("visitorBadge");
-      const hasBanner = !!strip.querySelector(".latest-banner");
-      const show = visitorCount !== null && !!badge;
-      if (show) {
-        const num = document.getElementById("visitorCount");
-        if (num) num.textContent = fmtVisitor(visitorCount);
-        badge.setAttribute("aria-label", `지금까지 누적 방문 ${fmtVisitor(visitorCount)}명 (봇 제외, GoatCounter)`);
-        badge.setAttribute("title", `GoatCounter 누적 방문 ${fmtVisitor(visitorCount)} (봇·크롤러 제외)`);
-        badge.style.display = "inline-flex";
+      if (!badge) return;
+      if (visitorCount === null) {
+        badge.style.display = "none";
+        updateTopH();
+        return;
       }
-      strip.classList.toggle("solo", !hasBanner);
-      strip.style.display = (hasBanner || show) ? "flex" : "none";
+      const num = document.getElementById("visitorCount");
+      if (num) num.textContent = fmtVisitor(visitorCount);
+      badge.setAttribute("aria-label", `지금까지 누적 방문 ${fmtVisitor(visitorCount)}명 (봇 제외, GoatCounter)`);
+      badge.setAttribute("title", `GoatCounter 누적 방문 ${fmtVisitor(visitorCount)} (봇·크롤러 제외)`);
+      badge.style.display = "inline-flex";
+      updateTopH();
     }
 
     async function loadVisitorCount() {
