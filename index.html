@@ -2861,6 +2861,312 @@
       cursor: pointer;
       font-family: inherit;
     }
+
+    /* ── ✅ 여행 준비 체크리스트 화면 ── */
+    #checklistScreen {
+      display: none;
+    }
+    .app.checklist-mode #content,
+    .app.checklist-mode .subtabs,
+    .app.checklist-mode .store-tabs,
+    .app.checklist-mode .filter-bar,
+    .app.checklist-mode .region-bar,
+    .app.checklist-mode .input-row,
+    .app.checklist-mode .rate-bar,
+    .app.checklist-mode .controls {
+      display: none;
+    }
+    .app.checklist-mode #checklistScreen {
+      display: block;
+    }
+    .app.checklist-mode .topbar-head {
+      row-gap: 0;
+    }
+    body.checklist-mode .cart-fab,
+    body.checklist-mode .scroll-top-btn {
+      display: none !important;
+    }
+    .cl-screen {
+      padding: 10px 12px 30px;
+    }
+    .cl-progress {
+      background: #f0f7ff;
+      border: 1px solid #d0e4fa;
+      border-radius: 13px;
+      padding: 11px 13px 12px;
+    }
+    .cl-prog-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #1864ab;
+      letter-spacing: -0.2px;
+    }
+    .cl-prog-count {
+      flex: none;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fff;
+      background: var(--blue);
+      border-radius: 999px;
+      padding: 3px 8px;
+      line-height: 1.2;
+    }
+    .cl-prog-bar {
+      margin-top: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #d0e4fa;
+      overflow: hidden;
+    }
+    .cl-prog-bar > span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #4dabf7, var(--blue));
+      transition: width 0.25s ease;
+    }
+    .cl-intro {
+      margin: 8px 2px 0;
+      font-size: 11px;
+      line-height: 1.55;
+      color: #868e96;
+      font-weight: 600;
+      letter-spacing: -0.2px;
+    }
+    .cl-section {
+      margin-top: 18px;
+    }
+    .cl-sec-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #343a40;
+      letter-spacing: -0.3px;
+    }
+    .cl-sec-head .cl-sec-emoji {
+      font-size: 15px;
+    }
+    .cl-sec-head .cl-sec-hint {
+      margin-left: auto;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #adb5bd;
+      letter-spacing: -0.2px;
+    }
+    .cl-item {
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fff;
+      margin-bottom: 7px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      overflow: hidden;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .cl-item.done {
+      background: #f4f9ff;
+      border-color: #cfe3fa;
+    }
+    .cl-tap {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .cl-tap:active {
+      transform: scale(0.99);
+    }
+    .cl-check {
+      flex: none;
+      width: 23px;
+      height: 23px;
+      margin-top: 1px;
+      border-radius: 7px;
+      border: 2px solid #cfd8e3;
+      background: #fff;
+      color: transparent;
+      font-size: 13px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      transition: all 0.15s;
+    }
+    .cl-item.done .cl-check {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: #fff;
+    }
+    .cl-texts {
+      flex: 1;
+      min-width: 0;
+      display: block;
+    }
+    .cl-text {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: #1a1d20;
+      letter-spacing: -0.3px;
+      line-height: 1.35;
+    }
+    .cl-item.done .cl-text {
+      color: #5c7a99;
+    }
+    .cl-opt {
+      display: inline-block;
+      margin-left: 4px;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #868e96;
+      background: #f1f3f5;
+      border-radius: 999px;
+      padding: 1px 5px;
+      vertical-align: 1px;
+      letter-spacing: 0;
+    }
+    .cl-note {
+      display: block;
+      margin-top: 3px;
+      font-size: 10.8px;
+      line-height: 1.45;
+      color: #868e96;
+      font-weight: 600;
+      letter-spacing: -0.2px;
+    }
+    .cl-extra {
+      padding: 0 12px 10px 45px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+    .cl-link, .cl-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 8px;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-decoration: none;
+      letter-spacing: -0.2px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .cl-link {
+      border: 1px solid #c7dcf5;
+      background: #f4f9ff;
+      color: var(--blue-dark);
+    }
+    .cl-action {
+      border: 1px solid #dfe3e8;
+      background: #fff;
+      color: #495057;
+    }
+    .cl-link:active, .cl-action:active {
+      transform: scale(0.97);
+    }
+    .cl-slot-via {
+      width: 100%;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #adb5bd;
+      letter-spacing: -0.1px;
+    }
+    .cl-aff-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 999px;
+      border: 1px dashed #d5dbe3;
+      background: #f8f9fa;
+      color: #868e96;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: -0.1px;
+      text-decoration: none;
+    }
+    .cl-aff-chip i {
+      font-style: normal;
+      font-size: 8.5px;
+      font-weight: 800;
+      color: #adb5bd;
+      background: #fff;
+      border-radius: 999px;
+      padding: 1px 4px;
+    }
+    .cl-aff-chip.on {
+      border-style: solid;
+      border-color: #c7dcf5;
+      background: #f4f9ff;
+      color: var(--blue-dark);
+    }
+    .cl-warn {
+      width: 100%;
+      background: #fff5f5;
+      border: 1px solid #ffc9c9;
+      border-radius: 9px;
+      padding: 7px 9px;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #c92a2a;
+      letter-spacing: -0.2px;
+    }
+    .cl-disclosure {
+      margin-top: 18px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: #f8f9fa;
+      border: 1px solid #eceef2;
+      font-size: 10px;
+      line-height: 1.55;
+      color: #868e96;
+      font-weight: 600;
+    }
+    .cl-disclosure b {
+      color: #6b7684;
+    }
+    .cl-aff-note {
+      display: block;
+      margin-top: 3px;
+      font-size: 9.5px;
+      line-height: 1.5;
+      color: #adb5bd;
+    }
+    .cl-foot {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 10px;
+      color: #adb5bd;
+      line-height: 1.6;
+    }
+    @media (max-width: 340px) {
+      .screen-switch button {
+        font-size: 9.5px;
+        letter-spacing: -1px;
+        padding-left: 0;
+        padding-right: 0;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2871,6 +3177,7 @@
         <button data-screen="omiyage" onclick="setScreen('omiyage')" role="tab">✈️ 오미야게</button>
         <button data-screen="phrase" onclick="setScreen('phrase')" role="tab">🗣️ 일본어 회화</button>
         <button data-screen="requests" onclick="setScreen('requests')" role="tab">💬 추가 요청</button>
+        <button data-screen="checklist" onclick="setScreen('checklist')" role="tab">✅ 여행준비</button>
       </div>
       <div class="subtabs" id="subTabs" role="tablist" aria-label="상품 세부 탭"></div>
       <div class="topbar-head">
@@ -2920,6 +3227,7 @@
     <div id="content"></div>
     <div id="phraseScreen"></div>
     <div id="requestsScreen"></div>
+    <div id="checklistScreen"></div>
   </div>
 
   <button class="cart-fab empty" id="cartFab" onclick="openCart()" aria-label="장바구니 열기 (비어 있음)">
@@ -4024,7 +4332,7 @@
     let badgeTag = "";        // "" = 전체, 그 외 = 선택한 배지
     let regionTab = "all";     // all | kanto | kansai | kyushu | hokkaido | chubu | other (오미야게 지역 필터)
     let kindTab = "전체";      // 전체 | new(신상템) | semi(준스테디) | steady(스테디템) | latest(최신 업데이트)
-    let screen = "shop";      // shop | omiyage | phrase | requests
+    let screen = "shop";      // shop | omiyage | phrase | requests | checklist
     let sortMode = "popular";  // popular(인기템순·기본) | name(가나다순) | latest(최신순)
     let pickCounts = Object.create(null);   // item_id(String) -> picks (> 0)
     let pickedIds = Object.create(null);    // 이 브라우저에서 +1 한 상품 id (localStorage conbini_picked_v1)
@@ -4764,7 +5072,7 @@
     function normalizedNavState(st) {
       const s = (st && typeof st === "object") ? st : {};
       return {
-        screen: (s.screen === "omiyage" || s.screen === "phrase" || s.screen === "requests") ? s.screen : "shop",
+        screen: (s.screen === "omiyage" || s.screen === "phrase" || s.screen === "requests" || s.screen === "checklist") ? s.screen : "shop",
         kindTab: (s.kindTab === "new" || s.kindTab === "semi" || s.kindTab === "steady" || s.kindTab === "latest") ? s.kindTab : "전체",
         tab: (typeof s.tab === "string" && s.tab) ? s.tab : "전체",
         modal: s.modal ? String(s.modal) : null
@@ -4788,6 +5096,7 @@
           if (screen === "shop" || screen === "omiyage") render();
           else if (screen === "phrase") renderPhraseScreen();
           else if (screen === "requests") renderRequestsScreen();
+          else if (screen === "checklist") renderChecklistScreen();
           window.scrollTo({ top: 0, behavior: "auto" });
         }
 
@@ -4804,16 +5113,19 @@
       }
     });
 
-    // ---- 화면 전환: 상품 ⇄ 오미야게 ⇄ 일본어 회화 ⇄ 추가 요청 ----
+    // ---- 화면 전환: 상품 ⇄ 오미야게 ⇄ 일본어 회화 ⇄ 추가 요청 ⇄ 여행 준비 ----
     function setScreen(id, opts) {
-      screen = (id === "phrase" || id === "omiyage" || id === "requests") ? id : "shop";
+      screen = (id === "phrase" || id === "omiyage" || id === "requests" || id === "checklist") ? id : "shop";
       const phrase = screen === "phrase";
       const requests = screen === "requests";
+      const checklist = screen === "checklist";
       closeZoom();
       document.getElementById("app").classList.toggle("phrase-mode", phrase);
       document.body.classList.toggle("phrase-mode", phrase);
       document.getElementById("app").classList.toggle("requests-mode", requests);
       document.body.classList.toggle("requests-mode", requests);
+      document.getElementById("app").classList.toggle("checklist-mode", checklist);
+      document.body.classList.toggle("checklist-mode", checklist);
       document.querySelectorAll("#screenSwitch button").forEach(b => {
         b.classList.toggle("active", b.dataset.screen === screen);
       });
@@ -4821,10 +5133,11 @@
         shop: "🇯🇵 일본 편의점 쇼핑",
         omiyage: "✈️ 오미야게",
         phrase: "🗣️ 편의점 일본어 회화",
-        requests: "💬 추가 요청"
+        requests: "💬 추가 요청",
+        checklist: "✅ 여행 준비"
       };
       document.getElementById("titleText").textContent = titles[screen];
-      document.getElementById("totalCount").style.display = (phrase || requests) ? "none" : "";
+      document.getElementById("totalCount").style.display = (phrase || requests || checklist) ? "none" : "";
       if (phrase) {
         closeCart();
         closeRate();
@@ -4833,6 +5146,10 @@
         closeCart();
         closeRate();
         renderRequestsScreen();
+      } else if (checklist) {
+        closeCart();
+        closeRate();
+        renderChecklistScreen();
       } else {
         render();
       }
@@ -5003,6 +5320,154 @@
       });
       html += `<div class="phrase-foot">화면을 <b>오른쪽으로 밀면</b> 상품·오미야게 화면으로 돌아가요.</div></div>`;
       document.getElementById("phraseScreen").innerHTML = html;
+    }
+
+    // ---- ✅ 여행 준비 체크리스트 ----
+    // 체크 상태는 이 브라우저의 localStorage(conbini_checklist_v1)에 저장돼요.
+    const CHECKLIST_KEY = "conbini_checklist_v1";
+
+    // 제휴(파트너스) 링크 설정 — 발급받은 URL을 options 의 url 에 한 줄 넣으면 바로 활성화돼요.
+    // url 이 비어 있는 동안에는 화면에 '준비 중'으로 표시됩니다. (가짜 URL 넣지 마세요)
+    const CHECKLIST_AFFILIATE = {
+      esim: {
+        via: "세시간전",
+        options: [
+          { label: "유심사", url: "" },
+          { label: "올라플라이", url: "" },
+          { label: "KKday", url: "" }
+        ]
+      },
+      stay: {
+        via: "세시간전",
+        options: [
+          { label: "트립닷컴", url: "" },
+          { label: "아고다", url: "" }
+        ]
+      },
+      transit: {
+        via: "세시간전",
+        options: [
+          { label: "클룩", url: "" },
+          { label: "KKday", url: "" }
+        ]
+      }
+    };
+
+    const CHECKLIST_SECTIONS = [
+      { id: "before", emoji: "🧳", title: "출발 전", hint: "예약·준비", items: [
+        { id: "passport", text: "여권·유효기간 확인", note: "입국에 필요한 여권 유효기간이 남아 있는지 확인해요." },
+        { id: "vjw", text: "Visit Japan Web 등록", note: "입국심사·세관 신고 QR을 미리 등록해 두면 공항에서 빨라요.",
+          link: { label: "Visit Japan Web 바로가기", url: "https://www.vjw.digital.go.jp/" } },
+        { id: "adapter", text: "110V 돼지코·동전지갑 챙기기", note: "일본은 100V 2구 콘센트. 100엔 동전은 자판기·코인락커에 필요해요." },
+        { id: "esim", text: "일본 eSIM·유심 준비", note: "현지에서 쓸 데이터를 미리 준비해요.", slot: "esim" },
+        { id: "stay", text: "숙소 예약 확인", note: "예약 확인서·주소를 오프라인에서도 볼 수 있게 저장해 두세요.", slot: "stay" },
+        { id: "transit", text: "공항철도·교통패스·티켓", note: "공항에서 시내까지 이동과 교통패스·입장권을 챙겨요.", slot: "transit" },
+        { id: "insurance", text: "여행자보험·환전", optional: true, note: "선택 — 여행자보험과 엔화 환전(현금 조금 + 카드)을 준비해요." }
+      ] },
+      { id: "during", emoji: "🇯🇵", title: "현지에서", hint: "편의점 쇼핑", items: [
+        { id: "cart", text: "편의점 장바구니 채우기", note: "사고 싶은 신상·인기템을 🛒 로 담아 두면 매장에서 바로 찾아요.",
+          action: { label: "🛍️ 편의점템 보기", screen: "shop" } },
+        { id: "clerk", text: "점원 보여주기 카드 확인", note: "🗣️ 일본어 회화 탭에서 문장 카드를 누르면 큰 글씨로 바뀌어 점원에게 그대로 보여줄 수 있어요. 장바구니의 📋 복사로 상품 목록을 보여줘도 돼요.",
+          action: { label: "🗣️ 일본어 회화 보기", screen: "phrase" } }
+      ] },
+      { id: "after", emoji: "🌏", title: "귀국 전", hint: "반입·쇼핑", items: [
+        { id: "customs", text: "한국 반입 금지 체크", warn: "⚠️ 육가공품(소시지·햄·육포·베이컨 등)은 한국 반입 금지! 남은 것은 공항 오기 전에 다 먹거나 버려 주세요." },
+        { id: "donki", text: "돈키호테·면세 쇼핑 체크", optional: true, note: "선택 — 면세 한도와 쿠폰 사용 여부를 확인해요." }
+      ] }
+    ];
+
+    function allChecklistIds() {
+      const ids = [];
+      CHECKLIST_SECTIONS.forEach(sec => sec.items.forEach(it => ids.push(it.id)));
+      return ids;
+    }
+
+    function loadChecklist() {
+      const valid = new Set(allChecklistIds());
+      try {
+        const arr = JSON.parse(localStorage.getItem(CHECKLIST_KEY) || "[]");
+        return new Set((Array.isArray(arr) ? arr : []).map(String).filter(id => valid.has(id)));
+      } catch (e) { return new Set(); }
+    }
+
+    function saveChecklist() {
+      try { localStorage.setItem(CHECKLIST_KEY, JSON.stringify(Array.from(checklistDone))); } catch (e) {}
+    }
+
+    let checklistDone = loadChecklist();
+
+    function toggleChecklist(id) {
+      if (!allChecklistIds().includes(id)) return;
+      if (checklistDone.has(id)) checklistDone.delete(id); else checklistDone.add(id);
+      saveChecklist();
+      updateChecklistUI();
+    }
+
+    function checklistExtraHtml(it) {
+      let h = "";
+      if (it.link) {
+        h += `<a class="cl-link" href="${it.link.url}" target="_blank" rel="noopener">🔗 ${it.link.label}</a>`;
+      }
+      if (it.slot) {
+        const slot = CHECKLIST_AFFILIATE[it.slot];
+        if (slot) {
+          h += `<span class="cl-slot-via">제휴 슬롯 · ${slot.via} 경유</span>`;
+          slot.options.forEach(op => {
+            if (op.url) h += `<a class="cl-aff-chip on" href="${op.url}" target="_blank" rel="sponsored noopener">${op.label} ↗</a>`;
+            else h += `<span class="cl-aff-chip">${op.label}<i>준비 중</i></span>`;
+          });
+        }
+      }
+      if (it.action) {
+        h += `<button class="cl-action" type="button" onclick="setScreen('${it.action.screen}')">${it.action.label}</button>`;
+      }
+      if (it.warn) h += `<div class="cl-warn">${it.warn}</div>`;
+      return h ? `<div class="cl-extra">${h}</div>` : "";
+    }
+
+    function updateChecklistUI() {
+      const wrap = document.getElementById("checklistScreen");
+      if (!wrap) return;
+      wrap.querySelectorAll("[data-cl-item]").forEach(el => {
+        const on = checklistDone.has(el.dataset.clItem);
+        el.classList.toggle("done", on);
+        const tap = el.querySelector(".cl-tap");
+        if (tap) tap.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      const ids = allChecklistIds();
+      const n = ids.filter(id => checklistDone.has(id)).length;
+      const cnt = document.getElementById("clCount");
+      if (cnt) cnt.textContent = `${n} / ${ids.length} 완료`;
+      const fill = document.getElementById("clBarFill");
+      if (fill) fill.style.width = (ids.length ? Math.round((n / ids.length) * 100) : 0) + "%";
+    }
+
+    function renderChecklistScreen() {
+      const wrap = document.getElementById("checklistScreen");
+      let html = `<div class="cl-screen">
+        <div class="cl-progress">
+          <div class="cl-prog-top"><span>✈️ 여행 준비 체크리스트</span><span class="cl-prog-count" id="clCount"></span></div>
+          <div class="cl-prog-bar"><span id="clBarFill"></span></div>
+        </div>
+        <div class="cl-intro">출발 전 → 현지 → 귀국 전 순서로 챙겨 보세요. 체크한 내용은 이 브라우저에 저장돼요.</div>`;
+      CHECKLIST_SECTIONS.forEach(sec => {
+        html += `<section class="cl-section">
+          <div class="cl-sec-head"><span class="cl-sec-emoji">${sec.emoji}</span>${sec.title}<span class="cl-sec-hint">${sec.hint}</span></div>`;
+        sec.items.forEach(it => {
+          html += `<div class="cl-item" data-cl-item="${it.id}">
+            <button class="cl-tap" type="button" onclick="toggleChecklist('${it.id}')" aria-pressed="false">
+              <span class="cl-check" aria-hidden="true">✓</span>
+              <span class="cl-texts"><span class="cl-text">${it.text}${it.optional ? '<span class="cl-opt">선택</span>' : ''}</span>${it.note ? `<span class="cl-note">${it.note}</span>` : ''}</span>
+            </button>${checklistExtraHtml(it)}
+          </div>`;
+        });
+        html += `</section>`;
+      });
+      html += `<div class="cl-disclosure"><b>대가성 표기</b> · 이 페이지의 일부 링크는 제휴(파트너스) 링크이며, 링크를 통해 예약·구매 시 일정액의 수수료를 제공받습니다.<span class="cl-aff-note">제휴 링크는 현재 준비 중이며, 발급되는 대로 이 화면에서 바로 열려요.</span></div>
+        <div class="cl-foot">화면을 <b>옆으로 밀면</b> 다른 탭으로 넘어가요.</div>
+      </div>`;
+      wrap.innerHTML = html;
+      updateChecklistUI();
     }
 
     // ---- 점원에게 크게 보여주기 ----
@@ -6348,7 +6813,7 @@
       // 가로 스크롤 영역·폼·모달 위에서는 화면을 넘기지 않는다
       if (e.target.closest && e.target.closest(".subtabs, .subtab, .store-tabs, .filter-bar, .region-bar, .chip-btn, .fchip, .rchip, .tab, .sheet, .zoom-pop, .rate-pop, .detail, .sp-viewport, input, select")) return;
       if (dt > 700 || Math.abs(dx) < 70 || Math.abs(dy) > 60) return;
-      const order = ["shop", "omiyage", "phrase", "requests"];
+      const order = ["shop", "omiyage", "phrase", "requests", "checklist"];
       const idx = order.indexOf(screen);
       if (dx < 0 && idx < order.length - 1) setScreen(order[idx + 1]);
       else if (dx > 0 && idx > 0) setScreen(order[idx - 1]);
