@@ -602,7 +602,9 @@
       height: 100%;
       object-fit: contain;
     }
-    /* 3열 카드: 사진 위 색 배지 대신 제품명 아래 한 줄 회색 메타 텍스트 */
+    /* 3열 카드: 사진 위 색 배지 대신 제품명 아래 회색 메타 텍스트
+       — 배지 + 한정·재출시 같은 조건 라벨을 '·'로 이어 표시. 색칩 없이 이 회색(#98a1ab) 일반 텍스트만 쓴다.
+       한 줄에 다 안 들어가면 '라벨 ·' 토큰 단위로 자연 줄바꿈(라벨이 말줄임으로 숨지 않게) */
     .card-meta {
       margin-top: 2px;
       min-height: 12px;
@@ -611,9 +613,25 @@
       letter-spacing: -0.2px;
       line-height: 1.25;
       color: #98a1ab;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    /* 카드 메타 토큰: '라벨 ·' 단위로 묶어 줄바꿈이 '·' 앞에서 끊기지 않게 한다 */
+    .card-meta .mtok {
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    }
+    /* 리스트 뷰·상세 모달의 조건 라벨 — 색칩 없이 카드 메타와 같은 회색 일반 텍스트 */
+    .meta-labels {
+      color: #98a1ab;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: -0.2px;
+      line-height: 1.25;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .row-info .row-badges .meta-labels {
+      align-self: center;
     }
     /* 🛒 인기(전 방문자 장바구니 담김) 횟수 — picks > 0 인 상품만 작게 표시 */
     .pick-count {
@@ -3022,7 +3040,7 @@
     // 최상단 '✈️ 오미야게' 화면 전용 가게 정보 (편의점 매대 상품이 아닌 공항·백화점·지역 명물)
     const OMIYAGE_STORE = { id: "OMIYAGE", label: "지역·공항 오미야게", logo: null, tabText: "✈️ 오미야게", headerText: "✈️ 지역·공항 오미야게" };
 
-    // 233종 카탈로그 (2026-12-28 1차 정리: 신상템 정리로 45종 삭제·278→233, 세후 가격) — 12/15 정기 발매 16종 + 12/20 추가 11종 + 12/21 추가 12종 + 12/22 추가 15종 + 12/23 혼술 안주 18종 + 12/23 테마 4분류 신규 29종 + 12/25 신규 6종 + 12/26 신규 12종 + 12/27 식사·안주 15종 (+ 별도 오미야게 41종)
+    // 244종 카탈로그 (2026-12-29 꿀고굼(@kkulgogum2) 님 요청 12/29(화) 공식 신상 11종 추가: 233→244, 세후 가격) — 12/15 정기 발매 16종 + 12/20 추가 11종 + 12/21 추가 12종 + 12/22 추가 15종 + 12/23 혼술 안주 18종 + 12/23 테마 4분류 신규 29종 + 12/25 신규 6종 + 12/26 신규 12종 + 12/27 식사·안주 15종 + 12/29 공식 신상 11종 (+ 별도 오미야게)
     const CATALOG = [
       /* ── LAWSON 18 ── */
       { id: "1", addedDate: "2026-12-01", name: "가라아게쿤", store: "LAWSON", img: "images/karaagekun.png", price: 288, tag: "판매량·인기 1위", honsul: true,
@@ -3795,7 +3813,47 @@
         keys: ["니쿠도후", "두부조림", "肉豆腐", "お肉たっぷり肉豆腐"] },
       { id: "320", addedDate: "2026-12-27", name: "단백질 14.1g 치즈 치킨롤 타코스맛", store: "FamilyMart", img: "images/famima-taco-cheese-chicken-roll.png", price: 320, tag: "신상·콜라보", honsul: true,
         desc: "닭다리살로 치즈를 말아 스파이시한 타코스 시즈닝을 입힌 치킨롤. 단백질 14.1g · 297엔(세전)·320엔(세금 포함), 12/22 발매, 전국 9권역",
-        keys: ["치즈 치킨롤", "타코스 치킨롤", "チキンロール", "タコス味", "たんぱく質14.1g"] }
+        keys: ["치즈 치킨롤", "타코스 치킨롤", "チキンロール", "タコス味", "たんぱく質14.1g"] },
+
+      /* ── 2026-12-29 추가: 꿀고굼(@kkulgogum2) 님 요청 12/29(화) 공식 신상 11종 — 3사 공식 상품 페이지·보도자료 기준 (편의점 244종) ── */
+      /* ── LAWSON 4종 ── */
+      { id: "321", addedDate: "2026-12-29", name: "고디바 감수 초코바나나만", store: "LAWSON", img: "images/lawson-godiva-chocobanana-man.png", price: 298, tag: "신상·콜라보",
+        desc: "고디바 100주년 콜라보 중화만. 코코아 생지에 카카오 향 가득한 진한 초콜릿 필링과 바나나 필링을 채웠어요 · 247kcal·단백질 5.2g · 298엔 · 12/29 발매, 전국(로손스토어100 제외) · 고디바와 함께 만든 중화만은 이번이 처음",
+        keys: ["ゴディバ監修 チョコバナナまん", "チョコバナナまん", "초코바나나만", "고디바", "ゴディバ"] },
+      { id: "322", addedDate: "2026-12-29", name: "컴퍼스박스 오처드하우스 하이볼 하베스트 블러시", store: "LAWSON", img: "images/lawson-compassbox-orchard-highball.png", price: 660, tag: "신상·콜라보", honsul: true, labels: ["로손한정", "기간한정", "겨울한정"],
+        desc: "올 5월 로손 한정으로 화제였던 오처드하우스 하이볼의 겨울 한정 캔. 알코올 9.0%·350ml · 660엔 · 12/29 발매, 로손 한정·기간한정",
+        keys: ["コンパスボックス オーチャードハウスハイボール ハーベストブラッシュ", "コンパスボックス", "オーチャードハウスハイボール", "ハーベストブラッシュ", "컴퍼스박스", "오처드하우스 하이볼"] },
+      { id: "323", addedDate: "2026-12-29", name: "쫀득 홍 도미빵 딸기크림", store: "LAWSON", img: "images/lawson-benii-taiyaki-ichigo-cream.png", price: 200, tag: "신상·콜라보",
+        desc: "딸기맛 크림을 넣은 쫀득한 식감의 홍 도미빵. 연말연시 선물 같은 붉은 빛 · 189kcal · 200엔 · 12/29 발매, 전국(내추럴로손 제외)",
+        keys: ["もっちりとした紅いたい焼き いちごクリーム", "紅いたい焼き", "いちごクリーム", "홍 도미빵", "도미빵"] },
+      { id: "324", addedDate: "2026-12-29", name: "바스크풍 치즈케이크 2개입", store: "LAWSON", img: "images/lawson-basque-cheesecake-2ko.png", price: 495, tag: "신상·콜라보",
+        desc: "바스크풍 치즈케이크에 휘핑크림을 올린 2개입. 1개 274kcal · 495엔 · 12/29 발매, 전국(오키나와 제외)",
+        keys: ["バスク風チーズケーキ 2個入", "バスク風チーズケーキ", "바스크풍 치즈케이크", "바스크 치즈케이크"] },
+
+      /* ── 7-ELEVEN 4종: 이치고노히(딸기의 날) 1탄 + 12/30 출시 다이후쿠 ── */
+      { id: "325", addedDate: "2026-12-29", name: "럭셔리 딸기 밀크 스무디", store: "7-ELEVEN", img: "images/seven-itogashii-ichigo-milk-smoothie.png", price: 420, tag: "신상·콜라보",
+        desc: "세븐카페 스무디. 현행 스트로베리밀크보다 딸기 과육을 20% 증량하고 아마오우 퓨레·생크림·우유로 만든 아이스큐브를 넣었어요 · 389엔(세전)·420.12엔(세금 포함) · 12/29~ 순차, 전국(일부 점포 제외) · '이치고노히' 1탄",
+        keys: ["贅沢いちご ミルクスムージー", "贅沢いちごミルクスムージー", "いちごミルクスムージー", "딸기 밀크 스무디", "스무디"] },
+      { id: "326", addedDate: "2026-12-29", name: "7P 마치 완숙 딸기", store: "7-ELEVEN", img: "images/seven-kanjuku-ichigo.png", price: 205, tag: "신상·콜라보", labels: ["겨울한정", "재출시"],
+        desc: "겨울 한정 3층 아이스바. 작년 제품보다 딸기 과육을 증량해 한층 진한 과육감 · 97kcal · 190엔(세전)·205.20엔(세금 포함) · 12/29~ 순차, 전국",
+        keys: ["７プレミアム まるで甘熟いちご", "まるで甘熟いちご", "완숙 딸기", "甘熟いちご"] },
+      { id: "327", addedDate: "2026-12-29", name: "7P 감자 치즈 모찌", store: "7-ELEVEN", img: "images/seven-jaga-cheese-mocchi.png", price: 170, tag: "신상·콜라보",
+        desc: "포테이토플레이크를 넣은 쫀득한 반죽에 감자 필링과 치즈 필링을 채워 구운 빵 · 273kcal · 158엔(세전)·170.64엔(세금 포함) · 12/29~ 순차, 홋카이도·오키나와 제외",
+        keys: ["７Ｐじゃがチーズもっち", "じゃがチーズもっち", "감자 치즈 모찌", "ポテトチーズパン"] },
+      { id: "328", addedDate: "2026-12-29", name: "앙버터 크림 다이후쿠", store: "7-ELEVEN", img: "images/seven-anko-butter-cream-daifuku.png", price: 205, tag: "신상·콜라보",
+        desc: "부드러운 찹쌀 생지에 단팥과 짭짤한 버터풍 크림을 넣은 다이후쿠 · 223kcal · 190엔(세전)·205.20엔(세금 포함) · 12/30(수) 이후 순차 발매(관동 등, 지역별 12/29~31), 홋카이도·도호쿠·간토·고신에쓰·호쿠리쿠·도카이·간사이·규슈 판매(주고쿠·시코쿠·오키나와 미취급)",
+        keys: ["あんバタークリーム大福", "あんバター", "앙버터 크림 다이후쿠", "앙버터 다이후쿠"] },
+
+      /* ── FamilyMart 3종 ── */
+      { id: "329", addedDate: "2026-12-29", name: "타베루 보쿠조 파르페 쿠키&크림", store: "FamilyMart", img: "images/famima-taberu-bokujo-parfait-cookie-cream.png", price: 480, tag: "신상·콜라보", labels: ["패미마한정", "수량한정", "재출시"],
+        desc: "패밀리마트 한정·수량한정. 2023년 이후 4번째 재출시, 올해는 쿠키를 증량하고 뚜껑 디자인도 새로워졌어요. 밀크+쿠키&크림 2가지 아이스에 코코아 쿠키를 겹친 파르페 · 445엔(세전)·480엔(세금 포함) · 12/29 발매, 전국",
+        keys: ["たべる牧場パフェ クッキー＆クリーム", "たべる牧場パフェ", "クッキー＆クリーム", "타베루 보쿠조 파르페", "목장 파르페"] },
+      { id: "330", addedDate: "2026-12-29", name: "검은 수염 해적 게임 구미", store: "FamilyMart", img: "images/famima-kurohige-kiki-ippatsu-gummy.png", price: 225, tag: "신상·콜라보", labels: ["선행출시", "수량한정"],
+        desc: "다카라토미 '검은 수염 위기일발' 게임을 구미로. 통에서 튀어나오는 검은 수염과 검 모양 구미, 콜라·소다·멜론소다·레몬소다 4가지 맛 · 209엔(세전)·225엔(세금 포함) · 12/29부터 전국 패밀리마트 선행출시·수량한정, 없어지면 종료",
+        keys: ["黒ひげ危機一発グミ", "黒ひげ危機一発", "검은 수염 위기일발", "검은 수염 구미", "흑염 구미"] },
+      { id: "331", addedDate: "2026-12-29", name: "모치마로 구미 베리베리 믹스", store: "FamilyMart", img: "images/famima-kurito-mochimaro-gummy-berry-mix.png", price: 224, tag: "신상·콜라보", labels: ["패미마한정", "수량한정"],
+        desc: "폭신쫀득한 모치마로 구미 3탄. 요거트·블루베리·스트로베리 3가지 맛 · 208엔(세전)·224엔(세금 포함) · 12/29 발매, 패밀리마트 한정·수량한정, 홋카이도·간토·도카이·간사이·규슈·오키나와 판매(도호쿠·호쿠리쿠·주고쿠·시코쿠 미취급)",
+        keys: ["クリート もちまろグミベリーベリーミックス", "もちまろグミ", "ベリーベリーミックス", "모치마로 구미", "베리베리 믹스"] }
     ].map(p => Object.assign({}, p));
 
     // 최상단 '✈️ 오미야게' 화면 전용 카탈로그 — 공항·백화점·지역 명물 41종 (편의점 매대 상품 아님)
@@ -4000,6 +4058,7 @@
       return ALL_CATALOG.map(p => ({
         id: p.id, name: p.name, store: p.store, region: p.region || null, img: p.img,
         price: p.price, tag: p.tag, honsul: !!p.honsul, recovery: !!p.recovery, morning: !!p.morning, carryon: !!p.carryon, protein: !!p.protein,
+        labels: Array.isArray(p.labels) ? p.labels.slice() : [],
         desc: p.desc, addedDate: p.addedDate || null,
         qty: 0, purchased: false
       }));
@@ -4016,6 +4075,7 @@
         if (hit.morning) item.morning = true;
         if (hit.carryon) item.carryon = true;
         if (hit.protein) item.protein = true;
+        if (Array.isArray(hit.labels) && hit.labels.length) item.labels = hit.labels.slice();
         if (!item.desc) item.desc = hit.desc;
         if (!item.img) item.img = hit.img;
         if (!item.region) item.region = hit.region || null;
@@ -4069,6 +4129,7 @@
           morning: typeof o.morning === "boolean" ? o.morning : !!(c && c.morning),
           carryon: typeof o.carryon === "boolean" ? o.carryon : !!(c && c.carryon),
           protein: typeof o.protein === "boolean" ? o.protein : !!(c && c.protein),
+          labels: Array.isArray(o.labels) ? o.labels.slice() : (c && Array.isArray(c.labels) ? c.labels.slice() : []),
           desc: typeof o.desc === "string" ? o.desc : (c ? c.desc : ""),
           addedDate: o.addedDate || (c ? (c.addedDate || null) : null),
           qty: typeof o.qty === "number" ? o.qty : 0,
@@ -4095,6 +4156,7 @@
           hit.morning = !!p.morning;
           hit.carryon = !!p.carryon;
           hit.protein = !!p.protein;
+          hit.labels = Array.isArray(p.labels) ? p.labels.slice() : [];
           hit.desc = p.desc;
           hit.price = p.price;
           if (p.addedDate) hit.addedDate = p.addedDate;
@@ -4111,6 +4173,7 @@
           out.push({
             id: p.id, name: p.name, store: p.store, region: p.region || null, img: p.img,
             price: p.price, tag: p.tag, honsul: !!p.honsul, recovery: !!p.recovery, morning: !!p.morning, carryon: !!p.carryon, protein: !!p.protein,
+            labels: Array.isArray(p.labels) ? p.labels.slice() : [],
             desc: p.desc, addedDate: p.addedDate || null,
             qty: 0, purchased: false
           });
@@ -4606,7 +4669,7 @@
         i.store !== OMIYAGE_STORE.id &&
         matchesKind(i, kindTab) &&
         (tab === "전체" || i.store === tab) &&
-        (!q || norm(i.name).includes(q) || norm(i.desc).includes(q) || norm(i.tag).includes(q) || norm(badgeName(i.tag)).includes(q) || FLAG_BADGES.some(f => i[f.key] && norm(f.name).includes(q)))
+        (!q || norm(i.name).includes(q) || norm(i.desc).includes(q) || norm(i.tag).includes(q) || norm(badgeName(i.tag)).includes(q) || FLAG_BADGES.some(f => i[f.key] && norm(f.name).includes(q)) || norm(labelSearchText(i)).includes(q))
       );
       bar.querySelectorAll(".fchip").forEach(chip => {
         const t = chip.dataset.tag || "";
@@ -4967,7 +5030,21 @@
       return `<span class="badge ${badgeCls(name)}">${name}</span>`;
     }
 
+    // 조건 라벨(재출시·수량한정·선행출시·로손한정·패미마한정·기간한정·겨울한정 …) — 색칩 없이 회색 일반 텍스트로만 표시한다
+    // (기존 .card-meta와 같은 #98a1ab 회색 텍스트로 통일 — 미리보기 82359c9 규칙)
+    function labelList(item) {
+      return (item && Array.isArray(item.labels)) ? item.labels : [];
+    }
+    function labelSearchText(item) {
+      return labelList(item).join(" ");
+    }
+    function labelTextHtml(item) {
+      const list = labelList(item);
+      return list.length ? `<span class="meta-labels">${list.join(" · ")}</span>` : "";
+    }
+
     // 상품 배지 목록: 기본 배지(tag) + 테마 멀티 배지(혼술템·체력회복템·조식·모닝템·귀국 캐리어템·저당·단백질템)
+    // (조건 라벨은 색 배지가 아니라 위 labelTextHtml의 회색 메타 텍스트로 따로 붙인다)
     function badgeHtmls(item) {
       const parts = [];
       const main = badgeHtml(item.tag);
@@ -4989,12 +5066,23 @@
       "저당·단백질템": "단백질",
       "오미야게 추천템": "오미야게"
     };
-    function badgeMetaText(item) {
+    // 카드 메타 텍스트 토큰: 기본 배지·테마 배지(짧은 이름) + 조건 라벨
+    function metaTokens(item) {
       const names = [];
       const main = badgeName(item.tag);
-      if (main) names.push(main);
-      for (const f of FLAG_BADGES) if (item[f.key]) names.push(f.name);
-      return names.map(n => BADGE_SHORT[n] || n).join(" · ");
+      if (main) names.push(BADGE_SHORT[main] || main);
+      for (const f of FLAG_BADGES) if (item[f.key]) names.push(BADGE_SHORT[f.name] || f.name);
+      return names.concat(labelList(item));
+    }
+    function badgeMetaText(item) {
+      return metaTokens(item).join(" · ");
+    }
+    // 카드용 메타 HTML — '토큰 ·' 단위로 묶어 줄바꿈이 '·' 앞에서 끊기지 않게 한 회색 일반 텍스트
+    function cardMetaInnerHtml(item, pickHtml) {
+      const toks = metaTokens(item).map(t => `<span class="mtok">${t}</span>`);
+      if (pickHtml) toks.push(pickHtml);
+      if (!toks.length) return "";
+      return toks.map((t, i) => `<span class="mtok">${t}${i < toks.length - 1 ? " ·" : ""}</span>`).join(" ");
     }
 
     function regionBadgeHtml(item) {
@@ -5082,9 +5170,9 @@
       const added = item.qty > 0;
       const label = added ? (item.qty > 1 ? item.qty : "✓") : "+";
       const pick = pickCountHtml(item);
-      const metaText = screen === "shop" ? badgeMetaText(item) : "";
+      const metaInner = screen === "shop" ? cardMetaInnerHtml(item, pick) : "";
       const metaLine = screen === "shop"
-        ? `<div class="card-meta">${metaText}${metaText && pick ? " · " : ""}${pick}</div>`
+        ? `<div class="card-meta">${metaInner}</div>`
         : "";
       return `
         <div class="card ${item.purchased ? "purchased" : ""}" onclick="cardClick(event, '${item.id}')">
@@ -5104,7 +5192,7 @@
 
     function listRow(item) {
       const added = item.qty > 0;
-      const badges = screen === "shop" ? badgeHtmls(item).join("") : "";
+      const badges = screen === "shop" ? badgeHtmls(item).join("") + labelTextHtml(item) : "";
       const pick = pickCountHtml(item);
       return `
         <div class="row ${item.purchased ? "purchased" : ""}" onclick="cardClick(event, '${item.id}')">
@@ -5143,7 +5231,7 @@
       if (q) {
         visible = visible.filter(i =>
           norm(i.name).includes(q) || norm(i.desc).includes(q) || norm(i.tag).includes(q) ||
-          norm(badgeName(i.tag)).includes(q) || FLAG_BADGES.some(f => i[f.key] && norm(f.name).includes(q)) || norm(regionLabel(i.region)).includes(q));
+          norm(badgeName(i.tag)).includes(q) || FLAG_BADGES.some(f => i[f.key] && norm(f.name).includes(q)) || norm(labelSearchText(i)).includes(q) || norm(regionLabel(i.region)).includes(q));
       }
 
       const purchasedCount = pool.filter(i => i.purchased).length;
@@ -5944,7 +6032,7 @@
       const addLabel = item.qty > 0 ? "🛒 한 개 더 담기" : "🛒 장바구니 담기";
       document.getElementById("detailBody").innerHTML = `
         <div class="detail-photo" onclick="detailPickImage(event)">${img}</div>
-        <div class="detail-metaline"><span class="detail-store">${storeName}</span>${badgeHtmls(item).join("")}</div>
+        <div class="detail-metaline"><span class="detail-store">${storeName}</span>${badgeHtmls(item).join("")}${labelTextHtml(item)}</div>
         <div class="detail-name">${item.name}</div>
         <div class="detail-price"><b>${item.price ? yen(item.price) : "가격 미정"}</b>${won}</div>
         ${item.desc ? `<div class="detail-desc">${item.desc}</div>` : ""}
