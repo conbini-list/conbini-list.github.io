@@ -615,6 +615,42 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    /* 🛒 인기(전 방문자 장바구니 담김) 횟수 — picks > 0 인 상품만 작게 표시 */
+    .pick-count {
+      font-weight: 800;
+      color: #e64980;
+      white-space: nowrap;
+    }
+    .card-meta .pick-count {
+      letter-spacing: -0.1px;
+    }
+    .row-badges .pick-count,
+    .row-region .pick-count {
+      font-size: 9.5px;
+    }
+    .row-region .pick-count {
+      margin-left: 4px;
+    }
+    /* 오미야게 카드(메타 줄 없음)는 사진 오른쪽 아래에 작은 알약으로 얹는다 */
+    .pick-chip {
+      position: absolute;
+      right: 4px;
+      bottom: 4px;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid #ffd6e3;
+      color: #e64980;
+      font-size: 8.5px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.2px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      pointer-events: none;
+    }
     .card-name {
       margin-top: 7px;
       font-size: 10.8px;
@@ -2833,7 +2869,7 @@
         </div>
         <div class="controls">
           <button class="chip-btn view-btn" id="viewBtn" onclick="toggleView()">☰ 메뉴판</button>
-          <button class="chip-btn active" id="sortBtn" onclick="toggleSort()">가나다순</button>
+          <button class="chip-btn active" id="sortBtn" onclick="toggleSort()" aria-label="정렬 방식 바꾸기 — 지금 인기템순" title="정렬: 인기템순 → 가나다순 → 최신순">인기템순</button>
           <button class="chip-btn" id="editBtn" onclick="toggleEdit()">편집</button>
         </div>
       </div>
@@ -2961,6 +2997,19 @@
     const STORAGE_KEY = "conbini_items_v4";
     const LEGACY_KEYS = ["conbini_items_v3", "conbini_items_v2", "conbini_items_v1"];
     const DELETED_KEY = "conbini_deleted_v1";   // 사용자가 지운 카탈로그 id (되살아나지 않게)
+
+    // ---- 🛒 전 방문자 인기 카운터 (Supabase · 공개 publishable key + RLS) ----
+    // 무거운 SDK 없이 순수 fetch만 쓴다. 네트워크 실패·광고차단이어도 목록·정렬은 그대로 동작(조용히 폴백).
+    const SB_URL = "https://swtlavmecjjypfrfbmcw.supabase.co";
+    const SB_PUBLISHABLE_KEY = "sb_publishable_6SX_4UWK76RqHExYKVkYQA_N5QMLugb";
+    const PICK_TABLE_URL = SB_URL + "/rest/v1/item_popularity?select=item_id,picks";
+    const PICK_RPC_URL = SB_URL + "/rest/v1/rpc/increment_item_pick";
+    const PICKED_KEY = "conbini_picked_v1";   // 이 브라우저에서 +1 한 상품 id 목록(도배 방지용)
+    const SORT_MODES = [
+      { id: "popular", label: "인기템순" },
+      { id: "name", label: "가나다순" },
+      { id: "latest", label: "최신순" }
+    ];
 
     // 상품 화면의 편의점 탭 — 지역·공항 오미야게(OMIYAGE)는 별도 화면으로 빠졌다
     const STORES = [
@@ -3918,7 +3967,9 @@
     let regionTab = "all";     // all | kanto | kansai | kyushu | hokkaido | chubu | other (오미야게 지역 필터)
     let kindTab = "전체";      // 전체 | new(신상템) | semi(준스테디) | steady(스테디템) | latest(최신 업데이트)
     let screen = "shop";      // shop | omiyage | phrase | requests
-    let sortByName = true;
+    let sortMode = "popular";  // popular(인기템순·기본) | name(가나다순) | latest(최신순)
+    let pickCounts = Object.create(null);   // item_id(String) -> picks (> 0)
+    let pickedIds = Object.create(null);    // 이 브라우저에서 +1 한 상품 id (localStorage conbini_picked_v1)
     let editMode = false;
     let query = "";
     let filterOpen = false;    // 배지 필터 칩바 펼침 여부(기본 접힘 — 카드가 더 많이 보이게)
@@ -4958,7 +5009,7 @@
       return `<div class="store-header">${logoHtml}<span class="store-count">${list.length}</span></div>`;
     }
 
-    function thumbHtml(item, cls) {
+    function thumbHtml(item, cls, extra) {
       const img = item.img
         ? `<img src="${item.img}" alt="${item.name}" loading="lazy" />`
         : `<div class="no-img"><span class="cam">📷</span><span>사진 넣기</span></div>`;
@@ -4966,8 +5017,51 @@
         <div class="${cls}" onclick="handleThumbClick(event, '${item.id}')">
           ${item.qty > 0 ? `<span class="qty-chip">${item.qty}</span>` : ""}
           ${img}
+          ${extra || ""}
           <span class="check-toggle ${item.purchased ? "on" : ""}" onclick="buyToggle(event, '${item.id}')" role="button" tabindex="0" aria-label="${item.name} 구매 완료 체크">✓</span>
         </div>`;
+    }
+
+    // 🛒 장바구니 담김 횟수 배지 — picks > 0 인 상품만 (0이면 아무것도 안 띄워 첫 화면이 깔끔하게)
+    function pickCountHtml(item) {
+      const n = pickCountOf(item);
+      if (!n) return "";
+      return `<span class="pick-count" data-pick-id="${item.id}">🛒 ${n}</span>`;
+    }
+    function pickChipHtml(item) {
+      const n = pickCountOf(item);
+      if (!n) return "";
+      return `<span class="pick-chip" data-pick-id="${item.id}">🛒 ${n}</span>`;
+    }
+
+    // ---- 정렬: 인기템순(기본) → 가나다순 → 최신순 ----
+    function pickCountOf(item) {
+      const n = Number(pickCounts[String(item && item.id)]);
+      return Number.isFinite(n) && n > 0 ? n : 0;
+    }
+    function addedTimeOf(item) {
+      const t = item && item.addedDate ? Date.parse(item.addedDate) : NaN;
+      return Number.isFinite(t) ? t : 0;
+    }
+    function sortList(list) {
+      const arr = list.slice();
+      const byName = (a, b) => a.name.localeCompare(b.name, "ko");
+      if (sortMode === "name") return arr.sort(byName);
+      if (sortMode === "latest") return arr.sort((a, b) => (addedTimeOf(b) - addedTimeOf(a)) || byName(a, b));
+      // 인기템순: picks 내림차순 → 동점(초기 0개 구간 포함)은 addedDate 최신순 → name 가나다순
+      return arr.sort((a, b) => (pickCountOf(b) - pickCountOf(a)) || (addedTimeOf(b) - addedTimeOf(a)) || byName(a, b));
+    }
+    function sortLabel() {
+      const m = SORT_MODES.find(x => x.id === sortMode) || SORT_MODES[0];
+      return m.label;
+    }
+    function applySortButton() {
+      const btn = document.getElementById("sortBtn");
+      if (!btn) return;
+      btn.textContent = sortLabel();
+      btn.classList.toggle("active", true);
+      btn.setAttribute("aria-label", `정렬 방식 바꾸기 — 지금 ${sortLabel()} (누르면 다음 정렬로)`);
+      btn.setAttribute("title", "정렬: 인기템순 → 가나다순 → 최신순");
     }
 
     function moveSelect(item) {
@@ -4987,13 +5081,18 @@
     function gridCard(item) {
       const added = item.qty > 0;
       const label = added ? (item.qty > 1 ? item.qty : "✓") : "+";
+      const pick = pickCountHtml(item);
+      const metaText = screen === "shop" ? badgeMetaText(item) : "";
+      const metaLine = screen === "shop"
+        ? `<div class="card-meta">${metaText}${metaText && pick ? " · " : ""}${pick}</div>`
+        : "";
       return `
         <div class="card ${item.purchased ? "purchased" : ""}" onclick="cardClick(event, '${item.id}')">
           <button class="del-btn" onclick="deleteItem(event, '${item.id}')" aria-label="삭제">×</button>
           ${screen === "omiyage" ? regionBadgeHtml(item) : ""}
-          ${thumbHtml(item, "thumb")}
+          ${thumbHtml(item, "thumb", screen === "omiyage" ? pickChipHtml(item) : "")}
           <div class="card-name">${item.name}</div>
-          ${screen === "shop" ? `<div class="card-meta">${badgeMetaText(item)}</div>` : ""}
+          ${metaLine}
           <div class="card-bottom">
             <div class="price">${item.price ? yen(item.price) : "가격 미정"}${wonSubHtml(item.price)}</div>
             <button class="add-circle ${added ? "added" : ""}" onclick="event.stopPropagation(); addToCart('${item.id}')"
@@ -5006,13 +5105,14 @@
     function listRow(item) {
       const added = item.qty > 0;
       const badges = screen === "shop" ? badgeHtmls(item).join("") : "";
+      const pick = pickCountHtml(item);
       return `
         <div class="row ${item.purchased ? "purchased" : ""}" onclick="cardClick(event, '${item.id}')">
           <button class="del-btn" onclick="deleteItem(event, '${item.id}')" aria-label="삭제">×</button>
           ${thumbHtml(item, "row-thumb")}
           <div class="row-info">
             <div class="row-name">${item.name}</div>
-            ${screen === "omiyage" ? `<div class="row-region">${regionBadgeHtml(item)}</div>` : (badges ? `<div class="row-badges">${badges}</div>` : "")}
+            ${screen === "omiyage" ? `<div class="row-region">${regionBadgeHtml(item)}${pick}</div>` : ((badges || pick) ? `<div class="row-badges">${badges}${pick}</div>` : "")}
             ${item.desc ? `<div class="row-desc">${item.desc}</div>` : ""}
             <div class="row-bottom">
               <div class="price">${item.price ? yen(item.price) : "가격 미정"}${wonSubHtml(item.price)}</div>
@@ -5074,7 +5174,7 @@
         for (const reg of regions) {
           let list = visible.filter(i => omiRegion(i).id === reg.id);
           if (!list.length) continue;
-          if (sortByName) list = [...list].sort((a, b) => a.name.localeCompare(b.name, "ko"));
+          list = sortList(list);
           html += `<section class="store-section region-section">
             <div class="region-head rh-${reg.id}">
               <span class="rh-emoji">${reg.emoji}</span>
@@ -5097,7 +5197,7 @@
         for (const store of STORES) {
           let list = visible.filter(i => i.store === store.id);
           if (!list.length) continue;
-          if (sortByName) list = [...list].sort((a, b) => a.name.localeCompare(b.name, "ko"));
+          list = sortList(list);
           html += `<section class="store-section">${storeHeader(store, list)}${
             view === "grid"
               ? `<div class="grid3">${list.map(gridCard).join("")}</div>`
@@ -5595,6 +5695,105 @@
       }
     }
 
+    // ---- 🛒 전 방문자 인기 카운터 (Supabase) ----
+    // - 익명 집계: 브라우저(localStorage conbini_picked_v1)당 상품 1회만 +1
+    // - 장바구니 qty 0→1 일 때만 +1 (1→2 같은 수량 증가는 호출 X)
+    // - qty→0 / 장바구니에서 빼기 / 전체 비우기 → -1 (5초 되돌리기로 다시 담으면 +1)
+    // - 실패(오프라인·광고차단)는 조용히 무시 — 기존 목록·정렬을 깨지 않는다
+    const CATALOG_ID_SET = new Set(ALL_CATALOG.map(p => String(p.id)));   // 편의점템·오미야게 id 모두 포함, 서로 겹침 없음
+
+    function loadPickedIds() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(PICKED_KEY) || "[]");
+        if (Array.isArray(arr)) arr.forEach(id => { if (id != null) pickedIds[String(id)] = true; });
+      } catch (e) {}
+    }
+    function savePickedIds() {
+      try { localStorage.setItem(PICKED_KEY, JSON.stringify(Object.keys(pickedIds))); } catch (e) {}
+    }
+    function pickKeyOf(item) {
+      if (!item || item.id == null) return null;
+      const id = String(item.id);
+      return CATALOG_ID_SET.has(id) ? id : null;   // 카탈로그 상품만 집계(직접 추가한 'u…' 제외)
+    }
+    function sbHeaders() {
+      return { "apikey": SB_PUBLISHABLE_KEY, "Authorization": "Bearer " + SB_PUBLISHABLE_KEY };
+    }
+    function setPickCount(itemId, n) {
+      const v = Math.max(0, Math.floor(Number(n) || 0));
+      if (v > 0) pickCounts[itemId] = v;
+      else delete pickCounts[itemId];
+    }
+    // 지금 화면에 떠 있는 🛒 배지 글자만 조용히 갱신(정렬은 건드리지 않음 — 담는 순간 카드가 튀지 않게)
+    function patchPickBadges(itemId) {
+      const n = pickCounts[itemId] || 0;
+      document.querySelectorAll('[data-pick-id="' + itemId + '"]').forEach(el => {
+        if (n > 0) el.textContent = "🛒 " + n;
+        else el.remove();
+      });
+    }
+    function sendPickDelta(itemId, delta) {
+      let req;
+      try {
+        req = fetch(PICK_RPC_URL, {
+          method: "POST",
+          headers: Object.assign({ "Content-Type": "application/json" }, sbHeaders()),
+          body: JSON.stringify({ p_item_id: itemId, p_delta: delta }),
+          keepalive: true
+        });
+      } catch (e) { return; }
+      req.then(res => (res && res.ok ? res.json().catch(() => null) : null))
+        .then(val => {
+          if (val === null || val === undefined || val === "") return;
+          const n = Number(val);
+          if (!Number.isFinite(n)) return;
+          setPickCount(itemId, n);
+          // 담을 때(+/1)는 인기템순이라도 카드가 튀지 않게 배지 글자만 갱신하고,
+          // 뺐을 때(-1)·다른 정렬에서는 바로 다시 그려 순서·배지를 맞춘다
+          if (screen === "shop" || screen === "omiyage") {
+            if (sortMode !== "popular" || delta < 0) render();
+            else patchPickBadges(itemId);
+          }
+        })
+        .catch(() => {});
+    }
+    function syncPickOnQtyChange(item, wasInCart, isInCart) {
+      const id = pickKeyOf(item);
+      if (!id) return;
+      if (!wasInCart && isInCart) {
+        if (pickedIds[id]) return;        // 이 브라우저에서 이미 +1 한 상품
+        pickedIds[id] = true;
+        savePickedIds();
+        sendPickDelta(id, 1);
+      } else if (wasInCart && !isInCart) {
+        if (!pickedIds[id]) return;       // +1 한 적 없는 상품은 -1 하지 않는다
+        delete pickedIds[id];
+        savePickedIds();
+        sendPickDelta(id, -1);
+      }
+    }
+    async function loadPickCounts() {
+      let res;
+      try {
+        res = await fetch(PICK_TABLE_URL, { cache: "no-store", headers: sbHeaders() });
+      } catch (e) { return; }
+      if (!res || !res.ok) return;
+      let rows;
+      try { rows = await res.json(); } catch (e) { return; }
+      if (!Array.isArray(rows)) return;
+      const next = Object.create(null);
+      for (const row of rows) {
+        if (!row || row.item_id == null) continue;
+        const id = String(row.item_id);
+        const n = Number(row.picks);
+        if (!CATALOG_ID_SET.has(id) || !Number.isFinite(n) || n <= 0) continue;   // __smoke_test__ 등 비상품 행 무시
+        next[id] = Math.floor(n);
+      }
+      pickCounts = next;
+      // 응답 도착 즉시 picks 반영 — 지금 목록 화면이면 다시 그려 인기 상품을 위로 올린다
+      if (screen === "shop" || screen === "omiyage") render();
+    }
+
     function setTab(id) {
       tab = id;
       render();
@@ -5612,11 +5811,12 @@
     }
 
     function toggleSort() {
-      sortByName = !sortByName;
-      const btn = document.getElementById("sortBtn");
-      btn.classList.toggle("active", sortByName);
-      btn.textContent = sortByName ? "가나다순" : "기본순";
+      const cur = SORT_MODES.findIndex(m => m.id === sortMode);
+      const next = SORT_MODES[(cur + 1) % SORT_MODES.length];   // 인기템순 → 가나다순 → 최신순 → 인기템순
+      sortMode = next.id;
+      applySortButton();
       render();
+      showToast(`정렬: ${next.label}`);
     }
 
     function toggleEdit() {
@@ -5636,7 +5836,9 @@
     function addToCart(id) {
       const item = items.find(i => i.id === id);
       if (!item) return;
+      const wasInCart = item.qty > 0;
       item.qty += 1;
+      syncPickOnQtyChange(item, wasInCart, true);
       save();
       render();
       const count = items.reduce((s, i) => s + i.qty, 0);
@@ -5646,7 +5848,9 @@
     function setQty(id, delta) {
       const item = items.find(i => i.id === id);
       if (!item) return;
+      const wasInCart = item.qty > 0;
       item.qty = Math.max(0, item.qty + delta);
+      syncPickOnQtyChange(item, wasInCart, item.qty > 0);
       save();
       render();
       renderSheet();
@@ -5779,6 +5983,7 @@
       if (!confirm(`'${item.name}'을(를) 목록에서 지울까요?`)) return;
       const cat = ALL_CATALOG.find(p => keyOf(p.name) === keyOf(item.name)) || ALL_CATALOG.find(p => p.id === String(item.id));
       if (cat) markDeleted(cat.id);   // 다음에 열어도 카탈로그에서 되살아나지 않게
+      if (item.qty > 0) syncPickOnQtyChange(item, true, false);   // 장바구니에 담겨 있었으면 -1
       items = items.filter(i => i.id !== id);
       save();
       render();
@@ -5791,13 +5996,16 @@
       if (!item || !(item.qty > 0)) return;
       const qty = item.qty;
       item.qty = 0;
+      syncPickOnQtyChange(item, true, false);
       save();
       render();
       renderSheet();
       showToastAction(`${item.name} 장바구니에서 뺐어요`, "되돌리기", () => {
         const t = items.find(i => i.id === id);
         if (!t) return;
+        const wasInCart = t.qty > 0;
         t.qty = qty;
+        syncPickOnQtyChange(t, wasInCart, t.qty > 0);
         save();
         render();
         renderSheet();
@@ -5811,13 +6019,17 @@
       if (!inCart.length) return;
       const snapshot = inCart.map(i => ({ id: i.id, qty: i.qty }));
       inCart.forEach(i => { i.qty = 0; });
+      inCart.forEach(i => syncPickOnQtyChange(i, true, false));
       save();
       render();
       renderSheet();
       showToastAction(`장바구니 ${snapshot.length}종을 비웠어요`, "되돌리기", () => {
         snapshot.forEach(s => {
           const t = items.find(i => i.id === s.id);
-          if (t) t.qty = s.qty;
+          if (!t) return;
+          const wasInCart = t.qty > 0;
+          t.qty = s.qty;
+          syncPickOnQtyChange(t, wasInCart, t.qty > 0);
         });
         save();
         render();
@@ -6056,14 +6268,17 @@
 
     // ---- 시작 ----
     loadRateCache();
+    loadPickedIds();   // 이 브라우저에서 이미 +1 한 상품(도배 방지)
     items = loadItems();
     save();
     replaceNavState();   // 첫 화면(홈) 상태를 히스토리에 기록
     renderBadgeFilter();
     renderRegionBar();
+    applySortButton();   // 기본 정렬 = 인기템순
     render();
     refreshRate();  // 접속 시 환율 조회(실패하면 저장값/기본값 유지)
     loadVisitorCount();  // 👀 누적 방문자 수(GoatCounter) — 실패하면 배지 숨김
+    loadPickCounts();    // 🛒 전 방문자 인기(장바구니 담김) 횟수 — 실패하면 0으로 조용히 폴백
     setInterval(() => {
       if (rateMode === "auto" && document.visibilityState === "visible") refreshRate();
     }, RATE_TTL);
