@@ -5332,7 +5332,7 @@
       esim: {
         via: "세시간전",
         options: [
-          { label: "유심사", url: "" },
+          { label: "유심사 (20% 할인)", url: "https://3ha.in/r/1202854" },
           { label: "올라플라이", url: "" },
           { label: "KKday", url: "" }
         ]
@@ -5341,13 +5341,13 @@
         via: "세시간전",
         options: [
           { label: "트립닷컴", url: "" },
-          { label: "아고다", url: "" }
+          { label: "아고다 (도쿄)", url: "https://3ha.in/r/1202850" }
         ]
       },
       transit: {
         via: "세시간전",
         options: [
-          { label: "클룩", url: "" },
+          { label: "클룩 (일본 기차)", url: "https://3ha.in/r/1202859" },
           { label: "KKday", url: "" }
         ]
       }
@@ -5413,7 +5413,7 @@
         if (slot) {
           h += `<span class="cl-slot-via">제휴 슬롯 · ${slot.via} 경유</span>`;
           slot.options.forEach(op => {
-            if (op.url) h += `<a class="cl-aff-chip on" href="${op.url}" target="_blank" rel="sponsored noopener">${op.label} ↗</a>`;
+            if (op.url) h += `<a class="cl-aff-chip on" href="${op.url}" target="_blank" rel="sponsored noopener noreferrer">${op.label} ↗</a>`;
             else h += `<span class="cl-aff-chip">${op.label}<i>준비 중</i></span>`;
           });
         }
@@ -5463,7 +5463,7 @@
         });
         html += `</section>`;
       });
-      html += `<div class="cl-disclosure"><b>대가성 표기</b> · 이 페이지의 일부 링크는 제휴(파트너스) 링크이며, 링크를 통해 예약·구매 시 일정액의 수수료를 제공받습니다.<span class="cl-aff-note">제휴 링크는 현재 준비 중이며, 발급되는 대로 이 화면에서 바로 열려요.</span></div>
+      html += `<div class="cl-disclosure"><b>대가성 표기</b> · 이 페이지의 일부 링크는 제휴(파트너스) 링크이며, 링크를 통해 예약·구매 시 일정액의 수수료를 제공받습니다.<span class="cl-aff-note">일부 제휴 링크는 준비 중이며, 발급되는 대로 이 화면에서 바로 열려요.</span></div>
         <div class="cl-foot">화면을 <b>옆으로 밀면</b> 다른 탭으로 넘어가요.</div>
       </div>`;
       wrap.innerHTML = html;
